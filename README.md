@@ -18,12 +18,14 @@ The current version and change list are in [ReleaseNote.txt](ReleaseNote.txt).
   power modes, NFC, and cache control.
 - Radio API for Sub-1GHz TX/RX, with W-MBus PHY support.
 - W-MBus data link layer (`libWMbusDatalink`) with Security Mode 0/5/7.
+- Apteryx ESL (electronic shelf label) protocol stack, as source, with AP and ED
+  reference apps.
 - Middleware: shell (CLI), flash file system, NVM, Kermit download, timer hub,
   W-MBus crypto, control commands, EPD (e-paper display) panel drivers.
 - Firmware update over UART (AppLoader + Kermit) and over NFC.
 - FreeRTOS support.
-- Eclipse projects for every project; `project_template` and `WISEDemoApp` also
-  build with Keil MDK and CMake + Ninja.
+- Eclipse projects for every project; `project_template`, `WISEDemoApp` and the
+  `WISEExample` projects also build with Keil MDK and CMake + Ninja.
 
 ## Directory structure
 
@@ -37,6 +39,7 @@ The current version and change list are in [ReleaseNote.txt](ReleaseNote.txt).
 | `├── wise_ctrl_cmd/`                | ESMT control commands                                       |
 | `├── wise_epd/`                     | E-paper display panel drivers                               |
 | `├── wise_flash_filesystem/`        | Flash partition management                                  |
+| `├── wise_img_codec/`               | Image compression (run-length)                              |
 | `├── wise_kermit/`                  | Kermit file transfer                                        |
 | `├── wise_nvm/`                     | Non-volatile storage                                        |
 | `├── wise_shell/`, `wise_shell_v2/` | Console command line interface                              |
@@ -44,6 +47,7 @@ The current version and change list are in [ReleaseNote.txt](ReleaseNote.txt).
 | `├── wise_timer_hub/`               | Multi-channel software timers                               |
 | `└── wise_wmbus_crypto/`            | W-MBus encryption                                           |
 | `protocol/`                         | Protocol stacks                                             |
+| `├── apteryx/`                      | Apteryx ESL protocol stack (source) and its specification   |
 | `├── wmbus_datalink/`               | W-MBus data link layer API                                  |
 | `└── prebuilt_libs/`                | Prebuilt W-MBus data link library                           |
 | `third_party/`                      | Upstream code (mbedtls, FreeRTOS-Kernel); do not modify     |
@@ -61,6 +65,13 @@ The current version and change list are in [ReleaseNote.txt](ReleaseNote.txt).
 | `AppLoader`        | Boot loader: boots the application partition, UART console, Kermit firmware download |
 | `project_template` | Minimal "Hello World" project with UART enabled; start a new application from here |
 | `WISEDemoApp`      | Demo application; each demo is a separate build configuration (see below) |
+| `Apteryx_ESL/aptx_ap_er8130` | Apteryx ESL access point (AP) |
+| `Apteryx_ESL/aptx_ed_er8130` | Apteryx ESL end device (ED), with EPD panel support |
+| `WISEExample/<module>` | Minimal standalone example per API module: flash, gpio (gpio_basic, gpio_cfg), i2c, printf, pwm, spi, timer, uart, wdt |
+
+`app/Apteryx_ESL` also holds `wise_cli` (the console both apps use) and
+`quick start` (the ESL quick start manual, the job manager tool and an AppLoader
+image). The protocol is described in `protocol/apteryx/ESMT-Apteryx-ESL-protocol.md`.
 
 ### WISEDemoApp demos
 
@@ -79,6 +90,7 @@ The current version and change list are in [ReleaseNote.txt](ReleaseNote.txt).
 | `demo_crypto`                | Crypto engine                                               |
 | `demo_trng`                  | True random number generator                                |
 | `demo_flash`                 | Flash operations                                            |
+| `demo_battery`                | Battery voltage in mV with hardware averaging: uncalibrated, single-point or two-point production calibration, stored in flash OTP |
 | `demo_power_mode`            | Idle/sleep/shutdown power modes and wake-up sources         |
 | `demo_timer_hub`             | Timer hub multi-channel scheduling                          |
 | `demo_freeRTOS`              | FreeRTOS: UART CLI, inter-task message queue, LED heartbeat |

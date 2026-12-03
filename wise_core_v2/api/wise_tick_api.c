@@ -11,6 +11,7 @@
 static uint8_t _sysTickInited = 0;
 static uint32_t _sysTickBackupCounter = 0;
 static uint32_t _backupStartWUTMRTick = 0;
+static uint32_t _sysTickSleepWraps = 0;   /* whole 2^32 tick wraps slept through, not yet taken */
 
 void _systick_backup();
 void _systick_restore();
@@ -65,12 +66,29 @@ void _systick_restore()
 {
     if(_sysTickInited)
     {
-        uint32_t cntrVal = 0;
-        
+        uint64_t elapsed = 0;
+
         _backupStartWUTMRTick = (uint32_t)(hal_intf_wutmr_get_counter() - _backupStartWUTMRTick);
 
-        cntrVal = _backupStartWUTMRTick * (_TICK_SRC_HZ / wise_wutmr_get_clk_rate());
-        hal_intf_sys_tick_restore(cntrVal + _sysTickBackupCounter);
+        /* 64-bit so a calibrated WUTMR rate that does not divide the tick
+           clock evenly is not truncated (40 MHz / 16384 Hz is 2441.4). */
+        elapsed = ((uint64_t)_backupStartWUTMRTick * _TICK_SRC_HZ) / wise_wutmr_get_clk_rate();
+
+        /* The tick is 32 bits wide, so only the part below one wrap can be
+           loaded into it; the whole wraps are banked for the scheduler
+           (wise_tick_take_sleep_wraps()), otherwise a sleep longer than
+           2^32 / _TICK_SRC_HZ seconds (107 s at 40 MHz) would lose them. */
+        hal_intf_sys_tick_restore((uint32_t)elapsed + _sysTickBackupCounter);
+        _sysTickSleepWraps += (uint32_t)(elapsed >> 32);
     }
+}
+
+uint32_t wise_tick_take_sleep_wraps(void)
+{
+    uint32_t wraps = _sysTickSleepWraps;
+
+    _sysTickSleepWraps = 0;
+
+    return wraps;
 }
 

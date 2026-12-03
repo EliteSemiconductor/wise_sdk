@@ -6,5 +6,6 @@ var searchData=
   ['_5fgpio_5finited_3',['_gpio_inited',['../wise__gpio__api_8c.html#a740d205455b677fac129adab95756b86',1,'wise_gpio_api.c']]],
   ['_5fpwmchannelstate_4',['_pwmChannelState',['../wise__pwm__api_8c.html#a16700636e2fbf45dc4dc356ca50e167e',1,'wise_pwm_api.c']]],
   ['_5fsystickbackupcounter_5',['_sysTickBackupCounter',['../wise__tick__api_8c.html#a9c358f72a690cf5f70f56c46953d339d',1,'wise_tick_api.c']]],
-  ['_5fsystickinited_6',['_sysTickInited',['../wise__tick__api_8c.html#a811ed8ad391b22e9a7df0d1a5772c445',1,'wise_tick_api.c']]]
+  ['_5fsystickinited_6',['_sysTickInited',['../wise__tick__api_8c.html#a811ed8ad391b22e9a7df0d1a5772c445',1,'wise_tick_api.c']]],
+  ['_5fsysticksleepwraps_7',['_sysTickSleepWraps',['../wise__tick__api_8c.html#a89e2cb612fd3840c609d00803decfd0a',1,'wise_tick_api.c']]]
 ];

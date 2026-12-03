@@ -129,9 +129,14 @@ Data Fields</h2></td></tr>
 <tr class="memitem:ac445092fe756877d8caf689f8cad1a04" id="r_ac445092fe756877d8caf689f8cad1a04"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___radio___a_p_is.html#gaabc0428db7d5a1ff55a34b7cd5c2c646">WISE_CCA_T</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac445092fe756877d8caf689f8cad1a04">mode</a></td></tr>
 <tr class="memitem:ac62f7f88d65efb279a12f5c141e5c570" id="r_ac62f7f88d65efb279a12f5c141e5c570"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ac62f7f88d65efb279a12f5c141e5c570">retry</a></td></tr>
 <tr class="memitem:a019ad6ec0bec0328462f1a43f505b06a" id="r_a019ad6ec0bec0328462f1a43f505b06a"><td class="memItemLeft">int16_t&#160;</td><td class="memItemRight"><a class="el" href="#a019ad6ec0bec0328462f1a43f505b06a">threshold_dbm</a></td></tr>
-<tr class="memitem:a5350f59d870787b6c39eeb38ebde109c" id="r_a5350f59d870787b6c39eeb38ebde109c"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a5350f59d870787b6c39eeb38ebde109c">duration</a></td></tr>
 <tr class="memitem:ad484c82d4b404c684c466b7b21c8158d" id="r_ad484c82d4b404c684c466b7b21c8158d"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#ad484c82d4b404c684c466b7b21c8158d">backoff</a></td></tr>
 <tr class="memitem:a5f87090d90c00cc05b1b82b477287134" id="r_a5f87090d90c00cc05b1b82b477287134"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a5f87090d90c00cc05b1b82b477287134">timeout</a></td></tr>
+<tr class="memitem:a83b1d40f7fc881ad34a59265214ee188" id="r_a83b1d40f7fc881ad34a59265214ee188"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a83b1d40f7fc881ad34a59265214ee188">csma_mode</a></td></tr>
+<tr class="memitem:a0978b47b7194c525fb7f1a3564bc0d36" id="r_a0978b47b7194c525fb7f1a3564bc0d36"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a0978b47b7194c525fb7f1a3564bc0d36">min_be</a></td></tr>
+<tr class="memitem:a68e16dc90e74ad5f13490213acf9b85b" id="r_a68e16dc90e74ad5f13490213acf9b85b"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a68e16dc90e74ad5f13490213acf9b85b">max_be</a></td></tr>
+<tr class="memitem:a5d37ddfa9189a9252903443a3b5c9a18" id="r_a5d37ddfa9189a9252903443a3b5c9a18"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a5d37ddfa9189a9252903443a3b5c9a18">cca_times</a></td></tr>
+<tr class="memitem:a66cbb52a1e1fe35b49f0402725d43dfb" id="r_a66cbb52a1e1fe35b49f0402725d43dfb"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a66cbb52a1e1fe35b49f0402725d43dfb">seed</a></td></tr>
+<tr class="memitem:ab29c6bba8aa6f94286d2bb8f174cf295" id="r_ab29c6bba8aa6f94286d2bb8f174cf295"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#ab29c6bba8aa6f94286d2bb8f174cf295">csma_time3</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Clear Channel Assessment (CCA) configuration. </p>
@@ -152,24 +157,92 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Backoff time between retries, in microseconds. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00373">373</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00372">372</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
 
 </div>
 </div>
-<a id="a5350f59d870787b6c39eeb38ebde109c" name="a5350f59d870787b6c39eeb38ebde109c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5350f59d870787b6c39eeb38ebde109c">&#9670;&#160;</a></span>duration</h2>
+<a id="a5d37ddfa9189a9252903443a3b5c9a18" name="a5d37ddfa9189a9252903443a3b5c9a18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d37ddfa9189a9252903443a3b5c9a18">&#9670;&#160;</a></span>cca_times</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint16_t WISE_RADIO_CCA_T::duration</td>
+          <td class="memname">uint8_t WISE_RADIO_CCA_T::cca_times</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>CCA sensing duration, in microseconds. </p>
+<p>Number of CCA, 0~3; each CCA senses about 128 us. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00372">372</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00377">377</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
+
+</div>
+</div>
+<a id="a83b1d40f7fc881ad34a59265214ee188" name="a83b1d40f7fc881ad34a59265214ee188"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83b1d40f7fc881ad34a59265214ee188">&#9670;&#160;</a></span>csma_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t WISE_RADIO_CCA_T::csma_mode</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CSMA mode, 0~1; 1 = TSCH mode. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00374">374</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
+
+</div>
+</div>
+<a id="ab29c6bba8aa6f94286d2bb8f174cf295" name="ab29c6bba8aa6f94286d2bb8f174cf295"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab29c6bba8aa6f94286d2bb8f174cf295">&#9670;&#160;</a></span>csma_time3</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t WISE_RADIO_CCA_T::csma_time3</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CSMA timer 3, 0~0xFFF. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00379">379</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
+
+</div>
+</div>
+<a id="a68e16dc90e74ad5f13490213acf9b85b" name="a68e16dc90e74ad5f13490213acf9b85b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68e16dc90e74ad5f13490213acf9b85b">&#9670;&#160;</a></span>max_be</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t WISE_RADIO_CCA_T::max_be</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Maximum backoff exponent, 0~15. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00376">376</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
+
+</div>
+</div>
+<a id="a0978b47b7194c525fb7f1a3564bc0d36" name="a0978b47b7194c525fb7f1a3564bc0d36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0978b47b7194c525fb7f1a3564bc0d36">&#9670;&#160;</a></span>min_be</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t WISE_RADIO_CCA_T::min_be</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Minimum backoff exponent, 0~15. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00375">375</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
 
 </div>
 </div>
@@ -201,9 +274,26 @@ Data Fields</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Maximum number of CCA retries. </p>
+<p>CSMA retry number, 0~7. </p>
 
 <p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00370">370</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
+
+</div>
+</div>
+<a id="a66cbb52a1e1fe35b49f0402725d43dfb" name="a66cbb52a1e1fe35b49f0402725d43dfb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66cbb52a1e1fe35b49f0402725d43dfb">&#9670;&#160;</a></span>seed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t WISE_RADIO_CCA_T::seed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Backoff random seed, 0~15. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00378">378</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
 
 </div>
 </div>
@@ -218,7 +308,7 @@ Data Fields</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>CCA threshold, typically in RSSI units. </p>
+<p>CCA RSSI threshold, in dBm. </p>
 
 <p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00371">371</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
 
@@ -237,7 +327,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Total CCA timeout, in microseconds. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00374">374</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__radio__api_8h_source.html#l00373">373</a> of file <a class="el" href="wise__radio__api_8h_source.html">wise_radio_api.h</a>.</p>
 
 </div>
 </div>

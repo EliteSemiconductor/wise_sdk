@@ -3,7 +3,7 @@ var searchData=
   ['readindex_0',['readIndex',['../wise__trng__api_8c.html#adf3b91b306b49f2d0442246d76824c61',1,'wise_trng_api.c']]],
   ['refresh_1',['refresh',['../struct_w_i_s_e___e_p_d___d_r_v___s.html#adc5a98c5ebb348fad14cf3d3c87539ff',1,'WISE_EPD_DRV_S']]],
   ['refresh_5ftimeout_5fms_2',['refresh_timeout_ms',['../struct_w_i_s_e___e_p_d___d_r_v___s.html#a740958098910eb7af8ce942c684a3084',1,'WISE_EPD_DRV_S']]],
-  ['reserved_3',['reserved',['../struct_w_i_s_e___s_d_k___v_e_r_s_i_o_n___t.html#a38bca2cf8d7896cba5aeb5f1469ba302',1,'WISE_SDK_VERSION_T::reserved'],['../struct_w_i_s_e___r_x___m_e_t_a___t.html#ad680a75bb236c054205738ca62060f99',1,'WISE_RX_META_T::reserved'],['../struct_p_a_r___i_n_f_o___t.html#a5e284c87f08943f4c6e136adbeb7a268',1,'PAR_INFO_T::reserved']]],
+  ['reserved_3',['reserved',['../struct_w_i_s_e___s_d_k___v_e_r_s_i_o_n___t.html#a38bca2cf8d7896cba5aeb5f1469ba302',1,'WISE_SDK_VERSION_T::reserved'],['../struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html#a554b985dc042d47789a9a146ff3167df',1,'WISE_ASARADC_BATT_CAL_DATA_T::reserved'],['../struct_w_i_s_e___r_x___m_e_t_a___t.html#ad680a75bb236c054205738ca62060f99',1,'WISE_RX_META_T::reserved'],['../struct_p_a_r___i_n_f_o___t.html#a5e284c87f08943f4c6e136adbeb7a268',1,'PAR_INFO_T::reserved']]],
   ['reset_5fhigh_5fms_4',['reset_high_ms',['../struct_w_i_s_e___e_p_d___t_i_m_i_n_g___t.html#a07144aa61d8480a54856da9de7b4e996',1,'WISE_EPD_TIMING_T']]],
   ['reset_5flow_5fms_5',['reset_low_ms',['../struct_w_i_s_e___e_p_d___t_i_m_i_n_g___t.html#aabe3120e5942ed6538d27b11cb9fc1a0',1,'WISE_EPD_TIMING_T']]],
   ['reset_5ftimeout_5fms_6',['reset_timeout_ms',['../struct_w_i_s_e___e_p_d___d_r_v___s.html#af7b74be2e03f0c403a3230f8a5667dd0',1,'WISE_EPD_DRV_S']]],
@@ -13,7 +13,8 @@ var searchData=
   ['rssi_10',['rssi',['../struct_w_i_s_e___r_x___m_e_t_a___t.html#ab1ba124447c487afffa8ad4414288e31',1,'WISE_RX_META_T']]],
   ['rst_5fpin_11',['rst_pin',['../struct_w_i_s_e___e_p_d___c_f_g___t.html#aa2130d55423ad6d68ccd54544e33595d',1,'WISE_EPD_CFG_T']]],
   ['rx_5fdata_5fbuff_12',['rx_data_buff',['../struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#a9d8f0da680a019e6229d703e013b290f',1,'WISE_SPI_XFER_MSG_T']]],
-  ['rx_5funit_5fcount_13',['rx_unit_count',['../struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#aac751b8da29cba7fdffc8296d8e66ef4',1,'WISE_SPI_XFER_MSG_T']]],
-  ['rxcallback_14',['rxCallback',['../struct_s_t___w_i_s_e___u_a_r_t___c_t_r_l___t.html#a0dd590e290aedd8d3994cb55a1f2a4d7',1,'ST_WISE_UART_CTRL_T']]],
-  ['rxfifo_15',['rxFifo',['../struct_s_t___w_i_s_e___u_a_r_t___c_t_r_l___t.html#a3a1fe675cfc9446b3577507b8ea9b6d2',1,'ST_WISE_UART_CTRL_T']]]
+  ['rx_5fok_13',['rx_ok',['../struct_w_i_s_e___r_a_d_i_o___r_x___s_t_a_t_s___t.html#a109eb1c583622cd474da5b4495589f06',1,'WISE_RADIO_RX_STATS_T']]],
+  ['rx_5funit_5fcount_14',['rx_unit_count',['../struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#aac751b8da29cba7fdffc8296d8e66ef4',1,'WISE_SPI_XFER_MSG_T']]],
+  ['rxcallback_15',['rxCallback',['../struct_s_t___w_i_s_e___u_a_r_t___c_t_r_l___t.html#a0dd590e290aedd8d3994cb55a1f2a4d7',1,'ST_WISE_UART_CTRL_T']]],
+  ['rxfifo_16',['rxFifo',['../struct_s_t___w_i_s_e___u_a_r_t___c_t_r_l___t.html#a3a1fe675cfc9446b3577507b8ea9b6d2',1,'ST_WISE_UART_CTRL_T']]]
 ];

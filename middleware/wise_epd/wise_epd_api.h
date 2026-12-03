@@ -165,9 +165,12 @@ typedef struct WISE_EPD_DRV_S WISE_EPD_DRV_T;
  *
  * @param[in] drv Panel driver, e.g. one declared in wise_epd_drivers.h.
  * @param[in] cfg Board wiring. Copied; need not stay valid after the call.
+ *                Ignored, and may be NULL, for a driver without a bus such as
+ *                ::wise_epd_drv_virtual_bw_128x80.
  *
  * @retval WISE_SUCCESS        Ready to display.
- * @retval WISE_EPD_ERR_PARAM  @p drv or @p cfg is NULL or invalid.
+ * @retval WISE_EPD_ERR_PARAM  @p drv is NULL or invalid, or @p cfg is NULL or
+ *                             invalid for a driver that drives a real panel.
  */
 WISE_STATUS wise_epd_init(const WISE_EPD_DRV_T *drv, const WISE_EPD_CFG_T *cfg);
 

@@ -156,7 +156,31 @@ uint8_t sys_get_lpxtal_gain_er8130(void)
 void sys_set_delay_er8130(uint32_t us)
 {
     /* It should <= 349525us for each delay loop */
-    uint32_t delay = 349525UL;
+    uint32_t delay      = 349525UL;
+    uint32_t saved_ctrl = SysTick->CTRL;
+    uint32_t saved_load = SysTick->LOAD;
+
+    /* SysTick may already run on the CPU clock as the OS tick (FreeRTOS). Then
+     * only read it and leave it alone: reprogramming or stopping it would stop
+     * the OS tick. Its counter wraps every LOAD + 1 clocks. */
+    if ((saved_ctrl & SysTick_CTRL_ENABLE_Msk) && (saved_ctrl & SysTick_CTRL_CLKSOURCE_Msk) && (saved_load != 0UL)) {
+        uint32_t period  = saved_load + 1UL;
+        uint64_t ticks   = (uint64_t)us * CyclesPerUs;
+        uint64_t elapsed = 0;
+        uint32_t prev    = SysTick->VAL;
+        uint32_t current;
+
+        while (elapsed <= ticks) {
+            current = SysTick->VAL; /* SysTick counts DOWN */
+            if (current < prev) {
+                elapsed += prev - current;
+            } else if (current > prev) {
+                elapsed += prev + (period - current); /* wrap-around */
+            }
+            prev = current;
+        }
+        return;
+    }
 
     do {
         if (us > delay) {
@@ -178,4 +202,9 @@ void sys_set_delay_er8130(uint32_t us)
         SysTick->CTRL = 0UL;
 
     } while (us > 0UL);
+
+    /* Put back what was there before (normally: stopped). */
+    SysTick->LOAD = saved_load;
+    SysTick->VAL  = 0UL;
+    SysTick->CTRL = saved_ctrl;
 }

@@ -10,12 +10,20 @@
 
 typedef void (*wutmr_dispatch_fn_t)(void);
 
-#define MS_TO_WUTMR_CNT(ms)                             ((ms * wutmrClockRate) / 1000)
-
 static wutmr_dispatch_fn_t s_wutmr_dispatch;
 static uint32_t wutmrClockRate = 0; //default set to 0, LFOSC must be inited first
 static WUTMR_EVT_CALLBACK_T wutmrCallback = NULL;
 static void* callbackContext = NULL;
+
+/* ms -> wake-up timer counts. The plain (ms * rate) / 1000 wraps in 32 bits
+ * once ms * rate exceeds 2^32: at 32768 Hz that is 131071 ms, so a sleep of
+ * more than ~2.2 minutes was programmed far too short. Splitting the
+ * conversion keeps it exact up to (2^32 / rate) seconds (36 h at 32768 Hz,
+ * 72 h at 16384 Hz). */
+static uint32_t ms_to_wutmr_cnt(uint32_t ms)
+{
+    return (ms / 1000u) * wutmrClockRate + ((ms % 1000u) * wutmrClockRate) / 1000u;
+}
 
 static void wutmr_isr_body(void)
 {
@@ -49,8 +57,7 @@ uint32_t hal_drv_wutmr_get_clock_base()
 
 void hal_drv_wutmr_set_time(uint32_t ms)
 {
-    //wutmr_set_cnt_er8130(MS_TO_WUTMR(ms));
-    wutmr_set_cnt_er8130(MS_TO_WUTMR_CNT(ms));
+    wutmr_set_cnt_er8130(ms_to_wutmr_cnt(ms));
 }
 
 void hal_drv_wutmr_set_time_tick(uint32_t tick)

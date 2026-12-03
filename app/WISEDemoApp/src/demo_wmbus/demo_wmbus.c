@@ -297,6 +297,10 @@ void main(void)
     wise_radio_set_tx_pwr(WMBUS_RADIO_INTF, 127);
 
     printf("Start WMbus %s-%s\n", WMBUS_MODE_STR[wmbusMode], WMBUS_ROLE_STR[wmbusRole]);
+    {
+        uint32_t devId = wmbus_helper_get_dev_id();
+        printf("WMbus device ID: %08lX\n", (unsigned long)devId);
+    }
 
 #if (defined WMBUS_DEMO_PHY_METER) || (defined WMBUS_DEMO_PHY_OTHER)
 #ifdef WMBUS_DEMO_PHY_METER

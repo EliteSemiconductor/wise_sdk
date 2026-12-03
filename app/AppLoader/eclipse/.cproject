@@ -149,6 +149,7 @@
 		<configuration configurationName="subg_soc_9003"/>
 		<configuration configurationName="er8130_tc01"/>
 		<configuration configurationName="er8131p9"/>
+		<configuration configurationName="er8131p9_fixed"/>
 		<configuration configurationName="ER8130_TC04">
 			<resource resourceType="PROJECT" workspacePath="/project_template"/>
 		</configuration>

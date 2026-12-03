@@ -159,7 +159,7 @@ SCLK   ┌─┐┌─┐...     ┌─┐┌─┐...      ┌─┐┌─┐..
 <li>Transfer Format Register (0x10) — driver re-programs the AddrLen bits from <a class="el" href="#afa132ade61ba078d1a42b8b151ac6570" title="addr_len">addr_len</a> before each transfer. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00332">332</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00338">338</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
 <a id="a01d3435f9c837c10dd7fcbb7cd8641e8" name="a01d3435f9c837c10dd7fcbb7cd8641e8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a01d3435f9c837c10dd7fcbb7cd8641e8">&#9670;&#160;</a></span>addr_fmt</h2>
@@ -174,7 +174,7 @@ SCLK   ┌─┐┌─┐...     ┌─┐┌─┐...      ┌─┐┌─┐..
 </div><div class="memdoc">
 <p>Address IO format. TransCtrl.AddrFmt bit 28. Honoured only when addr_len != WISE_SPI_ADDR_NONE. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00339">339</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00345">345</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
 
 </div>
 </div>
@@ -191,7 +191,7 @@ SCLK   ┌─┐┌─┐...     ┌─┐┌─┐...      ┌─┐┌─┐..
 </div><div class="memdoc">
 <p>Address byte width. <a class="el" href="group___w_i_s_e___s_p_i.html#gga1a5cd9aa8aaf39aaf5acdabbb712f732a0d2f3d2feebb1d02a8f3f499a71c5da1">WISE_SPI_ADDR_NONE</a> clears TransCtrl.AddrEn. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00338">338</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00344">344</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
 
 </div>
 </div>
@@ -208,7 +208,7 @@ SCLK   ┌─┐┌─┐...     ┌─┐┌─┐...      ┌─┐┌─┐..
 </div><div class="memdoc">
 <p>Address value, lower 24 bits used. Honoured only when addr_len != WISE_SPI_ADDR_NONE. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00340">340</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00346">346</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
 
 </div>
 </div>
@@ -225,7 +225,7 @@ SCLK   ┌─┐┌─┐...     ┌─┐┌─┐...      ┌─┐┌─┐..
 </div><div class="memdoc">
 <p>8-bit command. Honoured only when cmd_en == WISE_SPI_ENABLE. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00335">335</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00341">341</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
 
 </div>
 </div>
@@ -242,7 +242,7 @@ SCLK   ┌─┐┌─┐...     ┌─┐┌─┐...      ┌─┐┌─┐..
 </div><div class="memdoc">
 <p>Enable command phase. TransCtrl bit 30. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00334">334</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00340">340</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
 
 </div>
 </div>
@@ -257,9 +257,9 @@ SCLK   ┌─┐┌─┐...     ┌─┐┌─┐...      ┌─┐┌─┐..
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Dummy unit count, range 1..4 (HW field DummyCnt+1, 2 bits). Used only for trans_mode WRITE_DMY_READ / READ_DMY_WRITE / DMY_WRITE / DMY_READ. </p>
+<p>Dummy unit count, range 1..4 (HW field DummyCnt+1, 2 bits). Used only for trans_mode WRITE_DMY_READ / READ_DMY_WRITE / DMY_WRITE / DMY_READ. One unit is one data frame, so the dummy clock count is dummy_len * data_bit_width / IO lanes (single/3-wire 1, dual 2, quad 4). Use <a class="el" href="group___w_i_s_e___s_p_i.html#ga366a0e622ae5cb0fa0ae46aa557092e1" title="Convert a dummy clock count into the dummy_len of WISE_SPI_XFER_MSG_T.">wise_spi_get_dummy_len</a> to convert a clock count. Ignored by a slave receiving a built-in command, whose dummy is always 8 clocks. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00350">350</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00356">356</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
 
 </div>
 </div>
@@ -276,7 +276,7 @@ SCLK   ┌─┐┌─┐...     ┌─┐┌─┐...      ┌─┐┌─┐..
 </div><div class="memdoc">
 <p>Pointer to RX buffer. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00346">346</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00352">352</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
 
 </div>
 </div>
@@ -293,7 +293,7 @@ SCLK   ┌─┐┌─┐...     ┌─┐┌─┐...      ┌─┐┌─┐..
 </div><div class="memdoc">
 <p>Number of RX units. Range 0..512; 0 means no RX. HW field RdTranCnt+1, 9 bits. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00347">347</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00353">353</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
 
 </div>
 </div>
@@ -310,7 +310,7 @@ SCLK   ┌─┐┌─┐...     ┌─┐┌─┐...      ┌─┐┌─┐..
 </div><div class="memdoc">
 <p>Transfer sequence. TransCtrl bits 27:24. (Data-lane width comes from <a class="el" href="struct_w_i_s_e___s_p_i___c_o_n_f___t.html#a1f4602a1d3d7791299f61a95d6040435">WISE_SPI_CONF_T.io_mode</a>, set at open.) </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00343">343</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00349">349</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
 
 </div>
 </div>
@@ -327,7 +327,7 @@ SCLK   ┌─┐┌─┐...     ┌─┐┌─┐...      ┌─┐┌─┐..
 </div><div class="memdoc">
 <p>Pointer to TX buffer. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00344">344</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00350">350</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
 
 </div>
 </div>
@@ -344,7 +344,7 @@ SCLK   ┌─┐┌─┐...     ┌─┐┌─┐...      ┌─┐┌─┐..
 </div><div class="memdoc">
 <p>Number of TX units. Range 0..512; 0 means no TX. HW field WrTranCnt+1, 9 bits. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00345">345</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00351">351</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
 
 </div>
 </div>

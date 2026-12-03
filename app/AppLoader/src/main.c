@@ -8,6 +8,7 @@
 #include "wise.h"
 #include "wise_core.h"
 #include "api/wise_uart_api.h"
+#include "api/wise_wdt_api.h"
 #include "wise_file_system.h"
 #include "loader_shell_cmds.h"
 
@@ -54,6 +55,21 @@ void bootToAPP(uint32_t addr)
     }
 }
 
+#if (MIDDLEWARE_WISE_FLASH_FILESYSTEM == 0)
+/* Without a partition header the only check is the APP vector table: an SRAM stack
+   pointer and a Thumb reset handler inside the flash, which an erased APP area fails. */
+static bool _appVectorValid(uint32_t addr)
+{
+    WISE_FLASH_INFO_T flashInfo = {0};
+    uint32_t vector[2]          = {0};
+
+    wise_flash_get_info(&flashInfo);
+    wise_flash_read(addr, (uint8_t *)&vector[0], sizeof(vector));
+
+    return ((vector[0] & 0xFFF00003) == 0x20000000) && (vector[1] & 1) && (vector[1] < flashInfo.flashSize);
+}
+#endif
+
 void normalBoot()
 {
 #if MIDDLEWARE_WISE_FLASH_FILESYSTEM
@@ -84,7 +100,13 @@ void normalBoot()
         __enable_irq();
     }
 #else
-    bootToAPP(APP_BOOT_ADDR);
+    if (_appVectorValid(APP_BOOT_ADDR)) {
+        debug_print("Booting to APP@%08x\n\n", APP_BOOT_ADDR);
+        bootToAPP(APP_BOOT_ADDR);
+    } else {
+        debug_print("APP not found\n");
+        __enable_irq();
+    }
 #endif
 }
 
@@ -97,6 +119,13 @@ int main(void)
         while (1)
             ;
     }
+
+    /* An application may leave the watchdog running across a chip reset (the
+       Arduino core starts it). Stop it so the console and Kermit downloads are
+       not cut off by a watchdog reset. */
+    wise_wdt_config(WDT_RESET_DISABLE, 1000);
+    wise_wdt_stop();
+    wise_wdt_deinit();
 
     debug_print("\nESMT Sphynx APP Loader V2.02\n");
 

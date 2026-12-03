@@ -33,8 +33,12 @@ static inline uint32_t _pmu_get_status()
     return (REG_R32(PCRMU_PMU_STS_REG_ADDR) & PCRMU_PMU_MODEM_STS_MASK);
 }
 
-void pmu_set_pwr_mode_er8130(uint8_t mode)
+// max polls of the PMU status after wakeup from sleep
+#define PMU_WAKEUP_TIMEOUT_BOUND 100000U
+
+HAL_STATUS pmu_set_pwr_mode_er8130(uint8_t mode)
 {
+    HAL_STATUS status = HAL_NO_ERR;
     uint32_t cfg;
 
     uint8_t mcu_pd_en;
@@ -44,6 +48,8 @@ void pmu_set_pwr_mode_er8130(uint8_t mode)
 
     uint8_t modem_pd_wi_cpu;
     uint8_t modem_wu_wi_cpu;
+
+    uint32_t timeout = 0;
 
     if (mode == PWR_MODE_ACTIVITY) {
         mcu_pd_en   = 0;
@@ -101,13 +107,20 @@ void pmu_set_pwr_mode_er8130(uint8_t mode)
         /* Chip enter Power-down mode after CPU run WFI instruction */
         __WFI();
 
-        while (_pmu_get_status() != PMU_WAKEUP_STATE)
-            ;
+        while (_pmu_get_status() != PMU_WAKEUP_STATE) {
+            // no log here, peripherals are not restored yet after wakeup
+            if (++timeout > PMU_WAKEUP_TIMEOUT_BOUND) {
+                status = HAL_TIMEOUT;
+                break;
+            }
+        }
     }
 
     //	if (mode == PWR_MODE_DEEP_SLEEP) {
     //		PMU_INFO("PWR_MODE_DEEP_SLEEP");
     //	}
+
+    return status;
 }
 
 void pmu_set_sw_reset_er8130(void)
@@ -184,25 +197,17 @@ void pmu_set_bbp_cic_clk_er8130(uint8_t osr, uint8_t dr_idx)
     uint8_t osr_sel          = (osr == OSR8) ? 0 : 1;
 
     pmu_unlock();
-    REG_W32(PCRMU_BBP_RATE_R1_ADDR, cic_table[osr_sel][dr_idx]);
+    REG_W32(PCRMU_BBP_CLK_REG_ADDR, cic_table[osr_sel][dr_idx]);
     pmu_lock();
     //#endif
 }
 
-void pmu_set_bbp_mbus_cic_clk_er8130(uint8_t dr_idx)
-{
-    uint32_t cic_table[3] = {0x1A01040D, 0x08010404, 0x0501010A};
-
-    pmu_unlock();
-    REG_W32(PCRMU_BBP_RATE_R1_ADDR, cic_table[dr_idx]);
-    pmu_lock();
-}
-
-void pmu_set_bbp_rate_er8130(uint8_t phy_mode, uint8_t mod_type, uint32_t data_rate, uint8_t mod_idx)
+// BBP clock for TRANSPARENT and 802154 (WMBUS uses pmu_set_bbp_rate_wmbus()).
+void pmu_set_bbp_rate_er8130(uint8_t phy_mode, uint32_t data_rate)
 {
     uint32_t bbp_rate = 0;
 
-    if (phy_mode == PHY_MODE_TRANSPARENT || phy_mode == PHY_MODE_802154) {
+    if (phy_mode == E_PHY_TRANSPARENT || phy_mode == E_PHY_802154) {
         switch (data_rate) {
         case DATA_RATE_12P5K:
             bbp_rate = 0x00010508;
@@ -231,36 +236,17 @@ void pmu_set_bbp_rate_er8130(uint8_t phy_mode, uint8_t mod_type, uint32_t data_r
             bbp_rate = 0x00010101;
             break;
         }
-    } else if (phy_mode == PHY_MODE_MBUS) {
-        if (mod_type == MOD_TYPE_GFSK) {
-            switch (data_rate) {
-                // case DATA_RATE_100K:
-                //     bbp_rate = 0x0501010A;
-                //     break;
-                case DATA_RATE_50K:
-                    bbp_rate = 0x0501010A;
-                    break;
-            }
-        } else if (mod_type == MOD_TYPE_FSK) {
-        switch (data_rate) {
-            case DATA_RATE_4P8K:
-                bbp_rate = 0x32010A0A;
-                break;
-            case DATA_RATE_32P768K:
-                bbp_rate = 0x07010207;
-                break;
-            case DATA_RATE_100K:
-            default:
-                bbp_rate = 0x02010104;
-                break;
-            }
-        }
     } else {
         bbp_rate = 0x00010101; // fallback
     }
 
+    pmu_set_bbp_rate_directly_er8130(bbp_rate);
+}
+
+void pmu_set_bbp_rate_directly_er8130(uint32_t bbp_clk_val)
+{
     pmu_unlock();
-    REG_W32(PCRMU_BBP_RATE_R1_ADDR, bbp_rate);
+    REG_W32(PCRMU_BBP_CLK_REG_ADDR, bbp_clk_val);
     pmu_lock();
 }
 
@@ -328,7 +314,7 @@ void pmu_clear_interrupt_status_er8130(uint32_t source)
 
 void pmu_module_sw_reset_er8130(uint32_t module)
 {
-    uint32_t val;
+    uint32_t saved_val;
 
     //bit4 uart & bit19 cannot do reset
     if (module == 0xFFFFFFFF) {
@@ -337,15 +323,15 @@ void pmu_module_sw_reset_er8130(uint32_t module)
 
     pmu_unlock();
 
-    val  = REG_R32(PCRMU_MODULE_SWRST_REG_ADDR);
-    val |= module;
-    REG_W32(PCRMU_MODULE_SWRST_REG_ADDR, val);
+    saved_val = REG_R32(PCRMU_MODULE_SWRST_REG_ADDR);
+    REG_W32(PCRMU_MODULE_SWRST_REG_ADDR, saved_val | module);
 
-    // need to toggle to 0
-    REG_W32(PCRMU_MODULE_SWRST_REG_ADDR, 0x0);
+    // Restore reset bits that were already asserted before this call.
+    REG_W32(PCRMU_MODULE_SWRST_REG_ADDR, saved_val);
 
     pmu_lock();
 }
+
 /**
  * @brief Set the internal clock source.
  * @param clk_src [0] : 32KHz, [1] : 16KHz
@@ -594,3 +580,51 @@ void pmu_clear_warm_reset_info_er8130(void)
     REG_W32(PCRMU_WARM_RESET_INFO_ADDR, CLEAR_WARM_RESET_INFO_VALUE);
     pmu_lock();
 }
+
+/*============================================================================
+ * WMBUS mode: WMBUS-specific BBP clocks. pmu_set_bbp_rate_er8130() above
+ * serves the other PHY modes and has no WMBUS code.
+ *==========================================================================*/
+#if CHIP_RADIO_HAS_W_MBUS
+
+void pmu_set_bbp_cic_clk_wmbus(uint8_t dr_idx)
+{
+    uint32_t cic_table[3] = {0x1A01040D, 0x08010404, 0x0501010A};
+
+    pmu_unlock();
+    REG_W32(PCRMU_BBP_CLK_REG_ADDR, cic_table[dr_idx]);
+    pmu_lock();
+}
+
+void pmu_set_bbp_rate_wmbus(uint8_t mod_type, uint32_t data_rate)
+{
+    uint32_t bbp_rate = 0;
+
+    if (mod_type == MOD_TYPE_GFSK) {
+        switch (data_rate) {
+            // case DATA_RATE_100K:
+            //     bbp_rate = 0x0501010A;
+            //     break;
+            case DATA_RATE_50K:
+                bbp_rate = 0x0501010A;
+                break;
+        }
+    } else if (mod_type == MOD_TYPE_FSK) {
+        switch (data_rate) {
+            case DATA_RATE_4P8K:
+                bbp_rate = 0x32010A0A;
+                break;
+            case DATA_RATE_32P768K:
+                bbp_rate = 0x07010207;
+                break;
+            case DATA_RATE_100K:
+            default:
+                bbp_rate = 0x02010104;
+                break;
+        }
+    }
+
+    pmu_set_bbp_rate_directly_er8130(bbp_rate);
+}
+
+#endif /* CHIP_RADIO_HAS_W_MBUS */

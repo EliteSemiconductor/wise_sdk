@@ -1,5 +1,6 @@
 var wise__spi__api_8h =
 [
+    [ "WISE_SPI_SLAVE_DUMMY_CYCLES", "group___w_i_s_e___s_p_i.html#ga2a8d60fe1772226d17a2e0d225ba73ba", null ],
     [ "SPI_EVT_CALLBACK_T", "group___w_i_s_e___s_p_i.html#gaf2a63f5faffafd12d657f338485c03d1", null ],
     [ "SPI_STATE", "group___w_i_s_e___s_p_i.html#ga5c94794b59ef8fd0fd786422d4c07f12", [
       [ "E_SPI_STATE_OFF", "group___w_i_s_e___s_p_i.html#gga5c94794b59ef8fd0fd786422d4c07f12a53f6e3c359b57c7416ecd2f5995934a3", null ],
@@ -94,6 +95,7 @@ var wise__spi__api_8h =
     ] ],
     [ "wise_spi_close", "group___w_i_s_e___s_p_i.html#gaad0d91d8aa9b7e0760b383a972854db9", null ],
     [ "wise_spi_deinit", "group___w_i_s_e___s_p_i.html#gabb614c9dc6d08a38014b179742869328", null ],
+    [ "wise_spi_get_dummy_len", "group___w_i_s_e___s_p_i.html#ga366a0e622ae5cb0fa0ae46aa557092e1", null ],
     [ "wise_spi_init", "group___w_i_s_e___s_p_i.html#gaf0e2e6ca984091d2416c6fc342bc51db", null ],
     [ "wise_spi_master_open", "group___w_i_s_e___s_p_i.html#ga7f525645d1eda129f38842550119efa1", null ],
     [ "wise_spi_msg_xfer", "group___w_i_s_e___s_p_i.html#ga834102054fc65b087e7bbad62096d7a8", null ],

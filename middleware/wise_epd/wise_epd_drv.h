@@ -71,6 +71,9 @@ struct WISE_EPD_DRV_S {
     WISE_EPD_TIMING_T    timing;             /**< Power-up and reset delays. */
     uint32_t             reset_timeout_ms;   /**< Max wait for idle after hardware reset. */
     uint32_t             refresh_timeout_ms; /**< Max wait for a full refresh to finish. */
+    uint8_t              no_bus;             /**< 1 = no SPI/GPIO panel (e.g. a virtual panel): the middleware skips power,
+                                                  reset, BUSY and bus open/close, and the ops must not use wise_epd_bus_*.
+                                                  busy_level, timing and the timeouts are then unused. */
 
     /**
      * @brief Send the panel initialization sequence. May be NULL.

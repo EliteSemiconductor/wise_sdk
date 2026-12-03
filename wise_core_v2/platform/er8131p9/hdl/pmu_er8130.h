@@ -24,7 +24,7 @@
 //    HDL_PMU_EXTCLK_SRC_32K = 2,
 //};
 
-void pmu_set_pwr_mode_er8130(uint8_t mode);
+HAL_STATUS pmu_set_pwr_mode_er8130(uint8_t mode);
 void pmu_set_sw_reset_er8130(void);
 void pmu_module_clk_enable_er8130(uint32_t module_idx);
 void pmu_module_clk_disable_er8130(uint32_t module_idx);
@@ -33,8 +33,12 @@ void pmu_set_dyn_gate_er8130(uint8_t gate_idx);
 void pmu_set_clk_src_align_er8130(uint8_t clk_src);
 void pmu_set_mcu_clk_factor_er8130(uint8_t clk_fact);
 void pmu_set_bbp_cic_clk_er8130(uint8_t osr, uint8_t dr_idx);
-void pmu_set_bbp_mbus_cic_clk_er8130(uint8_t dr_idx);
-void pmu_set_bbp_rate_er8130(uint8_t phy_mode, uint8_t mod_type, uint32_t data_rate, uint8_t mod_idx);
+void pmu_set_bbp_rate_er8130(uint8_t phy_mode, uint32_t data_rate);
+#if CHIP_RADIO_HAS_W_MBUS
+void pmu_set_bbp_cic_clk_wmbus(uint8_t dr_idx);
+void pmu_set_bbp_rate_wmbus(uint8_t mod_type, uint32_t data_rate);
+#endif
+void pmu_set_bbp_rate_directly_er8130(uint32_t bbp_clk_val);
 void pmu_set_csr_clk_gated_er8130(uint8_t on_off);
 void pmu_module_sw_reset_er8130(uint32_t module);
 void pmu_set_bod_reset_en_er8130(uint8_t enable);

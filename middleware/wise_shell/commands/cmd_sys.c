@@ -324,7 +324,7 @@ static bool parse_u8(const char *s, uint8_t *out)
 
 int _asaradcCmd(int argc, char **argv)
 {
-    if (argc < 2) {
+    if (argc < 3) {
         asaradc_print_usage();
         return -1;
     }
@@ -342,9 +342,9 @@ int _asaradcCmd(int argc, char **argv)
         return SHLCMD_HIST | SHLCMD_DONE;
     }
 
-    /* asaradc config <ver> <scaler_en> <scaler_lv> <fetch> <t1> <t2> <daf_en> <daf_shift> <vin> */
+    /* asaradc config <verf> <fetch> <t1> <t2> <daf_en> <daf_shift> <vin> */
     if (strcmp(sub, "config") == 0) {
-        if (argc < 9) {
+        if (argc < 10) {
             asaradc_print_usage();
             return -1;
         }
@@ -385,7 +385,7 @@ int _asaradcCmd(int argc, char **argv)
 
     /* asaradc irq on|off|check|clear */
     if (strcmp(sub, "irq") == 0) {
-        if (argc < 3) {
+        if (argc < 4) {
             asaradc_print_usage();
             return -1;
         }
@@ -428,7 +428,7 @@ int _asaradcCmd(int argc, char **argv)
 
     /* asaradc once <vin> */
     if (strcmp(sub, "once") == 0) {
-        if (argc < 3) {
+        if (argc < 4) {
             asaradc_print_usage();
             return -1;
         }
@@ -465,10 +465,12 @@ int _asaradcCmd(int argc, char **argv)
         }
 
         for (size_t i = 0; i < num_points; ++i) {
-            if (!parse_u16_dec_hex(argv[3 + i * 2], &code_list[i]) || !parse_u16_dec_hex(argv[4 + i * 2], (uint16_t *)&mv_list[i])) {
+            uint16_t mv_u16;
+            if (!parse_u16_dec_hex(argv[3 + i * 2], &code_list[i]) || !parse_u16_dec_hex(argv[4 + i * 2], &mv_u16)) {
                 printf("asaradc: parse error at pair %u\n", i);
                 return -1;
             }
+            mv_list[i] = (int32_t)mv_u16;
         }
 
         bool ok = wise_asaradc_cal_table_set(code_list, mv_list, num_points, true); // clamp = true

@@ -137,6 +137,11 @@ Data Structures</h2></td></tr>
 <tr class="memitem:WISE_5FSPI_5FXFER_5FMSG_5FT" id="r_WISE_5FSPI_5FXFER_5FMSG_5FT"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html">WISE_SPI_XFER_MSG_T</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-transfer SPI message descriptor.  <a href="struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga2a8d60fe1772226d17a2e0d225ba73ba" id="r_ga2a8d60fe1772226d17a2e0d225ba73ba"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group___w_i_s_e___s_p_i.html#ga2a8d60fe1772226d17a2e0d225ba73ba">WISE_SPI_SLAVE_DUMMY_CYCLES</a>&#160;&#160;&#160;8</td></tr>
+<tr class="memdesc:ga2a8d60fe1772226d17a2e0d225ba73ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dummy clock cycles an ER81xx SPI slave expects after a built-in data command (read/write data, single/dual/quad). Fixed by hardware.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
 <tr class="memitem:gaf2a63f5faffafd12d657f338485c03d1" id="r_gaf2a63f5faffafd12d657f338485c03d1"><td class="memItemLeft">typedef void(*&#160;</td><td class="memItemRight"><a class="el" href="group___w_i_s_e___s_p_i.html#gaf2a63f5faffafd12d657f338485c03d1">SPI_EVT_CALLBACK_T</a>) (uint8_t spi_channel, uint32_t spi_event, void *context)</td></tr>
@@ -274,6 +279,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga0d39d035b567a6c8a4c8e2a137d2c13c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicate that the SPI slave is ready to receive commands.  <br /></td></tr>
 <tr class="memitem:gad95f054c0aa68d05713038384ab845c3" id="r_gad95f054c0aa68d05713038384ab845c3"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="group___w_i_s_e___s_p_i.html#gad95f054c0aa68d05713038384ab845c3">wise_spi_slave_get_recv_count</a> (uint8_t spi_channel)</td></tr>
 <tr class="memdesc:gad95f054c0aa68d05713038384ab845c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of bytes received by the SPI slave.  <br /></td></tr>
+<tr class="memitem:ga366a0e622ae5cb0fa0ae46aa557092e1" id="r_ga366a0e622ae5cb0fa0ae46aa557092e1"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="group___w_i_s_e___s_p_i.html#ga366a0e622ae5cb0fa0ae46aa557092e1">wise_spi_get_dummy_len</a> (uint8_t spi_channel, uint8_t dummy_cycles, uint8_t *dummy_len)</td></tr>
+<tr class="memdesc:ga366a0e622ae5cb0fa0ae46aa557092e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a dummy clock count into the dummy_len of <a class="el" href="struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html" title="Per-transfer SPI message descriptor.">WISE_SPI_XFER_MSG_T</a>.  <br /></td></tr>
 <tr class="memitem:ga9220eebf2fef3caf3e31942122d991b8" id="r_ga9220eebf2fef3caf3e31942122d991b8"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="group___w_i_s_e___s_p_i.html#ga9220eebf2fef3caf3e31942122d991b8">wise_spi_slave_get_cmd</a> (uint8_t spi_channel)</td></tr>
 <tr class="memdesc:ga9220eebf2fef3caf3e31942122d991b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the most recent SPI command received in slave mode.  <br /></td></tr>
 <tr class="memitem:gab54c95f98d58a83c5d6bed4288d0b04e" id="r_gab54c95f98d58a83c5d6bed4288d0b04e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___w_i_s_e___s_p_i.html#gab54c95f98d58a83c5d6bed4288d0b04e">wise_spi_slave_prepare</a> (uint8_t spi_channel, void *tx_fifo_ptr, uint16_t tx_unit_count)</td></tr>

@@ -1,5 +1,3 @@
-/demo_radio_trx/
-/demo_wmbus_phy_meter/
-/demo_boot_loader/
-/demo_wmbus_phy_other/
-/demo_wmbus_phy_meter_sleep/
+# Build output of every Eclipse configuration (one directory per configuration)
+/demo_*/
+/_demo_template/

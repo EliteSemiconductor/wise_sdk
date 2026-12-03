@@ -156,6 +156,35 @@ WISE_STATUS wise_spi_msg_xfer(uint8_t spi_channel, WISE_SPI_XFER_MSG_T *msg)
     return hal_intf_spi_xfer_exec(spi_channel, &fmt, msg->tx_data_buff, msg->rx_data_buff);
 }
 
+WISE_STATUS wise_spi_get_dummy_len(uint8_t spi_channel, uint8_t dummy_cycles, uint8_t *dummy_len)
+{
+    WISE_STATUS status = _spi_check_opened(spi_channel);
+
+    if (status != WISE_SUCCESS) {
+        return status;
+    }
+    if (dummy_len == NULL) {
+        return WISE_FAIL;
+    }
+
+    const HAL_SPI_CONF_T *cfg = &spi_ctrl_array[spi_channel].cfg;
+    uint32_t lanes            = (cfg->io_mode == WISE_SPI_IO_DUAL) ? 2 : (cfg->io_mode == WISE_SPI_IO_QUAD) ? 4 : 1;
+    /* Clocks of one dummy unit; lanes * cycles must be a whole number of frames. */
+    uint32_t bits = (uint32_t)dummy_cycles * lanes;
+
+    if (cfg->data_bit_width == 0 || bits == 0 || (bits % cfg->data_bit_width) != 0) {
+        return WISE_FAIL;
+    }
+
+    uint32_t units = bits / cfg->data_bit_width;
+    if (units > 4) {
+        return WISE_FAIL;
+    }
+
+    *dummy_len = (uint8_t)units;
+    return WISE_SUCCESS;
+}
+
 WISE_STATUS wise_spi_write(uint8_t spi_channel, void *data_ptr, uint16_t len)
 {
     WISE_SPI_XFER_MSG_T trans_msg = {0};

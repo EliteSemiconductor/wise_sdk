@@ -46,6 +46,7 @@ var wise__nfc__api_8h =
     [ "wise_nfc_set_interrupt_idx", "group___w_i_s_e___n_f_c.html#ga030e3ae93b047eea1762523d89f5202c", null ],
     [ "wise_nfc_set_mem_lock_mode", "group___w_i_s_e___n_f_c.html#gab1ad397791464b6a8196ea6499bc1490", null ],
     [ "wise_nfc_set_mem_work_mode", "group___w_i_s_e___n_f_c.html#gad6e5ed34c1677b55ef766076739f6d4c", null ],
+    [ "wise_nfc_set_uri", "group___w_i_s_e___n_f_c.html#ga45df51b4643f7ff7c9d43a8507e7215d", null ],
     [ "wise_nfc_set_wakeup_config", "group___w_i_s_e___n_f_c.html#gae43bf615aa99b556cb4b1b3ef9e9fdca", null ],
     [ "wise_nfc_switch_pwr_src", "group___w_i_s_e___n_f_c.html#ga7652600d64f82c48a1665ef127579043", null ],
     [ "wise_nfc_unregister_int_callback", "group___w_i_s_e___n_f_c.html#ga90593959af706a9e8f6ea25b6878121b", null ]

@@ -113,6 +113,11 @@ void hal_drv_gptmr_set_cnt(uint8_t gptmr_idx, uint32_t cnt)
     gptmr_set_cnt_er8130(gptmr_channel[gptmr_idx], cnt);
 }
 
+void hal_drv_gptmr_set_value(uint8_t gptmr_idx, uint32_t value)
+{
+    gptmr_set_value_er8130(gptmr_channel[gptmr_idx], value);
+}
+
 void hal_drv_gptmr_set_freq(uint8_t gptmr_idx, uint32_t freq)
 {
     gptmr_set_freq_er8130(gptmr_channel[gptmr_idx], freq);

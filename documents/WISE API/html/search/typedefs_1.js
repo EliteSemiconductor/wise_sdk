@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['gpio_5fuser_5fisr_5fcb_0',['GPIO_USER_ISR_CB',['../group___w_i_s_e___g_p_i_o.html#gae467385ffb380d8d124fe6fa021a4e24',1,'wise_gpio_api.h']]]
+  ['core_5firq_5fstate_5ft_0',['core_irq_state_t',['../group___w_i_s_e___c_o_r_e.html#ga00269a5979292e0d7fc08b8d84206af1',1,'wise_core.h']]]
 ];

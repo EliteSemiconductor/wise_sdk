@@ -10,6 +10,7 @@ var wise__uart__api_8h =
     [ "wise_uart_disable_interrupt", "group___w_i_s_e___u_a_r_t.html#ga1c140c89a3f79a0a265133eb3cdfeb1a", null ],
     [ "wise_uart_enable", "group___w_i_s_e___u_a_r_t.html#gafd6f7aca69e85a8f2c188cf6ea77fd4a", null ],
     [ "wise_uart_enable_interrupt", "group___w_i_s_e___u_a_r_t.html#ga89c9d6e951d577ba0ae5453fc167482c", null ],
+    [ "wise_uart_flush_tx", "group___w_i_s_e___u_a_r_t.html#gaf3c14da12f45765ffc44ea5b2254bbbb", null ],
     [ "wise_uart_get_last_error", "group___w_i_s_e___u_a_r_t.html#ga9c5a93263f9bc1f7e495429e18b9ad81", null ],
     [ "wise_uart_get_line_status", "group___w_i_s_e___u_a_r_t.html#gaa658e4a04587375b77d1de8bd0178e16", null ],
     [ "wise_uart_init", "group___w_i_s_e___u_a_r_t.html#gadeb1e30bf15f375613de64b05e0cee0e", null ],

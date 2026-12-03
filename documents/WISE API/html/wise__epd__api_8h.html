@@ -611,14 +611,14 @@ Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">drv</td><td>Panel driver, e.g. one declared in <a class="el" href="wise__epd__drivers_8h.html" title="EPD panel drivers available to wise_epd_init, and board-level panel selection.">wise_epd_drivers.h</a>. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">cfg</td><td>Board wiring. Copied; need not stay valid after the call.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cfg</td><td>Board wiring. Copied; need not stay valid after the call. Ignored, and may be NULL, for a driver without a bus such as <a class="el" href="wise__epd__drivers_8h.html#a60f215186fa18846f27380b2e00e5f5d">wise_epd_drv_virtual_bw_128x80</a>.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="retval"><dt>Return values</dt><dd>
   <table class="retval">
     <tr><td class="paramname">WISE_SUCCESS</td><td>Ready to display. </td></tr>
-    <tr><td class="paramname">WISE_EPD_ERR_PARAM</td><td><code class="param">drv</code> or <code class="param">cfg</code> is NULL or invalid. </td></tr>
+    <tr><td class="paramname">WISE_EPD_ERR_PARAM</td><td><code class="param">drv</code> is NULL or invalid, or <code class="param">cfg</code> is NULL or invalid for a driver that drives a real panel. </td></tr>
   </table>
   </dd>
 </dl>

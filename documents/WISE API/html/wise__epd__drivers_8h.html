@@ -121,20 +121,33 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('wise__epd__dri
 
 <p>EPD panel drivers available to <a class="el" href="wise__epd__api_8h.html#a9466415290aad47e1fbab61b538cf2dc" title="Select the panel driver and board wiring.">wise_epd_init</a>, and board-level panel selection.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="wise__epd__api_8h_source.html">wise_epd_api.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;es_platform_components.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="wise__epd__api_8h_source.html">wise_epd_api.h</a>&quot;</code><br />
 </div>
 <p><a href="wise__epd__drivers_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
+<tr class="memitem:a0c35220c008c5df899780994ca178d46" id="r_a0c35220c008c5df899780994ca178d46"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a0c35220c008c5df899780994ca178d46">WISE_EPD_PANEL_PRESENT</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:a0c35220c008c5df899780994ca178d46"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 when the board config selects a panel, 0 when EPD_PANEL is not defined or is <a class="el" href="#a2c9dfdd30401860ecc51d913a93135f2">WISE_EPD_PANEL_NONE</a>.  <br /></td></tr>
+<tr class="memitem:a717123ad6d62cb73816729559bdf43ee" id="r_a717123ad6d62cb73816729559bdf43ee"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a717123ad6d62cb73816729559bdf43ee">WISE_EPD_DRV_ENABLED</a>(id)</td></tr>
+<tr class="memdesc:a717123ad6d62cb73816729559bdf43ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-zero when the driver for panel <code class="param">id</code> is part of the build.  <br /></td></tr>
 <tr id="define-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Panel IDs for EPD_PANEL</div></td></tr>
+<tr class="memitem:a2c9dfdd30401860ecc51d913a93135f2" id="r_a2c9dfdd30401860ecc51d913a93135f2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2c9dfdd30401860ecc51d913a93135f2">WISE_EPD_PANEL_NONE</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memitem:ab181d0521c8d5037c563062e40e6b7f8" id="r_ab181d0521c8d5037c563062e40e6b7f8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab181d0521c8d5037c563062e40e6b7f8">WISE_EPD_PANEL_JD_BWRY_122X250</a>&#160;&#160;&#160;1</td></tr>
 <tr class="memitem:aab684fc733fc31620c732bc227297b75" id="r_aab684fc733fc31620c732bc227297b75"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aab684fc733fc31620c732bc227297b75">WISE_EPD_PANEL_JD79651_BWR_152X296</a>&#160;&#160;&#160;2</td></tr>
+<tr class="memitem:ad3643a55f36c68ff651a0946d57a9494" id="r_ad3643a55f36c68ff651a0946d57a9494"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad3643a55f36c68ff651a0946d57a9494">WISE_EPD_PANEL_XT_E0266A146</a>&#160;&#160;&#160;3</td></tr>
+<tr class="memitem:a226c5c940781e6bc563069c570cacbdc" id="r_a226c5c940781e6bc563069c570cacbdc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a226c5c940781e6bc563069c570cacbdc">WISE_EPD_PANEL_ID_MAX</a>&#160;&#160;&#160;255</td></tr>
+<tr class="memitem:ad9f5a7b9dd8e669059e232b05d197a4a" id="r_ad9f5a7b9dd8e669059e232b05d197a4a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad9f5a7b9dd8e669059e232b05d197a4a">WISE_EPD_PANEL_VIRTUAL_BW_128X80</a>&#160;&#160;&#160;<a class="el" href="#a226c5c940781e6bc563069c570cacbdc">WISE_EPD_PANEL_ID_MAX</a></td></tr>
+<tr class="memitem:a3fbcc088d60267c8dcaba5ae2f306865" id="r_a3fbcc088d60267c8dcaba5ae2f306865"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a3fbcc088d60267c8dcaba5ae2f306865">WISE_EPD_PANEL_VIRTUAL_BWR_128X80</a>&#160;&#160;&#160;(<a class="el" href="#a226c5c940781e6bc563069c570cacbdc">WISE_EPD_PANEL_ID_MAX</a> - 1)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ac112bdf547a11decdd65cacf63d4ac70" id="r_ac112bdf547a11decdd65cacf63d4ac70"><td class="memItemLeft">const <a class="el" href="wise__epd__api_8h.html#a77dae65185c878a36b8aa34a0113da9b">WISE_EPD_DRV_T</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac112bdf547a11decdd65cacf63d4ac70">wise_epd_drv_jd_bwry_122x250</a></td></tr>
 <tr class="memitem:a2dd5630cefd3686eeec8becb4f940332" id="r_a2dd5630cefd3686eeec8becb4f940332"><td class="memItemLeft">const <a class="el" href="wise__epd__api_8h.html#a77dae65185c878a36b8aa34a0113da9b">WISE_EPD_DRV_T</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2dd5630cefd3686eeec8becb4f940332">wise_epd_drv_jd79651_bwr_152x296</a></td></tr>
+<tr class="memitem:aaaf23d1beb43438f7c3f38229ca903f6" id="r_aaaf23d1beb43438f7c3f38229ca903f6"><td class="memItemLeft">const <a class="el" href="wise__epd__api_8h.html#a77dae65185c878a36b8aa34a0113da9b">WISE_EPD_DRV_T</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaaf23d1beb43438f7c3f38229ca903f6">wise_epd_drv_xt_e0266a146</a></td></tr>
+<tr class="memitem:a60f215186fa18846f27380b2e00e5f5d" id="r_a60f215186fa18846f27380b2e00e5f5d"><td class="memItemLeft">const <a class="el" href="wise__epd__api_8h.html#a77dae65185c878a36b8aa34a0113da9b">WISE_EPD_DRV_T</a>&#160;</td><td class="memItemRight"><a class="el" href="#a60f215186fa18846f27380b2e00e5f5d">wise_epd_drv_virtual_bw_128x80</a></td></tr>
+<tr class="memitem:acae5a8bbb778a1502a0da2338cf9b7d3" id="r_acae5a8bbb778a1502a0da2338cf9b7d3"><td class="memItemLeft">const <a class="el" href="wise__epd__api_8h.html#a77dae65185c878a36b8aa34a0113da9b">WISE_EPD_DRV_T</a>&#160;</td><td class="memItemRight"><a class="el" href="#acae5a8bbb778a1502a0da2338cf9b7d3">wise_epd_drv_virtual_bwr_128x80</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>EPD panel drivers available to <a class="el" href="wise__epd__api_8h.html#a9466415290aad47e1fbab61b538cf2dc" title="Select the panel driver and board wiring.">wise_epd_init</a>, and board-level panel selection. </p>
@@ -143,10 +156,50 @@ Variables</h2></td></tr>
 </div><!-- fragment --><p> Application code then uses only the selected-panel macros: </p><div class="fragment"><div class="line"><span class="keyword">static</span> uint8_t frame[WISE_EPD_PANEL_FRAME_BYTES];</div>
 <div class="line"><a class="code hl_function" href="wise__epd__api_8h.html#a9466415290aad47e1fbab61b538cf2dc">wise_epd_init</a>(&amp;WISE_EPD_PANEL_DRIVER, &amp;cfg);</div>
 <div class="ttc" id="awise__epd__api_8h_html_a9466415290aad47e1fbab61b538cf2dc"><div class="ttname"><a href="wise__epd__api_8h.html#a9466415290aad47e1fbab61b538cf2dc">wise_epd_init</a></div><div class="ttdeci">WISE_STATUS wise_epd_init(const WISE_EPD_DRV_T *drv, const WISE_EPD_CFG_T *cfg)</div><div class="ttdoc">Select the panel driver and board wiring.</div></div>
-</div><!-- fragment --><p>Each driver is in its own source file under drivers/; unused drivers are dropped by the linker (&ndash;gc-sections). </p>
+</div><!-- fragment --><p>Each driver is in its own source file under drivers/. When EPD_PANEL is set, only the selected driver is compiled (and declared); the other driver files compile to nothing, so their code never reaches the image. Without EPD_PANEL every driver is built, for code that picks a driver at run time. </p>
 
 <p class="definition">Definition in file <a class="el" href="wise__epd__drivers_8h_source.html">wise_epd_drivers.h</a>.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="a717123ad6d62cb73816729559bdf43ee" name="a717123ad6d62cb73816729559bdf43ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a717123ad6d62cb73816729559bdf43ee">&#9670;&#160;</a></span>WISE_EPD_DRV_ENABLED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WISE_EPD_DRV_ENABLED</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">1</div>
+</div><!-- fragment -->
+<p>Non-zero when the driver for panel <code class="param">id</code> is part of the build. </p>
+<p>Used in <code>#if</code> by each driver source and by the declarations below: true only for the selected EPD_PANEL, for every panel when EPD_PANEL is not set, and for none of them when EPD_PANEL is <a class="el" href="#a2c9dfdd30401860ecc51d913a93135f2">WISE_EPD_PANEL_NONE</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__epd__drivers_8h_source.html#l00079">79</a> of file <a class="el" href="wise__epd__drivers_8h_source.html">wise_epd_drivers.h</a>.</p>
+
+</div>
+</div>
+<a id="a226c5c940781e6bc563069c570cacbdc" name="a226c5c940781e6bc563069c570cacbdc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a226c5c940781e6bc563069c570cacbdc">&#9670;&#160;</a></span>WISE_EPD_PANEL_ID_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WISE_EPD_PANEL_ID_MAX&#160;&#160;&#160;255</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Largest legal EPD_PANEL value; real panels count up from 1, virtual ones down from here. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__epd__drivers_8h_source.html#l00047">47</a> of file <a class="el" href="wise__epd__drivers_8h_source.html">wise_epd_drivers.h</a>.</p>
+
+</div>
+</div>
 <a id="aab684fc733fc31620c732bc227297b75" name="aab684fc733fc31620c732bc227297b75"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aab684fc733fc31620c732bc227297b75">&#9670;&#160;</a></span>WISE_EPD_PANEL_JD79651_BWR_152X296</h2>
 
@@ -160,7 +213,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p><a class="el" href="#a2dd5630cefd3686eeec8becb4f940332">wise_epd_drv_jd79651_bwr_152x296</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__epd__drivers_8h_source.html#l00041">41</a> of file <a class="el" href="wise__epd__drivers_8h_source.html">wise_epd_drivers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__epd__drivers_8h_source.html#l00045">45</a> of file <a class="el" href="wise__epd__drivers_8h_source.html">wise_epd_drivers.h</a>.</p>
 
 </div>
 </div>
@@ -177,7 +230,94 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p><a class="el" href="#ac112bdf547a11decdd65cacf63d4ac70">wise_epd_drv_jd_bwry_122x250</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__epd__drivers_8h_source.html#l00040">40</a> of file <a class="el" href="wise__epd__drivers_8h_source.html">wise_epd_drivers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__epd__drivers_8h_source.html#l00044">44</a> of file <a class="el" href="wise__epd__drivers_8h_source.html">wise_epd_drivers.h</a>.</p>
+
+</div>
+</div>
+<a id="a2c9dfdd30401860ecc51d913a93135f2" name="a2c9dfdd30401860ecc51d913a93135f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c9dfdd30401860ecc51d913a93135f2">&#9670;&#160;</a></span>WISE_EPD_PANEL_NONE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WISE_EPD_PANEL_NONE&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>No panel on this board: no driver, no WISE_EPD_PANEL_* selection. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__epd__drivers_8h_source.html#l00043">43</a> of file <a class="el" href="wise__epd__drivers_8h_source.html">wise_epd_drivers.h</a>.</p>
+
+</div>
+</div>
+<a id="a0c35220c008c5df899780994ca178d46" name="a0c35220c008c5df899780994ca178d46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c35220c008c5df899780994ca178d46">&#9670;&#160;</a></span>WISE_EPD_PANEL_PRESENT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WISE_EPD_PANEL_PRESENT&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>1 when the board config selects a panel, 0 when EPD_PANEL is not defined or is <a class="el" href="#a2c9dfdd30401860ecc51d913a93135f2">WISE_EPD_PANEL_NONE</a>. </p>
+<p>For <code>#if</code> in application code that should only exist on boards with a panel (for example an EPD test command). </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__epd__drivers_8h_source.html#l00066">66</a> of file <a class="el" href="wise__epd__drivers_8h_source.html">wise_epd_drivers.h</a>.</p>
+
+</div>
+</div>
+<a id="ad9f5a7b9dd8e669059e232b05d197a4a" name="ad9f5a7b9dd8e669059e232b05d197a4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9f5a7b9dd8e669059e232b05d197a4a">&#9670;&#160;</a></span>WISE_EPD_PANEL_VIRTUAL_BW_128X80</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WISE_EPD_PANEL_VIRTUAL_BW_128X80&#160;&#160;&#160;<a class="el" href="#a226c5c940781e6bc563069c570cacbdc">WISE_EPD_PANEL_ID_MAX</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="#a60f215186fa18846f27380b2e00e5f5d">wise_epd_drv_virtual_bw_128x80</a> (UART text output, no hardware) </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__epd__drivers_8h_source.html#l00048">48</a> of file <a class="el" href="wise__epd__drivers_8h_source.html">wise_epd_drivers.h</a>.</p>
+
+</div>
+</div>
+<a id="a3fbcc088d60267c8dcaba5ae2f306865" name="a3fbcc088d60267c8dcaba5ae2f306865"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fbcc088d60267c8dcaba5ae2f306865">&#9670;&#160;</a></span>WISE_EPD_PANEL_VIRTUAL_BWR_128X80</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WISE_EPD_PANEL_VIRTUAL_BWR_128X80&#160;&#160;&#160;(<a class="el" href="#a226c5c940781e6bc563069c570cacbdc">WISE_EPD_PANEL_ID_MAX</a> - 1)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="#acae5a8bbb778a1502a0da2338cf9b7d3">wise_epd_drv_virtual_bwr_128x80</a> (UART text output, no hardware) </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__epd__drivers_8h_source.html#l00049">49</a> of file <a class="el" href="wise__epd__drivers_8h_source.html">wise_epd_drivers.h</a>.</p>
+
+</div>
+</div>
+<a id="ad3643a55f36c68ff651a0946d57a9494" name="ad3643a55f36c68ff651a0946d57a9494"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3643a55f36c68ff651a0946d57a9494">&#9670;&#160;</a></span>WISE_EPD_PANEL_XT_E0266A146</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WISE_EPD_PANEL_XT_E0266A146&#160;&#160;&#160;3</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="#aaaf23d1beb43438f7c3f38229ca903f6">wise_epd_drv_xt_e0266a146</a> </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__epd__drivers_8h_source.html#l00046">46</a> of file <a class="el" href="wise__epd__drivers_8h_source.html">wise_epd_drivers.h</a>.</p>
 
 </div>
 </div>
@@ -225,6 +365,75 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>2.13" 122 x 250 black / white / yellow / red panel with JD (FITI) controller. Format <a class="el" href="wise__epd__api_8h.html#ab5a7143b3414c7d0131bf742f8c0caf0a52e9c85d4d5a7a26ab87983663d38e60">WISE_EPD_FMT_2BPP_BWRY</a>, 31 bytes per row. BUSY is low while busy. Source: drivers/wise_epd_drv_jd_bwry_122x250.c </p>
+
+</div>
+</div>
+<a id="a60f215186fa18846f27380b2e00e5f5d" name="a60f215186fa18846f27380b2e00e5f5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60f215186fa18846f27380b2e00e5f5d">&#9670;&#160;</a></span>wise_epd_drv_virtual_bw_128x80</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="wise__epd__api_8h.html#a77dae65185c878a36b8aa34a0113da9b">WISE_EPD_DRV_T</a> wise_epd_drv_virtual_bw_128x80</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Virtual 128 x 80 black / white panel with no hardware: each frame is drawn as text on a UART, ' ' for pixel value 0 and '*' for 1, one line per row. Format <a class="el" href="wise__epd__api_8h.html#ab5a7143b3414c7d0131bf742f8c0caf0a1ab10714bdcdd5c4888abf312c7eff0e">WISE_EPD_FMT_1BPP_BW</a>, 16 bytes per row. Needs no wiring (wise_epd_init accepts a NULL cfg). UART: WISE_EPD_VIRTUAL_UART, default STDIO_UART_PORT. Source: drivers/wise_epd_drv_virtual_bw_128x80.c </p>
+
+</div>
+</div>
+<a id="acae5a8bbb778a1502a0da2338cf9b7d3" name="acae5a8bbb778a1502a0da2338cf9b7d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acae5a8bbb778a1502a0da2338cf9b7d3">&#9670;&#160;</a></span>wise_epd_drv_virtual_bwr_128x80</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="wise__epd__api_8h.html#a77dae65185c878a36b8aa34a0113da9b">WISE_EPD_DRV_T</a> wise_epd_drv_virtual_bwr_128x80</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Virtual 128 x 80 black / white / red panel with no hardware: each frame is drawn as text on a UART, one line per row: ' ' for pixel value 0 (black), '*' for 1 (white), '.' for 2 and 3 (yellow shows as red in this format). Format <a class="el" href="wise__epd__api_8h.html#ab5a7143b3414c7d0131bf742f8c0caf0ac7579375752bf014c961ee6efa9f0ca7">WISE_EPD_FMT_2BPP_BWR</a>, 32 bytes per row. Needs no wiring (wise_epd_init accepts a NULL cfg). UART: WISE_EPD_VIRTUAL_UART, default STDIO_UART_PORT. Source: drivers/wise_epd_drv_virtual_bwr_128x80.c </p>
+
+</div>
+</div>
+<a id="aaaf23d1beb43438f7c3f38229ca903f6" name="aaaf23d1beb43438f7c3f38229ca903f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaaf23d1beb43438f7c3f38229ca903f6">&#9670;&#160;</a></span>wise_epd_drv_xt_e0266a146</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="wise__epd__api_8h.html#a77dae65185c878a36b8aa34a0113da9b">WISE_EPD_DRV_T</a> wise_epd_drv_xt_e0266a146</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>XT E0266A146 2.66" 152 x 296 black / white / yellow / red panel with JD79661 controller. Format <a class="el" href="wise__epd__api_8h.html#ab5a7143b3414c7d0131bf742f8c0caf0a52e9c85d4d5a7a26ab87983663d38e60">WISE_EPD_FMT_2BPP_BWRY</a>, 38 bytes per row. BUSY is low while busy. Source: drivers/wise_epd_drv_xt_jd79661.c </p>
 
 </div>
 </div>

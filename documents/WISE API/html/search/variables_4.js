@@ -18,6 +18,5 @@ var searchData=
   ['dma_5fenable_15',['dma_enable',['../struct_w_i_s_e___s_p_i___c_o_n_f___t.html#a9c1753ad37de432741fa6d12372d89c8',1,'WISE_SPI_CONF_T::dma_enable'],['../struct_s_t___w_i_s_e___u_a_r_t___c_t_r_l___t.html#a3e31718593df3587291d97cee0f345dc',1,'ST_WISE_UART_CTRL_T::dma_enable']]],
   ['dmaen_16',['dmaEn',['../group___w_i_s_e___i2_c.html#ga2fb84021dbd7de7d7676e14ce436c213',1,'WISE_I2C_CONF_T']]],
   ['dummy_5flen_17',['dummy_len',['../struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#aa36ec6f50ad013db59ca25486dc07c11',1,'WISE_SPI_XFER_MSG_T']]],
-  ['duration_18',['duration',['../struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a5350f59d870787b6c39eeb38ebde109c',1,'WISE_RADIO_CCA_T']]],
-  ['duty_5fpercent_19',['duty_percent',['../struct_w_i_s_e___p_w_m___f_r_e_q___c_o_n_f___t.html#aff0a61b86478c0610ba0319c1cd14ea3',1,'WISE_PWM_FREQ_CONF_T::duty_percent'],['../struct_w_i_s_e___p_w_m_s_l_o_w___f_r_e_q___c_o_n_f___t.html#ad79bbf59637e4f4903104189a7687856',1,'WISE_PWMSLOW_FREQ_CONF_T::duty_percent']]]
+  ['duty_5fpercent_18',['duty_percent',['../struct_w_i_s_e___p_w_m___f_r_e_q___c_o_n_f___t.html#aff0a61b86478c0610ba0319c1cd14ea3',1,'WISE_PWM_FREQ_CONF_T::duty_percent'],['../struct_w_i_s_e___p_w_m_s_l_o_w___f_r_e_q___c_o_n_f___t.html#ad79bbf59637e4f4903104189a7687856',1,'WISE_PWMSLOW_FREQ_CONF_T::duty_percent']]]
 ];

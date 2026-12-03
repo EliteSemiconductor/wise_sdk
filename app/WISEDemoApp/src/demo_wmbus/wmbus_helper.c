@@ -7,19 +7,68 @@
 #include <unistd.h>
 #endif
 
+#include "wise.h"
 #include "wmbus_helper.h"
 #include "util.h"
 
 static const char manuf[3] = {'E', 'S', 'M'};
 static WMBUS_deviceType_t deviceType = WMBUS_DEVICE_WATER_METER;
 static const uint8_t version = 0x02;
+
+/*
+ * Device ID = role marker in the top byte + 24 bits derived from the device
+ * address. The marker keeps the three builds apart in a frame dump; the low
+ * 24 bits make the ID unique per chip instead of the old fixed ...000001.
+ */
 #ifdef WMBUS_DEMO_PHY_METER
-static uint32_t devId = 0xb0000001; //BCD
+#define DEV_ID_ROLE_MARKER          0xB0000000UL
 #elif defined WMBUS_DEMO_PHY_METER_PD
-static uint32_t devId = 0xc0000001; //BCD
+#define DEV_ID_ROLE_MARKER          0xC0000000UL
 #elif defined WMBUS_DEMO_PHY_OTHER
-static uint32_t devId = 0xa0000001; //BCD
+#define DEV_ID_ROLE_MARKER          0xA0000000UL
 #endif
+#define DEV_ID_FALLBACK_LOW24       0x000001UL   /* used when the device address is unavailable */
+
+static uint32_t devId = 0;
+static uint8_t devIdValid = 0;
+
+/**
+ * @brief Fold the 48-bit device address into 24 bits.
+ *
+ * XOR of the upper and lower 3-byte halves, so every address byte
+ * contributes. The result is reproducible on the host from the address
+ * printed in the banner.
+ */
+static uint32_t _dev_addr_to_id24(const uint8_t addr[WISE_DEVICE_ADDR_LEN])
+{
+    uint32_t hi = ((uint32_t)addr[0] << 16) | ((uint32_t)addr[1] << 8) | addr[2];
+    uint32_t lo = ((uint32_t)addr[3] << 16) | ((uint32_t)addr[4] << 8) | addr[5];
+
+    return (hi ^ lo) & 0x00FFFFFFUL;
+}
+
+/* Lazily build the device ID; wise_get_device_addr() is valid after wise_init(). */
+static uint32_t _dev_id(void)
+{
+    if (!devIdValid) {
+        uint8_t addr[WISE_DEVICE_ADDR_LEN];
+        uint32_t low24 = DEV_ID_FALLBACK_LOW24;
+
+        if (WISE_SUCCESS == wise_get_device_addr(addr)) {
+            low24 = _dev_addr_to_id24(addr);
+        }
+
+        devId = DEV_ID_ROLE_MARKER | low24;
+        devIdValid = 1;
+    }
+
+    return devId;
+}
+
+uint32_t wmbus_helper_get_dev_id(void)
+{
+    return _dev_id();
+}
 
 void _wmbus_frame_m_field_2_chars(const uint16_t mfield, char *manuf)
 {
@@ -96,10 +145,11 @@ static uint16_t setupSTLHeader(void *buffer, uint8_t mode, uint8_t ciField, uint
     if (mode == 5) {
         uint8_t iv[16];
         uint16_t mf = _wmbus_frame_chars_2_m_field(manuf);
+        uint32_t id = _dev_id();
 
         //with long transport layer header, the address from the header should be used
         memcpy(iv, &mf, 2);
-        memcpy(iv + 2, &devId, 4);
+        memcpy(iv + 2, &id, 4);
         memcpy(iv + 6, &version, 1);
         memcpy(iv + 7, &deviceType, 1);
         memset(iv + 8, accessNumber, 8);
@@ -123,7 +173,7 @@ static void setupDLLHeader(void *buffer, bool isFrameB, uint16_t frameLength, WM
     dllHeader->cField.detailed.fcvDcf        = fcvDcf;
     dllHeader->cField.detailed.functionCode  = functionCode;
     dllHeader->address.detailed.manufacturer = _wmbus_frame_chars_2_m_field(manuf);
-    dllHeader->address.detailed.id           = devId;
+    dllHeader->address.detailed.id           = _dev_id();
     dllHeader->address.detailed.version      = version;
     dllHeader->address.detailed.deviceType   = deviceType;
 

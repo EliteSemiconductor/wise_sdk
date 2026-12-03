@@ -131,6 +131,12 @@ Files</h2></td></tr>
 Data Structures</h2></td></tr>
 <tr class="memitem:WISE_5FASARADC_5FDATA_5FT" id="r_WISE_5FASARADC_5FDATA_5FT"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___d_a_t_a___t.html">WISE_ASARADC_DATA_T</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">ASARADC reading container (12-bit and high-resolution 27-bit data).  <a href="struct_w_i_s_e___a_s_a_r_a_d_c___d_a_t_a___t.html#details">More...</a><br /></td></tr>
+<tr class="memitem:WISE_5FASARADC_5FBATT_5FCAL_5FT" id="r_WISE_5FASARADC_5FBATT_5FCAL_5FT"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___t.html">WISE_ASARADC_BATT_CAL_T</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Single-point calibration of the battery voltage measurement.  <a href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___t.html#details">More...</a><br /></td></tr>
+<tr class="memitem:WISE_5FASARADC_5FBATT_5FCAL2_5FT" id="r_WISE_5FASARADC_5FBATT_5FCAL2_5FT"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l2___t.html">WISE_ASARADC_BATT_CAL2_T</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Two-point calibration of the battery voltage measurement.  <a href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l2___t.html#details">More...</a><br /></td></tr>
+<tr class="memitem:WISE_5FASARADC_5FBATT_5FCAL_5FDATA_5FT" id="r_WISE_5FASARADC_5FBATT_5FCAL_5FDATA_5FT"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html">WISE_ASARADC_BATT_CAL_DATA_T</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Battery calibration as one block to store in non-volatile memory.  <a href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:WISE_5FSYS_5FBOARD_5FPROPERTY_5FT" id="r_WISE_5FSYS_5FBOARD_5FPROPERTY_5FT"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html">WISE_SYS_BOARD_PROPERTY_T</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">RF and XTAL board-level configuration properties.  <a href="struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SYS_5FSHUTDOWN_5FCFT_5FT" id="r_SYS_5FSHUTDOWN_5FCFT_5FT"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_s_y_s___s_h_u_t_d_o_w_n___c_f_t___t.html">SYS_SHUTDOWN_CFT_T</a></td></tr>
@@ -150,6 +156,15 @@ Macros</h2></td></tr>
 <tr class="memitem:ga01942ac277f3dd299d044a475f0664a8" id="r_ga01942ac277f3dd299d044a475f0664a8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga01942ac277f3dd299d044a475f0664a8">RESET_INFO_CHIP_RST</a>&#160;&#160;&#160;BIT6</td></tr>
 <tr class="memitem:ga60ff8c3c1c9cd285e97b7f0c5d44d513" id="r_ga60ff8c3c1c9cd285e97b7f0c5d44d513"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga60ff8c3c1c9cd285e97b7f0c5d44d513">RESET_INFO_EXT_PMU_RST</a>&#160;&#160;&#160;BIT7</td></tr>
 <tr class="memitem:gaed5a6be4bf87e3a8fd8ae030add68bf1" id="r_gaed5a6be4bf87e3a8fd8ae030add68bf1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gaed5a6be4bf87e3a8fd8ae030add68bf1">WARM_RESET_RELEVANT_MASK</a>&#160;&#160;&#160;(<a class="el" href="#gac441a4bfb97f8880366b393456a3dc9f">RESET_INFO_SYS_REQ</a> | <a class="el" href="#gac087a07a386ae7e485b37fe11fbffd30">RESET_INFO_WDOG_RST</a> | <a class="el" href="#ga109ac7df0f51c103e57f981a290535ec">RESET_INFO_LOCKUP_RST</a> | <a class="el" href="#gad0ad86efdb99aad1a7cedc9690e79180">RESET_INFO_BOD_RST</a> | <a class="el" href="#ga01942ac277f3dd299d044a475f0664a8">RESET_INFO_CHIP_RST</a> | <a class="el" href="#ga60ff8c3c1c9cd285e97b7f0c5d44d513">RESET_INFO_EXT_PMU_RST</a>)</td></tr>
+<tr class="memitem:ga3cea277c81d231040c5fe380561c837a" id="r_ga3cea277c81d231040c5fe380561c837a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga3cea277c81d231040c5fe380561c837a">ASARADC_BATT_MV_MIN</a>&#160;&#160;&#160;1800u</td></tr>
+<tr class="memitem:gab0e686dd2d6b3dc2112b967fb02c68f0" id="r_gab0e686dd2d6b3dc2112b967fb02c68f0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gab0e686dd2d6b3dc2112b967fb02c68f0">ASARADC_BATT_MV_MAX</a>&#160;&#160;&#160;3300u</td></tr>
+<tr class="memitem:ga2d0bb75dfc3267d561861b4486d69909" id="r_ga2d0bb75dfc3267d561861b4486d69909"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga2d0bb75dfc3267d561861b4486d69909">ASARADC_BATT_CAL_MV_MIN</a>&#160;&#160;&#160;1900u</td></tr>
+<tr class="memitem:ga343a9783a2c4cf769d99f6b8c6b9707d" id="r_ga343a9783a2c4cf769d99f6b8c6b9707d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga343a9783a2c4cf769d99f6b8c6b9707d">ASARADC_BATT_CAL_2PT_GAP_MIN_MV</a>&#160;&#160;&#160;600u</td></tr>
+<tr class="memitem:gae82b14d0457d0ff47b60d8e88fa6f972" id="r_gae82b14d0457d0ff47b60d8e88fa6f972"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gae82b14d0457d0ff47b60d8e88fa6f972">ASARADC_BATT_ACCURACY_UNCAL_MV</a>&#160;&#160;&#160;40u</td></tr>
+<tr class="memitem:ga006132644f94b155901b7a9d226a7393" id="r_ga006132644f94b155901b7a9d226a7393"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga006132644f94b155901b7a9d226a7393">ASARADC_BATT_ACCURACY_1PT_MV</a>&#160;&#160;&#160;15u</td></tr>
+<tr class="memitem:gaae96b46087b3ff861b5918e295d98fa9" id="r_gaae96b46087b3ff861b5918e295d98fa9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gaae96b46087b3ff861b5918e295d98fa9">ASARADC_BATT_ACCURACY_2PT_MV</a>&#160;&#160;&#160;6u</td></tr>
+<tr class="memitem:ga3de122dcfe6dc74cd9fe295f91f95a06" id="r_ga3de122dcfe6dc74cd9fe295f91f95a06"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga3de122dcfe6dc74cd9fe295f91f95a06">ASARADC_BATT_CAL_DATA_MAGIC</a>&#160;&#160;&#160;0xBA7Du</td></tr>
+<tr class="memitem:gaec7dd8ec5e182feae1d992f94c7d362d" id="r_gaec7dd8ec5e182feae1d992f94c7d362d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gaec7dd8ec5e182feae1d992f94c7d362d">ASARADC_BATT_CAL_DATA_VERSION</a>&#160;&#160;&#160;1u</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -197,6 +212,11 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#ggad3c7b758c00cc4def04fb573533ccc5bab4e866611a76fa065019857a64b634d9">CACHE_SIZE_8K_BYTE</a> = 1
  }</td></tr>
 <tr class="memdesc:gad3c7b758c00cc4def04fb573533ccc5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selectable XIP flash cache sizes.  <a href="#gad3c7b758c00cc4def04fb573533ccc5b">More...</a><br /></td></tr>
+<tr class="memitem:ga113e19454351cc3376097a7d091d1e62" id="r_ga113e19454351cc3376097a7d091d1e62"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ga113e19454351cc3376097a7d091d1e62">WISE_ASARADC_BATT_CAL_MODE_T</a> { <a class="el" href="#gga113e19454351cc3376097a7d091d1e62ac40ec357c4cb650be772c5e84e5a1646">ASARADC_BATT_CAL_NONE</a> = 0
+, <a class="el" href="#gga113e19454351cc3376097a7d091d1e62a6a406e556f4e51a929a215471b7b7929">ASARADC_BATT_CAL_1PT</a>
+, <a class="el" href="#gga113e19454351cc3376097a7d091d1e62aebbf5899bfd8895226817619f3fca462">ASARADC_BATT_CAL_2PT</a>
+ }</td></tr>
+<tr class="memdesc:ga113e19454351cc3376097a7d091d1e62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Battery voltage conversion used by <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a>, see <a class="el" href="#ga62309978ba06651d5de68e16b018f06d" title="Get the calibration method used by wise_asaradc_read_battery_mv().">wise_asaradc_get_battery_cal_mode()</a>.  <a href="#ga113e19454351cc3376097a7d091d1e62">More...</a><br /></td></tr>
 <tr class="memitem:ga7263c4bb54cc23fea8caa99d7bb440ba" id="r_ga7263c4bb54cc23fea8caa99d7bb440ba"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ga7263c4bb54cc23fea8caa99d7bb440ba">WISE_ASARADC_VREF</a> { <a class="el" href="#gga7263c4bb54cc23fea8caa99d7bb440baae52109e2bd8a6a20bd353f0c1fbb782c">ASARADC_VREF_1P6V</a> = 0
 , <a class="el" href="#gga7263c4bb54cc23fea8caa99d7bb440baaa19038847388c7dfe423e1455ad8a82f">ASARADC_VREF_2P4V</a>
  }</td></tr>
@@ -239,8 +259,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:gad1da5e62516f071f793aa418e040c937"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the chip using hardware reset logic.  <br /></td></tr>
 <tr class="memitem:gad944ad55b1d697b7a8ed11fd400f9d9a" id="r_gad944ad55b1d697b7a8ed11fd400f9d9a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gad944ad55b1d697b7a8ed11fd400f9d9a">wise_sys_set_cpu_pd</a> (void)</td></tr>
 <tr class="memdesc:gad944ad55b1d697b7a8ed11fd400f9d9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Put CPU into power-down mode.  <br /></td></tr>
-<tr class="memitem:ga7f4e1e2139ea8c817d15d96f015de4dd" id="r_ga7f4e1e2139ea8c817d15d96f015de4dd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga7f4e1e2139ea8c817d15d96f015de4dd">wise_sys_enter_sleep_mode</a> (void)</td></tr>
-<tr class="memdesc:ga7f4e1e2139ea8c817d15d96f015de4dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enter MCU sleep mode.  <br /></td></tr>
+<tr class="memitem:gaf91ee193580cefbe4ea20eb3e39d38c8" id="r_gaf91ee193580cefbe4ea20eb3e39d38c8"><td class="memItemLeft">int8_t&#160;</td><td class="memItemRight"><a class="el" href="#gaf91ee193580cefbe4ea20eb3e39d38c8">wise_sys_enter_sleep_mode</a> (void)</td></tr>
+<tr class="memdesc:gaf91ee193580cefbe4ea20eb3e39d38c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enter MCU sleep mode.  <br /></td></tr>
 <tr class="memitem:ga2349809b1d94705bfb9947d5389cbd91" id="r_ga2349809b1d94705bfb9947d5389cbd91"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga2349809b1d94705bfb9947d5389cbd91">wise_sys_enter_shutdown_mode</a> (<a class="el" href="struct_s_y_s___s_h_u_t_d_o_w_n___c_f_t___t.html">SYS_SHUTDOWN_CFT_T</a> shutdownCfg)</td></tr>
 <tr class="memdesc:ga2349809b1d94705bfb9947d5389cbd91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enter MCU shutdown mode.  <br /></td></tr>
 <tr class="memitem:ga22aff9ddef96b1fe9145aef6c0941b5e" id="r_ga22aff9ddef96b1fe9145aef6c0941b5e"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga22aff9ddef96b1fe9145aef6c0941b5e">wise_sys_get_chip_id</a> (void)</td></tr>
@@ -291,6 +311,34 @@ Functions</h2></td></tr>
 <tr class="memdesc:gaf8b4a5a1a468cb9bfa23acb02acbf701"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read 12-bit ASARADC value from a selected input.  <br /></td></tr>
 <tr class="memitem:ga37b852491df689ae4fcd0a6ec7c2b571" id="r_ga37b852491df689ae4fcd0a6ec7c2b571"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga37b852491df689ae4fcd0a6ec7c2b571">wise_asaradc_read_input_hires</a> (<a class="el" href="#ga8a33f69468b0e845ae555b8ef21bfcc4">ASARADC_VIN_SEL_T</a> vin_sel, uint32_t *rawValue)</td></tr>
 <tr class="memdesc:ga37b852491df689ae4fcd0a6ec7c2b571"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read high-resolution (27-bit) ASARADC value.  <br /></td></tr>
+<tr class="memitem:gafb7d536a47435d1537b0350c953b723e" id="r_gafb7d536a47435d1537b0350c953b723e"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#gafb7d536a47435d1537b0350c953b723e">wise_asaradc_read_battery_raw</a> (uint16_t *rawValue)</td></tr>
+<tr class="memdesc:gafb7d536a47435d1537b0350c953b723e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the averaged 12-bit raw value of the battery input.  <br /></td></tr>
+<tr class="memitem:ga7aea65604fabc925d380289cad0b4862" id="r_ga7aea65604fabc925d380289cad0b4862"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga7aea65604fabc925d380289cad0b4862">wise_asaradc_measure_battery_cal_raw</a> (uint16_t *rawValue, uint16_t *spread)</td></tr>
+<tr class="memdesc:ga7aea65604fabc925d380289cad0b4862"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measure the raw value to store as <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___t.html#a66c06df1b609a8e7960de7bf7b7aa762">WISE_ASARADC_BATT_CAL_T::cal_raw</a>.  <br /></td></tr>
+<tr class="memitem:gacf95c0276fd4fe8a510759d4c58a4666" id="r_gacf95c0276fd4fe8a510759d4c58a4666"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#gacf95c0276fd4fe8a510759d4c58a4666">wise_asaradc_set_battery_cal</a> (const <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___t.html">WISE_ASARADC_BATT_CAL_T</a> *cal)</td></tr>
+<tr class="memdesc:gacf95c0276fd4fe8a510759d4c58a4666"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the single-point calibration (advanced use).  <br /></td></tr>
+<tr class="memitem:ga9891210cf421dd953c726941b5650d65" id="r_ga9891210cf421dd953c726941b5650d65"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga9891210cf421dd953c726941b5650d65">wise_asaradc_get_battery_cal</a> (<a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___t.html">WISE_ASARADC_BATT_CAL_T</a> *cal)</td></tr>
+<tr class="memdesc:ga9891210cf421dd953c726941b5650d65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the single-point calibration (advanced use).  <br /></td></tr>
+<tr class="memitem:ga609836609c3c75e29694ba4a0df548d5" id="r_ga609836609c3c75e29694ba4a0df548d5"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga609836609c3c75e29694ba4a0df548d5">wise_asaradc_clear_battery_cal</a> (void)</td></tr>
+<tr class="memdesc:ga609836609c3c75e29694ba4a0df548d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the single-point and the two-point calibration.  <br /></td></tr>
+<tr class="memitem:ga7d31f654e20d239c59301638d92435e0" id="r_ga7d31f654e20d239c59301638d92435e0"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga7d31f654e20d239c59301638d92435e0">wise_asaradc_read_battery_mv</a> (uint16_t *mv)</td></tr>
+<tr class="memdesc:ga7d31f654e20d239c59301638d92435e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the battery voltage in millivolts, with the best conversion available.  <br /></td></tr>
+<tr class="memitem:gab2edc9f6d6b6277a353b85a256aaebe8" id="r_gab2edc9f6d6b6277a353b85a256aaebe8"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab2edc9f6d6b6277a353b85a256aaebe8">wise_asaradc_read_battery_mv_uncal</a> (uint16_t *mv)</td></tr>
+<tr class="memdesc:gab2edc9f6d6b6277a353b85a256aaebe8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the battery voltage in millivolts with the nominal conversion, ignoring any calibration.  <br /></td></tr>
+<tr class="memitem:gad1746d1d95f252bdfacd8673becd66ec" id="r_gad1746d1d95f252bdfacd8673becd66ec"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#gad1746d1d95f252bdfacd8673becd66ec">wise_asaradc_calibrate_battery</a> (uint16_t actual_mv)</td></tr>
+<tr class="memdesc:gad1746d1d95f252bdfacd8673becd66ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calibrate the battery measurement at a known voltage, in one call.  <br /></td></tr>
+<tr class="memitem:ga8a670c84b41798fdd424e882f304ff11" id="r_ga8a670c84b41798fdd424e882f304ff11"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga8a670c84b41798fdd424e882f304ff11">wise_asaradc_get_battery_cal_data</a> (<a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html">WISE_ASARADC_BATT_CAL_DATA_T</a> *data)</td></tr>
+<tr class="memdesc:ga8a670c84b41798fdd424e882f304ff11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the calibration in use as one block to store in non-volatile memory.  <br /></td></tr>
+<tr class="memitem:gada188fd1443e10f73455e10dca693875" id="r_gada188fd1443e10f73455e10dca693875"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#gada188fd1443e10f73455e10dca693875">wise_asaradc_set_battery_cal_data</a> (const <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html">WISE_ASARADC_BATT_CAL_DATA_T</a> *data)</td></tr>
+<tr class="memdesc:gada188fd1443e10f73455e10dca693875"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load a calibration block stored by the application, typically once after boot.  <br /></td></tr>
+<tr class="memitem:ga62309978ba06651d5de68e16b018f06d" id="r_ga62309978ba06651d5de68e16b018f06d"><td class="memItemLeft"><a class="el" href="#ga113e19454351cc3376097a7d091d1e62">WISE_ASARADC_BATT_CAL_MODE_T</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga62309978ba06651d5de68e16b018f06d">wise_asaradc_get_battery_cal_mode</a> (void)</td></tr>
+<tr class="memdesc:ga62309978ba06651d5de68e16b018f06d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the calibration method used by <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a>.  <br /></td></tr>
+<tr class="memitem:ga47539efea9c8039ef123f74ec9e5ee0b" id="r_ga47539efea9c8039ef123f74ec9e5ee0b"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#ga47539efea9c8039ef123f74ec9e5ee0b">wise_asaradc_get_battery_accuracy_mv</a> (void)</td></tr>
+<tr class="memdesc:ga47539efea9c8039ef123f74ec9e5ee0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the measured maximum error of the method used by <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a>.  <br /></td></tr>
+<tr class="memitem:ga4091a7cc041e1a1afd41a055cc24b43a" id="r_ga4091a7cc041e1a1afd41a055cc24b43a"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga4091a7cc041e1a1afd41a055cc24b43a">wise_asaradc_set_battery_cal_2pt</a> (const <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l2___t.html">WISE_ASARADC_BATT_CAL2_T</a> *cal)</td></tr>
+<tr class="memdesc:ga4091a7cc041e1a1afd41a055cc24b43a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the two-point calibration (advanced use).  <br /></td></tr>
+<tr class="memitem:ga59d8946204845d5e03a6559cda976606" id="r_ga59d8946204845d5e03a6559cda976606"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga59d8946204845d5e03a6559cda976606">wise_asaradc_get_battery_cal_2pt</a> (<a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l2___t.html">WISE_ASARADC_BATT_CAL2_T</a> *cal)</td></tr>
+<tr class="memdesc:ga59d8946204845d5e03a6559cda976606"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the two-point calibration (advanced use).  <br /></td></tr>
 <tr class="memitem:ga72e20642372be752e6a9e71abffe303a" id="r_ga72e20642372be752e6a9e71abffe303a"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga72e20642372be752e6a9e71abffe303a">wise_sys_get_warm_reset_info</a> (void)</td></tr>
 <tr class="memdesc:ga72e20642372be752e6a9e71abffe303a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get warm reset information.  <br /></td></tr>
 <tr class="memitem:gad167a016a9b28a5a9adca97bf7b265ee" id="r_gad167a016a9b28a5a9adca97bf7b265ee"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gad167a016a9b28a5a9adca97bf7b265ee">wise_sys_clear_warm_reset_info</a> (void)</td></tr>
@@ -303,6 +351,159 @@ Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>System initialization, power control, DMA configuration, LFOSC, and ADC. </p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="ga006132644f94b155901b7a9d226a7393" name="ga006132644f94b155901b7a9d226a7393"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga006132644f94b155901b7a9d226a7393">&#9670;&#160;</a></span>ASARADC_BATT_ACCURACY_1PT_MV</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ASARADC_BATT_ACCURACY_1PT_MV&#160;&#160;&#160;15u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Measured maximum error with single-point calibration at about 2.25 V or about 3.0 V, in mV, see <a class="el" href="#ga47539efea9c8039ef123f74ec9e5ee0b" title="Get the measured maximum error of the method used by wise_asaradc_read_battery_mv().">wise_asaradc_get_battery_accuracy_mv()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00193">193</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+
+</div>
+</div>
+<a id="gaae96b46087b3ff861b5918e295d98fa9" name="gaae96b46087b3ff861b5918e295d98fa9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaae96b46087b3ff861b5918e295d98fa9">&#9670;&#160;</a></span>ASARADC_BATT_ACCURACY_2PT_MV</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ASARADC_BATT_ACCURACY_2PT_MV&#160;&#160;&#160;6u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Measured maximum error with two-point calibration at about 2.0 V and about 3.0 V, in mV, see <a class="el" href="#ga47539efea9c8039ef123f74ec9e5ee0b" title="Get the measured maximum error of the method used by wise_asaradc_read_battery_mv().">wise_asaradc_get_battery_accuracy_mv()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00196">196</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+
+</div>
+</div>
+<a id="gae82b14d0457d0ff47b60d8e88fa6f972" name="gae82b14d0457d0ff47b60d8e88fa6f972"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae82b14d0457d0ff47b60d8e88fa6f972">&#9670;&#160;</a></span>ASARADC_BATT_ACCURACY_UNCAL_MV</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ASARADC_BATT_ACCURACY_UNCAL_MV&#160;&#160;&#160;40u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Measured maximum error without calibration, in mV, see <a class="el" href="#ga47539efea9c8039ef123f74ec9e5ee0b" title="Get the measured maximum error of the method used by wise_asaradc_read_battery_mv().">wise_asaradc_get_battery_accuracy_mv()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00190">190</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+
+</div>
+</div>
+<a id="ga343a9783a2c4cf769d99f6b8c6b9707d" name="ga343a9783a2c4cf769d99f6b8c6b9707d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga343a9783a2c4cf769d99f6b8c6b9707d">&#9670;&#160;</a></span>ASARADC_BATT_CAL_2PT_GAP_MIN_MV</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ASARADC_BATT_CAL_2PT_GAP_MIN_MV&#160;&#160;&#160;600u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Minimum distance, in mV, between the two points of a two-point calibration. Closer points give errors above 100 mV. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00187">187</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+
+</div>
+</div>
+<a id="ga3de122dcfe6dc74cd9fe295f91f95a06" name="ga3de122dcfe6dc74cd9fe295f91f95a06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3de122dcfe6dc74cd9fe295f91f95a06">&#9670;&#160;</a></span>ASARADC_BATT_CAL_DATA_MAGIC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ASARADC_BATT_CAL_DATA_MAGIC&#160;&#160;&#160;0xBA7Du</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html#ad917e5952c5d1edb7b34de40b2630164">WISE_ASARADC_BATT_CAL_DATA_T::magic</a> of a valid calibration block. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00199">199</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+
+</div>
+</div>
+<a id="gaec7dd8ec5e182feae1d992f94c7d362d" name="gaec7dd8ec5e182feae1d992f94c7d362d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaec7dd8ec5e182feae1d992f94c7d362d">&#9670;&#160;</a></span>ASARADC_BATT_CAL_DATA_VERSION</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ASARADC_BATT_CAL_DATA_VERSION&#160;&#160;&#160;1u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html#ac8af7c9e8887ab1abf868c1693a3a36a">WISE_ASARADC_BATT_CAL_DATA_T::version</a> written by this SDK. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00201">201</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+
+</div>
+</div>
+<a id="ga2d0bb75dfc3267d561861b4486d69909" name="ga2d0bb75dfc3267d561861b4486d69909"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2d0bb75dfc3267d561861b4486d69909">&#9670;&#160;</a></span>ASARADC_BATT_CAL_MV_MIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ASARADC_BATT_CAL_MV_MIN&#160;&#160;&#160;1900u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Lowest actual_mv accepted by <a class="el" href="#gad1746d1d95f252bdfacd8673becd66ec" title="Calibrate the battery measurement at a known voltage, in one call.">wise_asaradc_calibrate_battery()</a>: calibrating between 1.8 V and 1.9 V gave errors up to 24 mV. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00184">184</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+
+</div>
+</div>
+<a id="gab0e686dd2d6b3dc2112b967fb02c68f0" name="gab0e686dd2d6b3dc2112b967fb02c68f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab0e686dd2d6b3dc2112b967fb02c68f0">&#9670;&#160;</a></span>ASARADC_BATT_MV_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ASARADC_BATT_MV_MAX&#160;&#160;&#160;3300u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Highest battery voltage, in mV, accepted as a calibration point. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00181">181</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+
+</div>
+</div>
+<a id="ga3cea277c81d231040c5fe380561c837a" name="ga3cea277c81d231040c5fe380561c837a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3cea277c81d231040c5fe380561c837a">&#9670;&#160;</a></span>ASARADC_BATT_MV_MIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ASARADC_BATT_MV_MIN&#160;&#160;&#160;1800u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Lowest battery voltage, in mV, accepted for a two-point calibration point. Below it the raw value is not proportional to the battery voltage. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00179">179</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+
+</div>
+</div>
 <a id="ga6076e11c22b367960d230f633c018a83" name="ga6076e11c22b367960d230f633c018a83"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga6076e11c22b367960d230f633c018a83">&#9670;&#160;</a></span>ASARADC_MAX_POINTS</h2>
 
@@ -544,13 +745,13 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="gga8a33f69468b0e845ae555b8ef21bfcc4a0a505c08c135f063d0ac60a7e039b49e" name="gga8a33f69468b0e845ae555b8ef21bfcc4a0a505c08c135f063d0ac60a7e039b49e"></a>ASARADC_VIN_VREF09&#160;</td><td class="fielddoc"><p>Internal 0.9 V reference (process drift monitor). </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga8a33f69468b0e845ae555b8ef21bfcc4a95a00ab96711e487eed6eaead2d6dd30" name="gga8a33f69468b0e845ae555b8ef21bfcc4a95a00ab96711e487eed6eaead2d6dd30"></a>ASARADC_VIN_BATTERY&#160;</td><td class="fielddoc"><p>Battery voltage (VOUT). </p>
+<tr><td class="fieldname"><a id="gga8a33f69468b0e845ae555b8ef21bfcc4a95a00ab96711e487eed6eaead2d6dd30" name="gga8a33f69468b0e845ae555b8ef21bfcc4a95a00ab96711e487eed6eaead2d6dd30"></a>ASARADC_VIN_BATTERY&#160;</td><td class="fielddoc"><p>Battery voltage (VOUT). The driver temporarily uses the 1.6 V reference and a fixed internal divider level while reading this input, so the raw value is approximately proportional to the battery voltage. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="gga8a33f69468b0e845ae555b8ef21bfcc4a85e6f88e32fa2d53e667bf5b9f2a98a5" name="gga8a33f69468b0e845ae555b8ef21bfcc4a85e6f88e32fa2d53e667bf5b9f2a98a5"></a>ASARADC_VIN_TEMP&#160;</td><td class="fielddoc"><p>Temperature sensor (bandgap-related). </p>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00172">172</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00309">309</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
 
 </div>
 </div>
@@ -655,7 +856,62 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00162">162</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00299">299</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+
+</div>
+</div>
+<a id="ga113e19454351cc3376097a7d091d1e62" name="ga113e19454351cc3376097a7d091d1e62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga113e19454351cc3376097a7d091d1e62">&#9670;&#160;</a></span>WISE_ASARADC_BATT_CAL_MODE_T</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga113e19454351cc3376097a7d091d1e62">WISE_ASARADC_BATT_CAL_MODE_T</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Battery voltage conversion used by <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a>, see <a class="el" href="#ga62309978ba06651d5de68e16b018f06d" title="Get the calibration method used by wise_asaradc_read_battery_mv().">wise_asaradc_get_battery_cal_mode()</a>. </p>
+<dl class="section user"><dt>Quick start</dt><dd><div class="fragment"><div class="line">uint16_t mv;</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_function" href="#gac6f70be09a3cb8893b68652263539eb5">wise_asaradc_init</a>();</div>
+<div class="line"><a class="code hl_function" href="#ga7d31f654e20d239c59301638d92435e0">wise_asaradc_read_battery_mv</a>(&amp;mv);         <span class="comment">// any time: uses the best calibration available</span></div>
+<div class="line"><a class="code hl_function" href="#gad1746d1d95f252bdfacd8673becd66ec">wise_asaradc_calibrate_battery</a>(actual_mv); <span class="comment">// production: once = single point, again at another voltage = two points</span></div>
+<div class="ttc" id="agroup___w_i_s_e___s_y_s_html_ga7d31f654e20d239c59301638d92435e0"><div class="ttname"><a href="#ga7d31f654e20d239c59301638d92435e0">wise_asaradc_read_battery_mv</a></div><div class="ttdeci">WISE_STATUS wise_asaradc_read_battery_mv(uint16_t *mv)</div><div class="ttdoc">Read the battery voltage in millivolts, with the best conversion available.</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8c_source.html#l01138">wise_sys_api.c:1138</a></div></div>
+<div class="ttc" id="agroup___w_i_s_e___s_y_s_html_gac6f70be09a3cb8893b68652263539eb5"><div class="ttname"><a href="#gac6f70be09a3cb8893b68652263539eb5">wise_asaradc_init</a></div><div class="ttdeci">WISE_STATUS wise_asaradc_init(void)</div><div class="ttdoc">Initialize ASARADC subsystem.</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8c_source.html#l00837">wise_sys_api.c:837</a></div></div>
+<div class="ttc" id="agroup___w_i_s_e___s_y_s_html_gad1746d1d95f252bdfacd8673becd66ec"><div class="ttname"><a href="#gad1746d1d95f252bdfacd8673becd66ec">wise_asaradc_calibrate_battery</a></div><div class="ttdeci">WISE_STATUS wise_asaradc_calibrate_battery(uint16_t actual_mv)</div><div class="ttdoc">Calibrate the battery measurement at a known voltage, in one call.</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8c_source.html#l01172">wise_sys_api.c:1172</a></div></div>
+</div><!-- fragment --> In production, hold the battery pin at a known voltage, measured with a meter, and call <a class="el" href="#gad1746d1d95f252bdfacd8673becd66ec" title="Calibrate the battery measurement at a known voltage, in one call.">wise_asaradc_calibrate_battery()</a> with that voltage. For two-point calibration call it again at a second voltage at least <a class="el" href="#ga343a9783a2c4cf769d99f6b8c6b9707d">ASARADC_BATT_CAL_2PT_GAP_MIN_MV</a> away (about 2.0 V and 3.0 V). Store the block returned by <a class="el" href="#ga8a670c84b41798fdd424e882f304ff11" title="Get the calibration in use as one block to store in non-volatile memory.">wise_asaradc_get_battery_cal_data()</a> in non-volatile memory and pass it to <a class="el" href="#gada188fd1443e10f73455e10dca693875" title="Load a calibration block stored by the application, typically once after boot.">wise_asaradc_set_battery_cal_data()</a> after every boot. Without a calibration <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a> uses the nominal conversion. <a class="el" href="#gacd625268c02da7fafd7db1b4b83e4269" title="Configure ASARADC voltage reference.">wise_asaradc_config()</a> is not needed for the battery functions: every battery read applies the reference, divider, timing and hardware averaging it needs and restores the previous settings afterwards.</dd></dl>
+<dl class="section user"><dt>Comparison of the three methods</dt><dd><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Method  </th><th class="markdownTableHeadNone">Production step  </th><th class="markdownTableHeadNone">Measured maximum error (2 boards, room temperature, 1.80 to 3.00 V)  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">None (nominal), <a class="el" href="#gab2edc9f6d6b6277a353b85a256aaebe8" title="Read the battery voltage in millivolts with the nominal conversion, ignoring any calibration.">wise_asaradc_read_battery_mv_uncal()</a>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">-3 to +39 mV (the two boards: -3 to +9 and +29 to +39 mV)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Single point  </td><td class="markdownTableBodyNone">each chip measured once at one known voltage  </td><td class="markdownTableBodyNone">9 to 15 mV (calibration at 2.25 V or about 3.0 V; calibrating below 1.9 V gives up to 24 mV)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Two points  </td><td class="markdownTableBodyNone">each chip measured once at each of two known voltages  </td><td class="markdownTableBodyNone">5 to 6 mV (calibration at about 2.0 V and 3.0 V); badly chosen points give up to 12 to 14 mV  </td></tr>
+</table>
+</dd></dl>
+<dl class="section user"><dt>Recommendation and limits</dt><dd><ul>
+<li>Recommended: single-point calibration of each chip for low-battery notification and similar uses. Use two points only when the error must stay within 10 mV. No calibration only suits products that accept about 40 mV of error plus a margin for noise.</li>
+<li>A calibration belongs to one chip. Do not write the calibration of one chip to another one: applied across boards the error was 30 to 53 mV.</li>
+<li>The error of the voltage measurement used for calibration goes into the result by the same amount.</li>
+<li>The figures above were measured on 2 boards at room temperature. They are neither a production distribution nor a guarantee over temperature; keep your own margin.</li>
+<li>Usable range: VBAT 1.80 V and above. With the fixed divider level the reading saturates at about 3.5 V. Calibration points are accepted up to <a class="el" href="#gab0e686dd2d6b3dc2112b967fb02c68f0">ASARADC_BATT_MV_MAX</a> (3.3 V), but there is no measured accuracy for calibration or reading between 3.0 V and 3.3 V (the meter resolution was not sufficient there).</li>
+<li>Noise of one read (hardware average of 256 samples, the default): about 0.6 mV 1 sigma. </li>
+</ul>
+</dd></dl>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga113e19454351cc3376097a7d091d1e62ac40ec357c4cb650be772c5e84e5a1646" name="gga113e19454351cc3376097a7d091d1e62ac40ec357c4cb650be772c5e84e5a1646"></a>ASARADC_BATT_CAL_NONE&#160;</td><td class="fielddoc"><p>No calibration: nominal conversion, see <a class="el" href="#gab2edc9f6d6b6277a353b85a256aaebe8" title="Read the battery voltage in millivolts with the nominal conversion, ignoring any calibration.">wise_asaradc_read_battery_mv_uncal()</a>. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga113e19454351cc3376097a7d091d1e62a6a406e556f4e51a929a215471b7b7929" name="gga113e19454351cc3376097a7d091d1e62a6a406e556f4e51a929a215471b7b7929"></a>ASARADC_BATT_CAL_1PT&#160;</td><td class="fielddoc"><p>Single-point calibration, see <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___t.html" title="Single-point calibration of the battery voltage measurement.">WISE_ASARADC_BATT_CAL_T</a>. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga113e19454351cc3376097a7d091d1e62aebbf5899bfd8895226817619f3fca462" name="gga113e19454351cc3376097a7d091d1e62aebbf5899bfd8895226817619f3fca462"></a>ASARADC_BATT_CAL_2PT&#160;</td><td class="fielddoc"><p>Two-point calibration, see <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l2___t.html" title="Two-point calibration of the battery voltage measurement.">WISE_ASARADC_BATT_CAL2_T</a>. </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00171">171</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
 
 </div>
 </div>
@@ -672,6 +928,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>ASARADC voltage reference selection. </p>
+<p>The selection applies to all inputs except <a class="el" href="#gga8a33f69468b0e845ae555b8ef21bfcc4a95a00ab96711e487eed6eaead2d6dd30">ASARADC_VIN_BATTERY</a>. When reading the battery input the driver temporarily uses the 1.6 V reference and restores the selected one afterwards. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga7263c4bb54cc23fea8caa99d7bb440baae52109e2bd8a6a20bd353f0c1fbb782c" name="gga7263c4bb54cc23fea8caa99d7bb440baae52109e2bd8a6a20bd353f0c1fbb782c"></a>ASARADC_VREF_1P6V&#160;</td><td class="fielddoc"><p>1.6 V reference. </p>
 </td></tr>
@@ -679,7 +936,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00133">133</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00270">270</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
 
 </div>
 </div>
@@ -705,7 +962,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00152">152</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00289">289</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
 
 </div>
 </div>
@@ -731,11 +988,80 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00142">142</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8h_source.html#l00279">279</a> of file <a class="el" href="wise__sys__api_8h_source.html">wise_sys_api.h</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gad1746d1d95f252bdfacd8673becd66ec" name="gad1746d1d95f252bdfacd8673becd66ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad1746d1d95f252bdfacd8673becd66ec">&#9670;&#160;</a></span>wise_asaradc_calibrate_battery()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_asaradc_calibrate_battery </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>actual_mv</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calibrate the battery measurement at a known voltage, in one call. </p>
+<p>Call it while the battery pin is held at <code class="param">actual_mv</code>, measured with an external meter. The function measures the raw value as <a class="el" href="#ga7aea65604fabc925d380289cad0b4862" title="Measure the raw value to store as WISE_ASARADC_BATT_CAL_T::cal_raw.">wise_asaradc_measure_battery_cal_raw()</a> does and rejects the measurement when the reads were not stable, when the raw value is close to the ADC full scale, or when it is more than 10 % away from the nominal value for <code class="param">actual_mv</code> (wrong meter value or wrong supply). Recommended calibration voltages: about 2.25 V or about 3.0 V for a single point; about 2.0 V and about 3.0 V for two points. Other choices are accepted but give a larger error, see <a class="el" href="#ga113e19454351cc3376097a7d091d1e62" title="Battery voltage conversion used by wise_asaradc_read_battery_mv(), see wise_asaradc_get_battery_cal_m...">WISE_ASARADC_BATT_CAL_MODE_T</a>. An accepted measurement updates the calibration:</p><ul>
+<li>no calibration: it becomes the single-point calibration;</li>
+<li>single point, new voltage less than <a class="el" href="#ga343a9783a2c4cf769d99f6b8c6b9707d">ASARADC_BATT_CAL_2PT_GAP_MIN_MV</a> away: it replaces the single point (a new calibration at about the same voltage);</li>
+<li>single point, new voltage at least <a class="el" href="#ga343a9783a2c4cf769d99f6b8c6b9707d">ASARADC_BATT_CAL_2PT_GAP_MIN_MV</a> away: the two points form the two-point calibration, sorted by voltage; the single point is set to the higher one;</li>
+<li>two points: the new point replaces the one with the closer voltage (on a tie the higher one), and the single point is set to the higher point. If the two points are then less than <a class="el" href="#ga343a9783a2c4cf769d99f6b8c6b9707d">ASARADC_BATT_CAL_2PT_GAP_MIN_MV</a> apart, the call fails and the calibration is not changed. Call <a class="el" href="#ga62309978ba06651d5de68e16b018f06d" title="Get the calibration method used by wise_asaradc_read_battery_mv().">wise_asaradc_get_battery_cal_mode()</a> afterwards to see which calibration is in use, and <a class="el" href="#ga8a670c84b41798fdd424e882f304ff11" title="Get the calibration in use as one block to store in non-volatile memory.">wise_asaradc_get_battery_cal_data()</a> to get the block to store. Use <a class="el" href="#ga609836609c3c75e29694ba4a0df548d5" title="Clear the single-point and the two-point calibration.">wise_asaradc_clear_battery_cal()</a> to start again from no calibration.</li>
+</ul>
+<dl class="section note"><dt>Note</dt><dd>Blocking for about 180 ms, and not thread-safe, see <a class="el" href="#ga7aea65604fabc925d380289cad0b4862" title="Measure the raw value to store as WISE_ASARADC_BATT_CAL_T::cal_raw.">wise_asaradc_measure_battery_cal_raw()</a>. The calibration is kept in RAM only; storing it is up to the application.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">actual_mv</td><td>Battery voltage in mV, <a class="el" href="#ga2d0bb75dfc3267d561861b4486d69909">ASARADC_BATT_CAL_MV_MIN</a>..<a class="el" href="#gab0e686dd2d6b3dc2112b967fb02c68f0">ASARADC_BATT_MV_MAX</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Calibration updated. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td><code class="param">actual_mv</code> is out of range, a conversion timed out, the measurement was rejected, or the resulting two points are not valid. The calibration is not changed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01172">1172</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="ga609836609c3c75e29694ba4a0df548d5" name="ga609836609c3c75e29694ba4a0df548d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga609836609c3c75e29694ba4a0df548d5">&#9670;&#160;</a></span>wise_asaradc_clear_battery_cal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_asaradc_clear_battery_cal </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clear the single-point and the two-point calibration. </p>
+<p>Afterwards <a class="el" href="#ga9891210cf421dd953c726941b5650d65" title="Get the single-point calibration (advanced use).">wise_asaradc_get_battery_cal()</a> and <a class="el" href="#ga59d8946204845d5e03a6559cda976606" title="Get the two-point calibration (advanced use).">wise_asaradc_get_battery_cal_2pt()</a> fail and <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a> uses the nominal conversion (earlier SDK versions made it fail) until a new calibration is set. Calling it when no calibration is set has no effect.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Calibration cleared. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01116">1116</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
 <a id="gacd625268c02da7fafd7db1b4b83e4269" name="gacd625268c02da7fafd7db1b4b83e4269"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gacd625268c02da7fafd7db1b4b83e4269">&#9670;&#160;</a></span>wise_asaradc_config()</h2>
 
@@ -752,6 +1078,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Configure ASARADC voltage reference. </p>
+<p>The selected reference is remembered and re-applied before every read by <a class="el" href="#gaf8b4a5a1a468cb9bfa23acb02acbf701" title="Read 12-bit ASARADC value from a selected input.">wise_asaradc_read_input()</a> and <a class="el" href="#ga37b852491df689ae4fcd0a6ec7c2b571" title="Read high-resolution (27-bit) ASARADC value.">wise_asaradc_read_input_hires()</a>, except for <a class="el" href="#gga8a33f69468b0e845ae555b8ef21bfcc4a95a00ab96711e487eed6eaead2d6dd30">ASARADC_VIN_BATTERY</a>, which always uses the 1.6 V reference (the selected one is restored after the read). If this function has not been called, the 1.6 V reference is used.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">vref</td><td>Reference setting, see <a class="el" href="#ga7263c4bb54cc23fea8caa99d7bb440ba" title="ASARADC voltage reference selection.">WISE_ASARADC_VREF</a>.</td></tr>
@@ -766,7 +1093,158 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00463">463</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00842">842</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="ga47539efea9c8039ef123f74ec9e5ee0b" name="ga47539efea9c8039ef123f74ec9e5ee0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga47539efea9c8039ef123f74ec9e5ee0b">&#9670;&#160;</a></span>wise_asaradc_get_battery_accuracy_mv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t wise_asaradc_get_battery_accuracy_mv </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the measured maximum error of the method used by <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a>. </p>
+<p>Returns <a class="el" href="#gae82b14d0457d0ff47b60d8e88fa6f972">ASARADC_BATT_ACCURACY_UNCAL_MV</a> (40), <a class="el" href="#ga006132644f94b155901b7a9d226a7393">ASARADC_BATT_ACCURACY_1PT_MV</a> (15) or <a class="el" href="#gaae96b46087b3ff861b5918e295d98fa9">ASARADC_BATT_ACCURACY_2PT_MV</a> (6) according to <a class="el" href="#ga62309978ba06651d5de68e16b018f06d" title="Get the calibration method used by wise_asaradc_read_battery_mv().">wise_asaradc_get_battery_cal_mode()</a>.</p>
+<dl class="section note"><dt>Note</dt><dd>The values assume the recommended calibration voltages: 15 mV applies to a single point at about 2.25 V or about 3.0 V, 6 mV to two points at about 2.0 V and about 3.0 V. Other calibration voltages are accepted, but were measured up to 24 mV for a single point below 1.9 V (set with <a class="el" href="#gacf95c0276fd4fe8a510759d4c58a4666" title="Set the single-point calibration (advanced use).">wise_asaradc_set_battery_cal()</a>) and 12 to 14 mV for badly chosen two points. This function does not check where the calibration was taken. </dd>
+<dd>
+These are values measured on 2 boards at room temperature. They do not include the noise of one read (about 0.6 mV 1 sigma), temperature, the production distribution, or the error of the voltage source used for calibration. Keep a further margin when setting a low-battery threshold. Example: to notify for sure below 2.0 V, notify when <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a> is below 2000 + <a class="el" href="#ga47539efea9c8039ef123f74ec9e5ee0b" title="Get the measured maximum error of the method used by wise_asaradc_read_battery_mv().">wise_asaradc_get_battery_accuracy_mv()</a> plus your own margin.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Maximum error in mV. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01133">1133</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="ga9891210cf421dd953c726941b5650d65" name="ga9891210cf421dd953c726941b5650d65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9891210cf421dd953c726941b5650d65">&#9670;&#160;</a></span>wise_asaradc_get_battery_cal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_asaradc_get_battery_cal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___t.html">WISE_ASARADC_BATT_CAL_T</a> *</td>          <td class="paramname"><span class="paramname"><em>cal</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the single-point calibration (advanced use). </p>
+<p>When a two-point calibration is in use, this is the point set last by <a class="el" href="#gacf95c0276fd4fe8a510759d4c58a4666" title="Set the single-point calibration (advanced use).">wise_asaradc_set_battery_cal()</a>, or the higher point after <a class="el" href="#gad1746d1d95f252bdfacd8673becd66ec" title="Calibrate the battery measurement at a known voltage, in one call.">wise_asaradc_calibrate_battery()</a> or <a class="el" href="#gada188fd1443e10f73455e10dca693875" title="Load a calibration block stored by the application, typically once after boot.">wise_asaradc_set_battery_cal_data()</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">cal</td><td>Pointer to structure that receives the calibration point.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Calibration copied to <code class="param">cal</code>. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td><code class="param">cal</code> is NULL or no single point is set (never set since reset, or cleared). This does not mean that <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a> fails: it then uses the two points or the nominal conversion. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01083">1083</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="ga59d8946204845d5e03a6559cda976606" name="ga59d8946204845d5e03a6559cda976606"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga59d8946204845d5e03a6559cda976606">&#9670;&#160;</a></span>wise_asaradc_get_battery_cal_2pt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_asaradc_get_battery_cal_2pt </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l2___t.html">WISE_ASARADC_BATT_CAL2_T</a> *</td>          <td class="paramname"><span class="paramname"><em>cal</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the two-point calibration (advanced use). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">cal</td><td>Pointer to structure that receives the calibration points.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Calibration copied to <code class="param">cal</code>. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td><code class="param">cal</code> is NULL or no two-point calibration is set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01105">1105</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="ga8a670c84b41798fdd424e882f304ff11" name="ga8a670c84b41798fdd424e882f304ff11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8a670c84b41798fdd424e882f304ff11">&#9670;&#160;</a></span>wise_asaradc_get_battery_cal_data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_asaradc_get_battery_cal_data </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html">WISE_ASARADC_BATT_CAL_DATA_T</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the calibration in use as one block to store in non-volatile memory. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">data</td><td>Pointer to the block, see <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html" title="Battery calibration as one block to store in non-volatile memory.">WISE_ASARADC_BATT_CAL_DATA_T</a>. For a two-point calibration it holds the two points; the single point is restored as the higher one.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Block written to <code class="param">data</code>. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td><code class="param">data</code> is NULL or no calibration is set; <code class="param">data</code> is not written. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01191">1191</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="ga62309978ba06651d5de68e16b018f06d" name="ga62309978ba06651d5de68e16b018f06d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga62309978ba06651d5de68e16b018f06d">&#9670;&#160;</a></span>wise_asaradc_get_battery_cal_mode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ga113e19454351cc3376097a7d091d1e62">WISE_ASARADC_BATT_CAL_MODE_T</a> wise_asaradc_get_battery_cal_mode </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the calibration method used by <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a>. </p>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="#gga113e19454351cc3376097a7d091d1e62aebbf5899bfd8895226817619f3fca462">ASARADC_BATT_CAL_2PT</a> when a two-point calibration is set, else <a class="el" href="#gga113e19454351cc3376097a7d091d1e62a6a406e556f4e51a929a215471b7b7929">ASARADC_BATT_CAL_1PT</a> when a single-point calibration is set, else <a class="el" href="#gga113e19454351cc3376097a7d091d1e62ac40ec357c4cb650be772c5e84e5a1646">ASARADC_BATT_CAL_NONE</a>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01128">1128</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -794,7 +1272,158 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00458">458</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00837">837</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="ga7aea65604fabc925d380289cad0b4862" name="ga7aea65604fabc925d380289cad0b4862"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7aea65604fabc925d380289cad0b4862">&#9670;&#160;</a></span>wise_asaradc_measure_battery_cal_raw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_asaradc_measure_battery_cal_raw </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t *</td>          <td class="paramname"><span class="paramname"><em>rawValue</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t *</td>          <td class="paramname"><span class="paramname"><em>spread</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Measure the raw value to store as <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___t.html#a66c06df1b609a8e7960de7bf7b7aa762">WISE_ASARADC_BATT_CAL_T::cal_raw</a>. </p>
+<p>Calls <a class="el" href="#gafb7d536a47435d1537b0350c953b723e" title="Read the averaged 12-bit raw value of the battery input.">wise_asaradc_read_battery_raw()</a> 16 times, 10 ms apart, and returns the rounded average together with the difference between the highest and the lowest read. Call it while the battery pin is held at the voltage that is measured with the external meter. The application decides whether <code class="param">spread</code> is small enough to accept the result, then passes it to <a class="el" href="#gacf95c0276fd4fe8a510759d4c58a4666" title="Set the single-point calibration (advanced use).">wise_asaradc_set_battery_cal()</a> and stores it. <a class="el" href="#gad1746d1d95f252bdfacd8673becd66ec" title="Calibrate the battery measurement at a known voltage, in one call.">wise_asaradc_calibrate_battery()</a> does these steps in one call. See <a class="el" href="#ga113e19454351cc3376097a7d091d1e62" title="Battery voltage conversion used by wise_asaradc_read_battery_mv(), see wise_asaradc_get_battery_cal_m...">WISE_ASARADC_BATT_CAL_MODE_T</a> for the supported voltage range and the expected accuracy.</p>
+<dl class="section note"><dt>Note</dt><dd>Blocking for about 160 ms plus the conversions, and not thread-safe, see <a class="el" href="#gafb7d536a47435d1537b0350c953b723e" title="Read the averaged 12-bit raw value of the battery input.">wise_asaradc_read_battery_raw()</a>. <code class="param">rawValue</code> and <code class="param">spread</code> are not written on failure.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">rawValue</td><td>Pointer to variable that receives the averaged 12-bit result. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">spread</td><td>Pointer to variable that receives highest minus lowest read; a large value means the supply was not stable during the measurement. May be NULL when not needed.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Measurement successful. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td><code class="param">rawValue</code> is NULL or a conversion timed out. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01042">1042</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="ga7d31f654e20d239c59301638d92435e0" name="ga7d31f654e20d239c59301638d92435e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7d31f654e20d239c59301638d92435e0">&#9670;&#160;</a></span>wise_asaradc_read_battery_mv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_asaradc_read_battery_mv </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t *</td>          <td class="paramname"><span class="paramname"><em>mv</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read the battery voltage in millivolts, with the best conversion available. </p>
+<p>Reads the raw value as <a class="el" href="#gafb7d536a47435d1537b0350c953b723e" title="Read the averaged 12-bit raw value of the battery input.">wise_asaradc_read_battery_raw()</a> does and converts it with, in this order of priority: the two-point calibration (<a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l2___t.html" title="Two-point calibration of the battery voltage measurement.">WISE_ASARADC_BATT_CAL2_T</a>), the single-point calibration (<a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___t.html" title="Single-point calibration of the battery voltage measurement.">WISE_ASARADC_BATT_CAL_T</a>, mV = raw * cal_mv / cal_raw), or the nominal conversion of <a class="el" href="#gab2edc9f6d6b6277a353b85a256aaebe8" title="Read the battery voltage in millivolts with the nominal conversion, ignoring any calibration.">wise_asaradc_read_battery_mv_uncal()</a> when no calibration is set. <a class="el" href="#ga62309978ba06651d5de68e16b018f06d" title="Get the calibration method used by wise_asaradc_read_battery_mv().">wise_asaradc_get_battery_cal_mode()</a> tells which one is used, <a class="el" href="#ga47539efea9c8039ef123f74ec9e5ee0b" title="Get the measured maximum error of the method used by wise_asaradc_read_battery_mv().">wise_asaradc_get_battery_accuracy_mv()</a> its measured error. Integer arithmetic, rounded; the result is limited to 0..65535.</p>
+<dl class="section note"><dt>Note</dt><dd>Behaviour change: earlier SDK versions failed when no calibration was set. This function now returns the nominal conversion instead; check <a class="el" href="#ga62309978ba06651d5de68e16b018f06d" title="Get the calibration method used by wise_asaradc_read_battery_mv().">wise_asaradc_get_battery_cal_mode()</a> for <a class="el" href="#gga113e19454351cc3376097a7d091d1e62ac40ec357c4cb650be772c5e84e5a1646">ASARADC_BATT_CAL_NONE</a> if the application needs to know that the board is not calibrated. </dd>
+<dd>
+Blocking and not thread-safe, see <a class="el" href="#gafb7d536a47435d1537b0350c953b723e" title="Read the averaged 12-bit raw value of the battery input.">wise_asaradc_read_battery_raw()</a>. <code class="param">mv</code> is not written on failure.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">mv</td><td>Pointer to variable that receives the battery voltage in mV.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Read successful. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td><code class="param">mv</code> is NULL or the conversion timed out. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01138">1138</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="gab2edc9f6d6b6277a353b85a256aaebe8" name="gab2edc9f6d6b6277a353b85a256aaebe8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab2edc9f6d6b6277a353b85a256aaebe8">&#9670;&#160;</a></span>wise_asaradc_read_battery_mv_uncal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_asaradc_read_battery_mv_uncal </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t *</td>          <td class="paramname"><span class="paramname"><em>mv</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read the battery voltage in millivolts with the nominal conversion, ignoring any calibration. </p>
+<p>mV = raw * 1600 * 33 / (4096 * 15), rounded, integer arithmetic only: the 1.6 V reference and the divider ratio 15/33 of the fixed divider level used for the battery input (the factor 33 was fitted to measurements). Needs no calibration. Useful to compare with the calibrated result; see <a class="el" href="#ga113e19454351cc3376097a7d091d1e62" title="Battery voltage conversion used by wise_asaradc_read_battery_mv(), see wise_asaradc_get_battery_cal_m...">WISE_ASARADC_BATT_CAL_MODE_T</a> for its error.</p>
+<dl class="section note"><dt>Note</dt><dd>Blocking and not thread-safe, see <a class="el" href="#gafb7d536a47435d1537b0350c953b723e" title="Read the averaged 12-bit raw value of the battery input.">wise_asaradc_read_battery_raw()</a>. <code class="param">mv</code> is not written on failure.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">mv</td><td>Pointer to variable that receives the battery voltage in mV.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Read successful. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td><code class="param">mv</code> is NULL or the conversion timed out. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01155">1155</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="gafb7d536a47435d1537b0350c953b723e" name="gafb7d536a47435d1537b0350c953b723e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafb7d536a47435d1537b0350c953b723e">&#9670;&#160;</a></span>wise_asaradc_read_battery_raw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_asaradc_read_battery_raw </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t *</td>          <td class="paramname"><span class="paramname"><em>rawValue</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read the averaged 12-bit raw value of the battery input. </p>
+<p>Reads <a class="el" href="#gga8a33f69468b0e845ae555b8ef21bfcc4a95a00ab96711e487eed6eaead2d6dd30">ASARADC_VIN_BATTERY</a> with the 1.6 V reference and the fixed divider level, averaged by the ADC hardware over 2^N samples: one conversion after three discarded ones. N is ASARADC_BATT_DAF_SHIFT_N, set when the SDK is built (default 8, i.e. 256 samples and about 1.2 ms in total; one conversion takes about 33 us + 1 us * 2^N). The read also applies the timing of <a class="el" href="#gacd625268c02da7fafd7db1b4b83e4269" title="Configure ASARADC voltage reference.">wise_asaradc_config()</a>, so it does not depend on whether that was called. The hardware averaging and timing settings are restored afterwards, so <a class="el" href="#gaf8b4a5a1a468cb9bfa23acb02acbf701" title="Read 12-bit ASARADC value from a selected input.">wise_asaradc_read_input()</a> and <a class="el" href="#ga37b852491df689ae4fcd0a6ec7c2b571" title="Read high-resolution (27-bit) ASARADC value.">wise_asaradc_read_input_hires()</a> behave as before. To get the value to store as <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___t.html#a66c06df1b609a8e7960de7bf7b7aa762">WISE_ASARADC_BATT_CAL_T::cal_raw</a>, use <a class="el" href="#ga7aea65604fabc925d380289cad0b4862" title="Measure the raw value to store as WISE_ASARADC_BATT_CAL_T::cal_raw.">wise_asaradc_measure_battery_cal_raw()</a>, which repeats this read.</p>
+<dl class="section note"><dt>Note</dt><dd>Blocking: returns after all conversions have completed or one of them has timed out; the reference is then re-applied, which can take further conversions. Not thread-safe: the caller must serialize all ASARADC calls. <code class="param">rawValue</code> is not written on failure.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">rawValue</td><td>Pointer to variable that receives the averaged 12-bit result.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Read successful. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td><code class="param">rawValue</code> is NULL or the conversion timed out. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01029">1029</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -818,6 +1447,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Read 12-bit ASARADC value from a selected input. </p>
+<p>Before the conversion the driver re-applies the reference selected by <a class="el" href="#gacd625268c02da7fafd7db1b4b83e4269" title="Configure ASARADC voltage reference.">wise_asaradc_config()</a> (1.6 V if it was never called) with the internal divider disabled. For <a class="el" href="#gga8a33f69468b0e845ae555b8ef21bfcc4a95a00ab96711e487eed6eaead2d6dd30">ASARADC_VIN_BATTERY</a> it instead uses the 1.6 V reference with a fixed divider level and discards the first conversions before returning a value; the returned raw value is approximately proportional to the battery voltage. Afterwards the selected reference is applied again with the divider disabled, also on failure.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">vin_sel</td><td>Analog input select, see <a class="el" href="#ga8a33f69468b0e845ae555b8ef21bfcc4" title="ASARADC analog input source selection.">ASARADC_VIN_SEL_T</a>. </td></tr>
@@ -833,7 +1463,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00497">497</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01011">1011</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -857,6 +1487,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Read high-resolution (27-bit) ASARADC value. </p>
+<p>The reference and divider handling is the same as in <a class="el" href="#gaf8b4a5a1a468cb9bfa23acb02acbf701" title="Read 12-bit ASARADC value from a selected input.">wise_asaradc_read_input()</a>, including the fixed divider level and 1.6 V reference used for <a class="el" href="#gga8a33f69468b0e845ae555b8ef21bfcc4a95a00ab96711e487eed6eaead2d6dd30">ASARADC_VIN_BATTERY</a>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">vin_sel</td><td>Analog input select. </td></tr>
@@ -872,7 +1503,112 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00513">513</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01020">1020</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="gacf95c0276fd4fe8a510759d4c58a4666" name="gacf95c0276fd4fe8a510759d4c58a4666"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacf95c0276fd4fe8a510759d4c58a4666">&#9670;&#160;</a></span>wise_asaradc_set_battery_cal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_asaradc_set_battery_cal </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___t.html">WISE_ASARADC_BATT_CAL_T</a> *</td>          <td class="paramname"><span class="paramname"><em>cal</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the single-point calibration (advanced use). </p>
+<p>The calibration is kept in RAM only and is lost on reset. The application is responsible for storing it in non-volatile memory and calling this function again after every boot; <a class="el" href="#ga8a670c84b41798fdd424e882f304ff11" title="Get the calibration in use as one block to store in non-volatile memory.">wise_asaradc_get_battery_cal_data()</a> / <a class="el" href="#gada188fd1443e10f73455e10dca693875" title="Load a calibration block stored by the application, typically once after boot.">wise_asaradc_set_battery_cal_data()</a> do this with one block. The single point and the two points are stored independently: setting the single point does not clear the two points, and <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a> uses the two points whenever they are set. Use <a class="el" href="#ga609836609c3c75e29694ba4a0df548d5" title="Clear the single-point and the two-point calibration.">wise_asaradc_clear_battery_cal()</a> to return to the uncalibrated state.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">cal</td><td>Calibration point, see <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___t.html" title="Single-point calibration of the battery voltage measurement.">WISE_ASARADC_BATT_CAL_T</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Calibration accepted. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td><code class="param">cal</code> is NULL or one of its members is out of range; the previous calibration is kept. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01072">1072</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="ga4091a7cc041e1a1afd41a055cc24b43a" name="ga4091a7cc041e1a1afd41a055cc24b43a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4091a7cc041e1a1afd41a055cc24b43a">&#9670;&#160;</a></span>wise_asaradc_set_battery_cal_2pt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_asaradc_set_battery_cal_2pt </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l2___t.html">WISE_ASARADC_BATT_CAL2_T</a> *</td>          <td class="paramname"><span class="paramname"><em>cal</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the two-point calibration (advanced use). </p>
+<p>Kept in RAM only, like <a class="el" href="#gacf95c0276fd4fe8a510759d4c58a4666" title="Set the single-point calibration (advanced use).">wise_asaradc_set_battery_cal()</a>. Setting the two points does not clear the single point; <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a> uses the two points while they are set.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">cal</td><td>Calibration points, see <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l2___t.html" title="Two-point calibration of the battery voltage measurement.">WISE_ASARADC_BATT_CAL2_T</a> for the requirements.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Calibration accepted. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td><code class="param">cal</code> is NULL or does not meet the requirements; the previous calibration is kept. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01094">1094</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+
+</div>
+</div>
+<a id="gada188fd1443e10f73455e10dca693875" name="gada188fd1443e10f73455e10dca693875"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gada188fd1443e10f73455e10dca693875">&#9670;&#160;</a></span>wise_asaradc_set_battery_cal_data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_asaradc_set_battery_cal_data </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html">WISE_ASARADC_BATT_CAL_DATA_T</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Load a calibration block stored by the application, typically once after boot. </p>
+<p>Replaces the single-point and the two-point calibration with the content of the block.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Block from <a class="el" href="#ga8a670c84b41798fdd424e882f304ff11" title="Get the calibration in use as one block to store in non-volatile memory.">wise_asaradc_get_battery_cal_data()</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Calibration loaded. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td><code class="param">data</code> is NULL, or the magic, version, CRC or a calibration value is not valid (for example erased flash). All calibration is cleared, so <a class="el" href="#ga7d31f654e20d239c59301638d92435e0" title="Read the battery voltage in millivolts, with the best conversion available.">wise_asaradc_read_battery_mv()</a> uses the nominal conversion. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l01200">1200</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -917,7 +1653,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00280">280</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00305">305</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -955,7 +1691,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00418">418</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00443">443</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -984,7 +1720,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00446">446</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00471">471</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1005,7 +1741,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 
 <p>Reset the chip using hardware reset logic. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00088">88</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00101">101</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1026,7 +1762,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 
 <p>Clear warm reset information flags. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00412">412</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00437">437</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1058,7 +1794,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00371">371</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00396">396</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1079,7 +1815,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 
 <p>Export the current DMA channel configuration for debugging. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00274">274</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00299">299</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1111,7 +1847,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00376">376</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00401">401</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1139,18 +1875,18 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00138">138</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00157">157</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
-<a id="ga7f4e1e2139ea8c817d15d96f015de4dd" name="ga7f4e1e2139ea8c817d15d96f015de4dd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga7f4e1e2139ea8c817d15d96f015de4dd">&#9670;&#160;</a></span>wise_sys_enter_sleep_mode()</h2>
+<a id="gaf91ee193580cefbe4ea20eb3e39d38c8" name="gaf91ee193580cefbe4ea20eb3e39d38c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf91ee193580cefbe4ea20eb3e39d38c8">&#9670;&#160;</a></span>wise_sys_enter_sleep_mode()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void wise_sys_enter_sleep_mode </td>
+          <td class="memname">int8_t wise_sys_enter_sleep_mode </td>
           <td>(</td>
           <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -1159,8 +1895,16 @@ Intended for the system initialisation phase. It is called once from <a class="e
 </div><div class="memdoc">
 
 <p>Enter MCU sleep mode. </p>
+<p>Returns after the chip wakes up and the system is back in activity mode.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Slept and woke up normally. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td>The PMU did not report the wakeup state in time (wakeup timeout); the system continues anyway. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00117">117</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00130">130</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1182,7 +1926,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 <p>Get the current 40M XTAL gain control level. </p>
 <dl class="section return"><dt>Returns</dt><dd>XO_40M_GAIN_CTRL level. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00366">366</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00391">391</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1204,7 +1948,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 <p>Get RF matching network type. </p>
 <dl class="section return"><dt>Returns</dt><dd>Board RF matching type (0 = 915 MHz, 1 = 868 MHz, 2 = 490 MHz). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00329">329</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00354">354</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1226,7 +1970,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 <p>Get chip ID value from hardware. </p>
 <dl class="section return"><dt>Returns</dt><dd>Chip ID (device-specific format). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00145">145</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00164">164</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1260,7 +2004,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00093">93</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00106">106</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1282,7 +2026,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 <p>Get current PA type. </p>
 <dl class="section return"><dt>Returns</dt><dd>PA type value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00319">319</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00344">344</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1304,7 +2048,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 <p>Get warm reset information. </p>
 <dl class="section return"><dt>Returns</dt><dd>Warm reset info register value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00390">390</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00415">415</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1349,7 +2093,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00341">341</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00366">366</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1376,7 +2120,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00266">266</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00291">291</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1396,6 +2140,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 </div><div class="memdoc">
 
 <p>Perform LFOSC calibration procedure. </p>
+<p>On ER8130A/ER8131A, when EXT32K is configured and hardware readback confirms it is selected and powered, mark calibration complete and return success without repeating the procedure. Internal oscillator calibration is unchanged.</p>
 <dl class="retval"><dt>Return values</dt><dd>
   <table class="retval">
     <tr><td class="paramname">0</td><td>Success. </td></tr>
@@ -1404,7 +2149,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00215">215</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00234">234</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1431,7 +2176,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00208">208</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00227">227</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1451,6 +2196,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 </div><div class="memdoc">
 
 <p>Configure LFOSC clock source. </p>
+<p>On ER8130A/ER8131A, an already selected and powered EXT32K is reused without switching the source again. The software configuration and WUTMR clock base are still updated.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">clk_cfg</td><td>Structure specifying LFOSC mode and source.</td></tr>
@@ -1465,7 +2211,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00150">150</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00169">169</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1486,7 +2232,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 
 <p>Lock system resources to prevent concurrent modification. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00100">100</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00113">113</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1508,7 +2254,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 <p>System background processing routine. </p>
 <p>Called periodically from main loop. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00079">79</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00092">92</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1535,7 +2281,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00105">105</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00118">118</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1556,7 +2302,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 
 <p>Perform a full system reset. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00083">83</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00096">96</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1583,7 +2329,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00359">359</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00384">384</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1610,7 +2356,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00324">324</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00349">349</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1637,7 +2383,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00289">289</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00314">314</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1658,7 +2404,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
 
 <p>Put CPU into power-down mode. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00110">110</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00123">123</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1685,7 +2431,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00314">314</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00339">339</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1729,7 +2475,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00334">334</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00359">359</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1756,7 +2502,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00261">261</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00286">286</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>
@@ -1783,7 +2529,7 @@ Intended for the system initialisation phase. It is called once from <a class="e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00309">309</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__sys__api_8c_source.html#l00334">334</a> of file <a class="el" href="wise__sys__api_8c_source.html">wise_sys_api.c</a>.</p>
 
 </div>
 </div>

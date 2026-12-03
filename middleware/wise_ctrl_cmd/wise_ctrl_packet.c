@@ -124,8 +124,10 @@ int8_t wise_pkt_input(uint8_t c)
         if (pktCollector.lenCount <= 1) {
             pktCollector.state = PKT_STATE_LEN;
         } else {
-            if (pktCollector.lenByte == 0) {
-                CTRL_PKT_DEBUG("Invalid packet len\n");
+            /* the length comes from the line: a dropped byte makes it payload data,
+             * and a value beyond pktBuffer would overwrite the RAM behind it */
+            if ((pktCollector.lenByte == 0) || (pktCollector.lenByte > PKT_MAX_PAYLOAD_LEN)) {
+                CTRL_PKT_DEBUG("Invalid packet len %u\n", pktCollector.lenByte);
                 pktCollectorReset();
             } else {
                 pktCollector.state = PKT_STATE_DATA;
@@ -135,6 +137,10 @@ int8_t wise_pkt_input(uint8_t c)
         break;
 
     case PKT_STATE_DATA:
+        if (pktCollector.wIndex >= sizeof(pktCollector.pktBuffer)) {
+            pktCollectorReset();
+            break;
+        }
         pktCollector.pktBuffer[pktCollector.wIndex] = c;
         pktCollector.wIndex++;
         pktCollector.checkcrc = util_crc8_calc(CTRL_PKT_CRC_POLY, ctrlPktCrcTable, &c, 1, pktCollector.checkcrc);

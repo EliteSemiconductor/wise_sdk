@@ -1,0 +1,12 @@
+{
+  "configurations": [
+    {
+      "name": "Arm-ER8130",
+      "compileCommands": "${workspaceFolder}/cmake/build/compile_commands.json",
+      "compilerPath": "C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin/arm-none-eabi-gcc.exe",
+      "intelliSenseMode": "gcc-arm",
+      "cStandard": "gnu11"
+    }
+  ],
+  "version": 4
+}

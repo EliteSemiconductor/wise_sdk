@@ -192,7 +192,8 @@ typedef struct {
 /**
  * @brief Initialize the crypto subsystem.
  *
- * Must be called before using any other crypto APIs.
+ * Must be called before using any other crypto APIs, and again after the
+ * system wakes from sleep: sleep resets the AES and DMA registers.
  *
  * @retval ::WISE_SUCCESS Crypto engine initialized successfully.
  * @retval ::WISE_FAIL    Initialization failed.

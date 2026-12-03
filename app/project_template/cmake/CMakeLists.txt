@@ -7,7 +7,8 @@
 #
 # All CMake lives in this folder; the SDK source tree is untouched and is
 # referenced by path (WISE_ROOT). Radio comes from the prebuilt library
-# (libWISERadioLib_er8131p9.a); only the weak-stub source is compiled.
+# (libWISERadioLib_er8131p9.a), weak stubs included; no radio source is
+# compiled, so the customer SDK (radio sources removed) builds the same way.
 #
 #   cmake -S . -B build -G Ninja --toolchain toolchains/arm-gcc.cmake
 #   cmake --build build
@@ -29,8 +30,7 @@ set(APP_DIR  "${CMAKE_CURRENT_SOURCE_DIR}/..")
 set(PLATFORM er8131p9)
 
 # ---------------------------------------------------------------------------
-# Sources (radio = prebuilt lib, so only hal_drv_radio_weak.c is compiled ??
-# it's the one radio_lib object NOT inside the .a).
+# Sources (radio = prebuilt lib only: it also holds hal_drv_radio_weak.o).
 # ---------------------------------------------------------------------------
 file(GLOB CORE_SRC CONFIGURE_DEPENDS
     ${WISE_ROOT}/wise_core_v2/api/*.c
@@ -46,13 +46,10 @@ set(MIDDLEWARE_SRC
     ${WISE_ROOT}/middleware/wise_system/wise_event.c
     ${WISE_ROOT}/middleware/wise_system/wise_schlr.c
 )
-set(RADIO_GLUE ${WISE_ROOT}/wise_core_v2/radio_lib/hal_drv_radio_weak.c)
-
 add_executable(${PROJECT_NAME}
     ${APP_DIR}/src/main.c
     ${CORE_SRC}
     ${MIDDLEWARE_SRC}
-    ${RADIO_GLUE}
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE

@@ -19,8 +19,7 @@ void hal_intf_pmu_set_sw_reset(void)
 
 int32_t hal_intf_pmu_set_pwr_mode(uint8_t mode)
 {
-    hal_drv_pmu_set_pwr_mode(mode);
-    return HAL_NO_ERR;
+    return hal_drv_pmu_set_pwr_mode(mode);
 }
 
 int32_t hal_intf_pmu_module_clk_disable(uint32_t module_idx)

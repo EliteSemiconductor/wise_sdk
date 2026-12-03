@@ -20,10 +20,13 @@ var searchData=
   ['aes_5fswap_5finput_17',['AES_SWAP_INPUT',['../group___w_i_s_e___c_r_y_p_t_o.html#gga71543d26729aa5145a853a49b52858f3a1142fbd55d1f8a3a77341c45cd4c64c0',1,'wise_crypto_api.h']]],
   ['aes_5fswap_5fnone_18',['AES_SWAP_NONE',['../group___w_i_s_e___c_r_y_p_t_o.html#gga71543d26729aa5145a853a49b52858f3a31faa5303259b947ce6998d71bc40a7c',1,'wise_crypto_api.h']]],
   ['aes_5fswap_5foutput_19',['AES_SWAP_OUTPUT',['../group___w_i_s_e___c_r_y_p_t_o.html#gga71543d26729aa5145a853a49b52858f3a09c738d58c831bde92f1af6f6e08e495',1,'wise_crypto_api.h']]],
-  ['asaradc_5fvin_5fbattery_20',['ASARADC_VIN_BATTERY',['../group___w_i_s_e___s_y_s.html#gga8a33f69468b0e845ae555b8ef21bfcc4a95a00ab96711e487eed6eaead2d6dd30',1,'wise_sys_api.h']]],
-  ['asaradc_5fvin_5fexternal_21',['ASARADC_VIN_EXTERNAL',['../group___w_i_s_e___s_y_s.html#gga8a33f69468b0e845ae555b8ef21bfcc4ac78a6b698c376954668d6d19448f550e',1,'wise_sys_api.h']]],
-  ['asaradc_5fvin_5ftemp_22',['ASARADC_VIN_TEMP',['../group___w_i_s_e___s_y_s.html#gga8a33f69468b0e845ae555b8ef21bfcc4a85e6f88e32fa2d53e667bf5b9f2a98a5',1,'wise_sys_api.h']]],
-  ['asaradc_5fvin_5fvref09_23',['ASARADC_VIN_VREF09',['../group___w_i_s_e___s_y_s.html#gga8a33f69468b0e845ae555b8ef21bfcc4a0a505c08c135f063d0ac60a7e039b49e',1,'wise_sys_api.h']]],
-  ['asaradc_5fvref_5f1p6v_24',['ASARADC_VREF_1P6V',['../group___w_i_s_e___s_y_s.html#gga7263c4bb54cc23fea8caa99d7bb440baae52109e2bd8a6a20bd353f0c1fbb782c',1,'wise_sys_api.h']]],
-  ['asaradc_5fvref_5f2p4v_25',['ASARADC_VREF_2P4V',['../group___w_i_s_e___s_y_s.html#gga7263c4bb54cc23fea8caa99d7bb440baaa19038847388c7dfe423e1455ad8a82f',1,'wise_sys_api.h']]]
+  ['asaradc_5fbatt_5fcal_5f1pt_20',['ASARADC_BATT_CAL_1PT',['../group___w_i_s_e___s_y_s.html#gga113e19454351cc3376097a7d091d1e62a6a406e556f4e51a929a215471b7b7929',1,'wise_sys_api.h']]],
+  ['asaradc_5fbatt_5fcal_5f2pt_21',['ASARADC_BATT_CAL_2PT',['../group___w_i_s_e___s_y_s.html#gga113e19454351cc3376097a7d091d1e62aebbf5899bfd8895226817619f3fca462',1,'wise_sys_api.h']]],
+  ['asaradc_5fbatt_5fcal_5fnone_22',['ASARADC_BATT_CAL_NONE',['../group___w_i_s_e___s_y_s.html#gga113e19454351cc3376097a7d091d1e62ac40ec357c4cb650be772c5e84e5a1646',1,'wise_sys_api.h']]],
+  ['asaradc_5fvin_5fbattery_23',['ASARADC_VIN_BATTERY',['../group___w_i_s_e___s_y_s.html#gga8a33f69468b0e845ae555b8ef21bfcc4a95a00ab96711e487eed6eaead2d6dd30',1,'wise_sys_api.h']]],
+  ['asaradc_5fvin_5fexternal_24',['ASARADC_VIN_EXTERNAL',['../group___w_i_s_e___s_y_s.html#gga8a33f69468b0e845ae555b8ef21bfcc4ac78a6b698c376954668d6d19448f550e',1,'wise_sys_api.h']]],
+  ['asaradc_5fvin_5ftemp_25',['ASARADC_VIN_TEMP',['../group___w_i_s_e___s_y_s.html#gga8a33f69468b0e845ae555b8ef21bfcc4a85e6f88e32fa2d53e667bf5b9f2a98a5',1,'wise_sys_api.h']]],
+  ['asaradc_5fvin_5fvref09_26',['ASARADC_VIN_VREF09',['../group___w_i_s_e___s_y_s.html#gga8a33f69468b0e845ae555b8ef21bfcc4a0a505c08c135f063d0ac60a7e039b49e',1,'wise_sys_api.h']]],
+  ['asaradc_5fvref_5f1p6v_27',['ASARADC_VREF_1P6V',['../group___w_i_s_e___s_y_s.html#gga7263c4bb54cc23fea8caa99d7bb440baae52109e2bd8a6a20bd353f0c1fbb782c',1,'wise_sys_api.h']]],
+  ['asaradc_5fvref_5f2p4v_28',['ASARADC_VREF_2P4V',['../group___w_i_s_e___s_y_s.html#gga7263c4bb54cc23fea8caa99d7bb440baaa19038847388c7dfe423e1455ad8a82f',1,'wise_sys_api.h']]]
 ];

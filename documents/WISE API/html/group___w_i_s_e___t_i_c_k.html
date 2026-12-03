@@ -157,6 +157,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga4731030c792ccec32a95767fd85822d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the system tick source.  <br /></td></tr>
 <tr class="memitem:ga452a09bcf132aefede0ced4caa3f3158" id="r_ga452a09bcf132aefede0ced4caa3f3158"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga452a09bcf132aefede0ced4caa3f3158">wise_tick_get_counter</a> (void)</td></tr>
 <tr class="memdesc:ga452a09bcf132aefede0ced4caa3f3158"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get current tick counter value.  <br /></td></tr>
+<tr class="memitem:ga554636662a64c3ee39f43cb87c3736ab" id="r_ga554636662a64c3ee39f43cb87c3736ab"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga554636662a64c3ee39f43cb87c3736ab">wise_tick_take_sleep_wraps</a> (void)</td></tr>
+<tr class="memdesc:ga554636662a64c3ee39f43cb87c3736ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Take the whole tick wraps slept through since the last call.  <br /></td></tr>
 <tr class="memitem:ga225a9ffc479b6189ea1db97bb272f965" id="r_ga225a9ffc479b6189ea1db97bb272f965"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga225a9ffc479b6189ea1db97bb272f965">wise_tick_delay_ms</a> (uint32_t ms)</td></tr>
 <tr class="memdesc:ga225a9ffc479b6189ea1db97bb272f965"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delay execution for a number of milliseconds.  <br /></td></tr>
 <tr class="memitem:gac6d8ed98b05396d466c22623740473f1" id="r_gac6d8ed98b05396d466c22623740473f1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gac6d8ed98b05396d466c22623740473f1">wise_tick_delay_us</a> (uint32_t us)</td></tr>
@@ -409,7 +411,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00034">34</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00035">35</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
 
 </div>
 </div>
@@ -437,7 +439,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00044">44</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00045">45</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
 
 </div>
 </div>
@@ -459,7 +461,7 @@ Functions</h2></td></tr>
 <p>Get current tick counter value. </p>
 <dl class="section return"><dt>Returns</dt><dd>Tick counter value (wrap-around depends on tick source width). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00029">29</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00030">30</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
 
 </div>
 </div>
@@ -488,7 +490,30 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00018">18</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00019">19</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
+
+</div>
+</div>
+<a id="ga554636662a64c3ee39f43cb87c3736ab" name="ga554636662a64c3ee39f43cb87c3736ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga554636662a64c3ee39f43cb87c3736ab">&#9670;&#160;</a></span>wise_tick_take_sleep_wraps()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t wise_tick_take_sleep_wraps </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Take the whole tick wraps slept through since the last call. </p>
+<p>The tick counter is 32 bits wide and wraps every 2^32 / _TICK_SRC_HZ seconds (107 s at 40 MHz). When the system wakes from a timed sleep the elapsed time is measured on the wake-up timer and restored into the tick modulo 2^32; the number of whole wraps dropped by that is accumulated here so a time base built on the tick can add them back. Reading clears the count. The WISE scheduler calls this when it advances its time base; an application only needs it when it keeps its own time from the tick.</p>
+<dl class="section return"><dt>Returns</dt><dd>Number of whole 2^32-tick wraps slept through since the last call. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00086">86</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
 
 </div>
 </div>

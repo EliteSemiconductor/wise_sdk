@@ -102,6 +102,11 @@ void hal_drv_aes_wait_finished(void)
     aes_wait_finished_er8130();
 }
 
+void hal_drv_aes_clear_status(void)
+{
+    aes_clear_status_er8130();
+}
+
 uint32_t hal_drv_aes_ccm_decryption_result(void)
 {
     return aes_ccm_decryption_result_er8130();

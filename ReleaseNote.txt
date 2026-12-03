@@ -1,12 +1,12 @@
 ESMT WISE SDK Release Notes
 
 ================================================================================
-Version: 4.13.00
-Git revision: 0x5b8289ed
+Version: 4.14.00
+Git revision: 0xc323a6ca
 Library: 
-        libWISERadioLib_subg_soc_9006 v1.13
+        libWISERadioLib_subg_soc_9006 v1.14.00
         libWMbusDatalink v2.00
-Release Date: October 3, 2026
+Release Date: December 3, 2026
 
 1. Overview
     WISE SDK is a software package which supports to application development on
@@ -16,36 +16,42 @@ Release Date: October 3, 2026
     - ER8130A/ER8131A
 
 3. Major Changes
-    - Updated radio library for 9006 platform to v1.13, synced with W-MBus APIs (Frame-A first-block finalization and FCB variant generation).
-    - Updated WMBus Data Link library to v2.00.
-    - WMBus: added DTM mechanism supporting Security Mode 0/5/7, with per-entry Security Mode configuration for gateway fixed/dynamic whitelist management.
-    - WMBus: unified the gateway payload API (keeping the pre-encryption / pre-pack enqueue path) and exposed gateway admission and connection-failure callbacks.
-    - WMBus: gateway added GPIO signalling for RX sync ISR / RX done ISR and TX API return.
-    - WMBus demo: added "per" shell command to measure PHY packet error rate (S2/T2/C2/R2) and "demo start/stop" shell command in the WMBus PHY demo.
-    - System: added Cache Control APIs for the 9006 platform (cache enabled during core init).
-    - NFC: added firmware update over NFC - the ESMT NFC Tool host application (Android and PC) drives the update through the NFC control channel (demo_nfc_ctrl example).
-    - NFC: added NFC control APIs (read/write data, tag configuration, interrupt callback).
-    - System: added a boot fault record to report failures occurring before UART initialization.
-    - Middleware: support BOD configuration via the board config file.
-    - Radio: removed the fixed ANA RX gain setting during the initialization phase.
-    - Docs: added WMBus datalink user and integration guides; refreshed API Doxygen comments and regenerated the WISE API HTML documentation (now including the EPD middleware).
-    - Docs: added WMBus PHY Demo Guide (documents/WMBus_PHY_Demo_Guide.pdf), including the PER test frame as raw, frame-format-A and 3-of-6 encoded byte arrays.
-    - Build: released Eclipse projects now include only the official ER8131P9 build configuration.
-    - Build: the release package includes only the default board configuration (boards/board_default_cfg.h); configuration files for unsupported development and test-chip boards were removed.
-    - Version: the SDK version is now major.minor.release (this release is 4.13.00). WISE_SDK_VERSION_T fields are now uint8_t verMajor/verMinor/verRelease/reserved (struct size unchanged); applications should print it with "%d.%02d.%02d".
-    - EPD: added middleware/wise_epd for e-paper display panels (JD 122x250 BWRY and JD79651 152x296 BWR drivers); the panel is selected with EPD_PANEL in the board config file.
-    - WMBus: updated RX modem parameters to tolerate +/-12% data-rate deviation for O2M and M2O frames.
-    - WMBus demo: PER test now sends short frames (DLL + STL header) and reports in-order, repeated and gap counts of the access number.
-    - Tools: updated WISEDownloader to v1.2.0
+    - Apteryx ESL: released the Apteryx ESL protocol stack as source (protocol/apteryx) with the ER8130 reference apps app/Apteryx_ESL/aptx_ap_er8130 (AP) and aptx_ed_er8130 (ED), the shared wise_cli and a quick start package (manual, job manager tool, AppLoader image).
+    - Apteryx ESL: the AP talks to a PC tool over wise_ctrl_packet frames on the console UART (CMD_APP_ESL); the ED supports EPD panels through middleware/wise_epd.
+    - Updated radio library for 9006 platform to v1.14.00.
+    - Radio: added wise_radio_get_tx_stats(), wise_radio_get_rx_stats() and wise_radio_clear_stats() TX/RX frame counters.
+    - Radio: replaced the TX CSMA API with wise_radio_set_csma_cfg() / wise_radio_get_csma_cfg() and wise_radio_tx_csma_en(); WISE_RADIO_CCA_T adds csma_mode, min_be/max_be, cca_times (replaces duration), seed and csma_time3. The old *_set_tx_csma APIs are removed.
+    - Radio: added wise_radio_ieee802154_set_tx_wait_for_ack() to make the 802.15.4 MAC wait for an ACK after TX.
+    - Radio: the HW CRC input bit order and seed now match the Silicon Labs packet format.
+    - Radio: enum radio_phy_mode is merged into WISE_PHY_MODE_T.
+    - ADC: added a battery voltage API with no, single-point or two-point calibration and hardware averaging: wise_asaradc_read_battery_raw(), wise_asaradc_read_battery_mv(), wise_asaradc_read_battery_mv_uncal(), wise_asaradc_calibrate_battery(), wise_asaradc_measure_battery_cal_raw(), wise_asaradc_set/get/clear_battery_cal() and wise_asaradc_get/set_battery_cal_data(); new demo_battery stores the calibration in flash OTP.
+    - SPI: added wise_spi_get_dummy_len() to convert dummy clocks into dummy_len.
+    - PMU: the wakeup wait after sleep is bounded; wise_sys_enter_sleep_mode() returns WISE_FAIL on a wakeup timeout.
+    - EPD: added virtual 128x80 black/white and black/white/red panels that draw frames on a UART (no panel needed).
+    - Middleware: released wise_img_codec (run-length image coding).
+    - Examples: released app/WISEExample, a minimal standalone project per API module (flash, gpio, i2c, printf, pwm, spi, timer, uart, wdt) for Eclipse, Keil and CMake, linking the prebuilt radio library.
+    - System: wise_init() reports boot faults and records platform init failures; the HardFault dump also prints the stack.
+    - AppLoader: stops a watchdog left running by the application.
+    - WMBus: tuned the C-O2M 50 kbps modem setting to improve reception.
+    - Build: added a VS Code cross-compilation configuration for WISEDemoApp; project_template gets the shell command table and armclang flags.
+    - Tools: the SDK ships the WISE Project Creator component catalog (tools/wise_project_creator/catalog.json): components including control commands, e-paper display and image codec, and the WISEDemoApp demos and WISEExample projects as starting points.
 4. Bug fixing:
-    - WMBus: fixed abnormal gateway/meter retry by finalizing the Frame-A first block with the latest FCB/FCV and CRC before RF TX.
-    - WMBus: fixed meter rejecting pre-encrypted frames whose target does not match the selected connection.
-    - WMBus: fixed meter receive failure caused by a timing issue.
-    - NFC: fixed array-size calculation for NFC block-write data; updated NFC interrupt handling and sleep configuration.
-    - Fixed compiler errors and warnings related to the new Cache Control API files.
-    - Fixed Keil MDK projects failing to link because the new cache sources were missing from the project file lists.
-    - WMBus demo: fixed collector ACK delay underflow that could delay the ACK response by a very long time.
-    - Radio: fixed TPM calibration being skipped in WMBus mode because the WMBus TX/RX configuration was assigned after wise_radio_config().
-    - Radio: TPM calibration in WMBus mode now uses the WMBus TX configuration (frequency, modulation, deviation, data rate) instead of the active channel settings, which could be the RX configuration.
-    - Radio: TPM DMI sampling parameter now follows data-rate changes and is no longer altered by TPM calibration.
+    - UART: fixed an interrupt storm after an RX FIFO reset; the FIFOs stay enabled when the driver resets them; receive errors are collected from every LSR read; the TX path is protected when UART interrupts preempt other ISRs.
+    - SPI: fixed master PIO reads shorter than the RX threshold returning zeros, slave TX with DMA and long PIO transfers, slave receive cut short by a chip-select glitch, and state left over when a controller is reconfigured as slave.
+    - I2C: fixed the slave direction poll on a master address hit.
+    - GPIO: fixed DEBS_TIME_OFF leaving the pin debounced.
+    - PWM: fixed the idle level and low-active settings being ignored.
+    - Crypto: fixed a stale AES done flag and the DMA setup after sleep.
+    - ADC: fixed the battery reading with a fixed 1.6 V reference and divider level.
+    - PMU: module software reset preserves the other reset bits.
+    - PMU: a MAC software reset also resets the DMA, keeping the DMA channel interrupt enables (fixes a TX hang after a MAC-only reset).
+    - Timer: the wake-up timer count keeps running across its overflow reset (about 72 h at 16384 Hz), so wise_timer_hub channels no longer stall.
+    - Core: fixed locking and length updates in wise_fifo_push() and wise_fifo_pop().
+    - Radio: fixed a blocking TX that could hang or time out (the TX is stopped and the radio core reset), the TX state not released after a non-blocking TX, and a NULL dereference and stuck TX/RX state in wise_radio_tx_frame().
+    - Radio: fixed 500K long packet RX (CDR tracking), SG test frames failing CRC in transparent and 802.15.4 modes, and the RX status not cleared after each frame.
+    - Radio: the synthesizer is settled before RXEN in RX IQ calibration, the TPM calibration wait is bounded, the PHR length mask is cleared on every radio config, and DMA is reset with MAC and BBP at radio init.
+    - WMBus: aligned the S-mode 32.768 kbps modem RX settings with T-mode O2M.
+    - Control commands: packets longer than the receive buffer are dropped.
+    - AppLoader: kermit flash checks the result, CRC and size and no longer boots an empty application.
+    - Build: fixed TARGET_APP missing from the Keil builds of project_template and WISEDemoApp.
 ================================================================================

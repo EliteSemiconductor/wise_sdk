@@ -1,13 +1,13 @@
 # ============================================================================
 # WISEDemoApp ??CMake build for ER8130 / er8131p9.
 #
-# All 25 demos as individual CMake targets (the equivalent of the Eclipse build
+# All 26 demos as individual CMake targets (the equivalent of the Eclipse build
 # configs / Keil workspace projects). Select a compiler with a toolchain file:
 #   --toolchain toolchains/arm-gcc.cmake   (Arm GNU)   ??default below
 #   --toolchain toolchains/armclang.cmake  (ARM Compiler 6)
 #
 # All CMake lives in this folder; the SDK source tree is untouched (referenced
-# by path). Radio = prebuilt libWISERadioLib_*.a (only the weak stub is built).
+# by path). Radio = prebuilt libWISERadioLib_*.a only (it holds the weak stubs too).
 #
 #   cmake -S . -B build -G Ninja --toolchain toolchains/arm-gcc.cmake \
 #         -DARM_GCC_BIN="C:/.../gcc/bin"
@@ -51,7 +51,6 @@ list(APPEND COMMON_SRC
     ${WISE_ROOT}/middleware/wise_system/wise_common.c
     ${WISE_ROOT}/middleware/wise_system/wise_event.c
     ${WISE_ROOT}/middleware/wise_system/wise_schlr.c
-    ${WISE_ROOT}/wise_core_v2/radio_lib/hal_drv_radio_weak.c   # only radio src not in the .a
     ${SRC_DIR}/app_shell_commands.c
     ${SRC_DIR}/demo_app_common.c
 )
@@ -185,7 +184,7 @@ function(add_wise_demo NAME)
 endfunction()
 
 # ---------------------------------------------------------------------------
-# The 25 demos (= Eclipse build configs).  DEMO_APP_NAME is now defined in each
+# The 26 demos (= Eclipse build configs).  DEMO_APP_NAME is now defined in each
 # demo_xxx_main.c, so it is NOT passed here.
 # ---------------------------------------------------------------------------
 add_wise_demo(demo_cli         CONFIG components_demo_app.h       STACK 0x800  SRCDIR demo_cli        TIER simple)
@@ -206,6 +205,7 @@ add_wise_demo(demo_template    CONFIG components_demo_app.h       STACK 0x800  S
 add_wise_demo(demo_boot_loader CONFIG components_demo_loader.h    STACK 0x800  SRCDIR demo_boot_loader TIER loader)
 add_wise_demo(demo_nfc         CONFIG components_demo_app.h       STACK 0x800  SRCDIR demo_nfc        TIER simple)
 add_wise_demo(demo_flash       CONFIG components_demo_app.h       STACK 0x800  SRCDIR demo_flash      TIER simple)
+add_wise_demo(demo_battery     CONFIG components_demo_app.h       STACK 0x800  SRCDIR demo_battery    TIER simple)
 add_wise_demo(demo_timer_hub   CONFIG components_demo_timer_hub.h STACK 0x800  SRCDIR demo_timer_hub  TIER timerhub)
 add_wise_demo(demo_freeRTOS    CONFIG components_demo_rtos.h      STACK 0x800  SRCDIR demo_freeRTOS   TIER rtos)
 add_wise_demo(demo_wmbus_phy_meter       CONFIG components_demo_wmbus.h STACK 0x800  SRCDIR demo_wmbus      TIER wmbus DEFINES WISE_WMBUS_SW_HELPER WISE_LOG_LEVEL=2 WMBUS_DEMO_PHY_METER)

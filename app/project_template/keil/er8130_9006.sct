@@ -24,6 +24,14 @@ LR_ROM 0x00000000 0x0002E000
         .ANY (+RO)                  ; all other code + rodata
     }
 
+    ; ---- Shell command table (SHELL_CMD_AUTO -> .shell_cmds), in FLASH ----
+    ; Used by middleware/wise_shell_v2 (shell.c maps the region's Base/Limit to
+    ; __shell_cmds_start/_end). Empty without the shell (L6314W, suppressed).
+    ER_SHELL_CMDS +0
+    {
+        *(.shell_cmds)
+    }
+
     ; ---- Initialised data (.data) and zero-init (.bss) ----
     RW_IRAM1 0x20000000
     {

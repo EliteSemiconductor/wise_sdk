@@ -32,6 +32,10 @@ WISE_STATUS wise_pwmslow_configure(uint8_t gpio_index, WISE_PWMSLOW_CONF_T *pwms
     HAL_PWMSLOW_CONF_T hal_pwmslow_conf;
     memset(&hal_pwmslow_conf, 0, sizeof(hal_pwmslow_conf));
 
+    /* Output level when stopped, and output polarity. */
+    hal_pwmslow_conf.idle_status   = pwmslow_conf->common.idle_status;
+    hal_pwmslow_conf.low_active_en = pwmslow_conf->common.low_active_en;
+
     if (pwmslow_conf->common.mode == PWMSLOW_MODE_PERIOD) {
         hal_pwmslow_conf.period          = pwmslow_conf->u.period.period;
         hal_pwmslow_conf.active_period   = pwmslow_conf->u.period.active_period;

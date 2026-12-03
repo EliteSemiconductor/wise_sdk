@@ -26,15 +26,17 @@ static WISE_STATUS _epd_run(const WISE_EPD_FRAME_T *frame)
 {
     WISE_STATUS status;
 
-    status = wise_epd_bus_open(&epdDrv->timing);
-    if (status != WISE_SUCCESS) {
-        return status;
-    }
+    if (!epdDrv->no_bus) {
+        status = wise_epd_bus_open(&epdDrv->timing);
+        if (status != WISE_SUCCESS) {
+            return status;
+        }
 
-    status = wise_epd_bus_wait_idle(epdDrv->reset_timeout_ms);
-    if (status != WISE_SUCCESS) {
-        WISE_LOG_ERR("EPD %s: no response after reset\n", epdDrv->name);
-        goto finish;
+        status = wise_epd_bus_wait_idle(epdDrv->reset_timeout_ms);
+        if (status != WISE_SUCCESS) {
+            WISE_LOG_ERR("EPD %s: no response after reset\n", epdDrv->name);
+            goto finish;
+        }
     }
 
     if (epdDrv->init != NULL) {
@@ -69,24 +71,29 @@ finish:
             status = sleepStatus;
         }
     }
-    wise_epd_bus_close();
+    if (!epdDrv->no_bus) {
+        wise_epd_bus_close();
+    }
 
     return status;
 }
 
 WISE_STATUS wise_epd_init(const WISE_EPD_DRV_T *drv, const WISE_EPD_CFG_T *cfg)
 {
-    if ((drv == NULL) || (cfg == NULL) || (drv->write_frame == NULL) || (drv->refresh == NULL)) {
-        return WISE_EPD_ERR_PARAM;
-    }
-    if (cfg->spi_channel > 1) {
+    if ((drv == NULL) || (drv->write_frame == NULL) || (drv->refresh == NULL)) {
         return WISE_EPD_ERR_PARAM;
     }
     if (WISE_EPD_ROW_BYTES(drv->width, drv->format) > EPD_MAX_ROW_BYTES) {
         return WISE_EPD_ERR_PARAM;
     }
 
-    wise_epd_bus_setup(cfg, drv->busy_level);
+    /* A driver without a bus (virtual panel) needs no wiring; cfg is ignored. */
+    if (!drv->no_bus) {
+        if ((cfg == NULL) || (cfg->spi_channel > 1)) {
+            return WISE_EPD_ERR_PARAM;
+        }
+        wise_epd_bus_setup(cfg, drv->busy_level);
+    }
     epdDrv = drv;
 
     return WISE_SUCCESS;

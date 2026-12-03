@@ -37,6 +37,7 @@ void hal_drv_gptmr_disable_int(uint8_t gptmr_idx);
 bool hal_drv_gptmr_is_enabled(uint8_t gptmr_idx);
 void hal_drv_gptmr_clear_int_flag(uint8_t gptmr_idx);
 void hal_drv_gptmr_set_cnt(uint8_t gptmr_idx, uint32_t cnt);
+void hal_drv_gptmr_set_value(uint8_t gptmr_idx, uint32_t value);
 void hal_drv_gptmr_set_freq(uint8_t gptmr_idx, uint32_t freq);
 void hal_drv_gptmr_reset_counter(uint8_t gptmr_idx);
 uint32_t hal_drv_gptmr_get_cnt(uint8_t gptmr_idx);

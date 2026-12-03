@@ -134,6 +134,11 @@ Data Structures</h2></td></tr>
 <tr class="memitem:WISE_5FSPI_5FXFER_5FMSG_5FT" id="r_WISE_5FSPI_5FXFER_5FMSG_5FT"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html">WISE_SPI_XFER_MSG_T</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-transfer SPI message descriptor.  <a href="struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga2a8d60fe1772226d17a2e0d225ba73ba" id="r_ga2a8d60fe1772226d17a2e0d225ba73ba"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga2a8d60fe1772226d17a2e0d225ba73ba">WISE_SPI_SLAVE_DUMMY_CYCLES</a>&#160;&#160;&#160;8</td></tr>
+<tr class="memdesc:ga2a8d60fe1772226d17a2e0d225ba73ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dummy clock cycles an ER81xx SPI slave expects after a built-in data command (read/write data, single/dual/quad). Fixed by hardware.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
 <tr class="memitem:gaf2a63f5faffafd12d657f338485c03d1" id="r_gaf2a63f5faffafd12d657f338485c03d1"><td class="memItemLeft">typedef void(*&#160;</td><td class="memItemRight"><a class="el" href="#gaf2a63f5faffafd12d657f338485c03d1">SPI_EVT_CALLBACK_T</a>) (uint8_t spi_channel, uint32_t spi_event, void *context)</td></tr>
@@ -271,6 +276,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga0d39d035b567a6c8a4c8e2a137d2c13c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicate that the SPI slave is ready to receive commands.  <br /></td></tr>
 <tr class="memitem:gad95f054c0aa68d05713038384ab845c3" id="r_gad95f054c0aa68d05713038384ab845c3"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#gad95f054c0aa68d05713038384ab845c3">wise_spi_slave_get_recv_count</a> (uint8_t spi_channel)</td></tr>
 <tr class="memdesc:gad95f054c0aa68d05713038384ab845c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of bytes received by the SPI slave.  <br /></td></tr>
+<tr class="memitem:ga366a0e622ae5cb0fa0ae46aa557092e1" id="r_ga366a0e622ae5cb0fa0ae46aa557092e1"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga366a0e622ae5cb0fa0ae46aa557092e1">wise_spi_get_dummy_len</a> (uint8_t spi_channel, uint8_t dummy_cycles, uint8_t *dummy_len)</td></tr>
+<tr class="memdesc:ga366a0e622ae5cb0fa0ae46aa557092e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a dummy clock count into the dummy_len of <a class="el" href="struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html" title="Per-transfer SPI message descriptor.">WISE_SPI_XFER_MSG_T</a>.  <br /></td></tr>
 <tr class="memitem:ga9220eebf2fef3caf3e31942122d991b8" id="r_ga9220eebf2fef3caf3e31942122d991b8"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ga9220eebf2fef3caf3e31942122d991b8">wise_spi_slave_get_cmd</a> (uint8_t spi_channel)</td></tr>
 <tr class="memdesc:ga9220eebf2fef3caf3e31942122d991b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the most recent SPI command received in slave mode.  <br /></td></tr>
 <tr class="memitem:gab54c95f98d58a83c5d6bed4288d0b04e" id="r_gab54c95f98d58a83c5d6bed4288d0b04e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gab54c95f98d58a83c5d6bed4288d0b04e">wise_spi_slave_prepare</a> (uint8_t spi_channel, void *tx_fifo_ptr, uint16_t tx_unit_count)</td></tr>
@@ -284,7 +291,26 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>SPI configuration, transfer and event callback interfaces. </p>
-</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="ga2a8d60fe1772226d17a2e0d225ba73ba" name="ga2a8d60fe1772226d17a2e0d225ba73ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2a8d60fe1772226d17a2e0d225ba73ba">&#9670;&#160;</a></span>WISE_SPI_SLAVE_DUMMY_CYCLES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WISE_SPI_SLAVE_DUMMY_CYCLES&#160;&#160;&#160;8</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Dummy clock cycles an ER81xx SPI slave expects after a built-in data command (read/write data, single/dual/quad). Fixed by hardware. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8h_source.html#l00269">269</a> of file <a class="el" href="wise__spi__api_8h_source.html">wise_spi_api.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
 <a id="gaf2a63f5faffafd12d657f338485c03d1" name="gaf2a63f5faffafd12d657f338485c03d1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaf2a63f5faffafd12d657f338485c03d1">&#9670;&#160;</a></span>SPI_EVT_CALLBACK_T</h2>
 
@@ -794,6 +820,54 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga366a0e622ae5cb0fa0ae46aa557092e1" name="ga366a0e622ae5cb0fa0ae46aa557092e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga366a0e622ae5cb0fa0ae46aa557092e1">&#9670;&#160;</a></span>wise_spi_get_dummy_len()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a> wise_spi_get_dummy_len </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>spi_channel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>dummy_cycles</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>dummy_len</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Convert a dummy clock count into the dummy_len of <a class="el" href="struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html" title="Per-transfer SPI message descriptor.">WISE_SPI_XFER_MSG_T</a>. </p>
+<p>SPI devices specify the dummy phase in clock cycles, while dummy_len counts data frames: clocks = dummy_len * data_bit_width / IO lanes (single/3-wire 1, dual 2, quad 4). This helper does the conversion for the configuration the channel was opened with and rejects a clock count the controller cannot generate, for example 8 clocks with 16-bit frames on a single data line.</p>
+<p>A master talking to an ER81xx SPI slave with the built-in data commands needs <a class="el" href="#ga2a8d60fe1772226d17a2e0d225ba73ba" title="Dummy clock cycles an ER81xx SPI slave expects after a built-in data command (read/write data,...">WISE_SPI_SLAVE_DUMMY_CYCLES</a> dummy clocks in every data width and IO mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">spi_channel</td><td>SPI channel index. The channel must be open. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dummy_cycles</td><td>Number of dummy clock cycles wanted on the bus. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">dummy_len</td><td>Receives the dummy unit count, 1..4.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>dummy_len holds a valid value. </td></tr>
+    <tr><td class="paramname">WISE_INVALID_INDEX</td><td>Invalid channel. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td>Channel not open, NULL pointer, or the clock count cannot be generated with this configuration. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00159">159</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
+
+</div>
+</div>
 <a id="gaf0e2e6ca984091d2416c6fc342bc51db" name="gaf0e2e6ca984091d2416c6fc342bc51db"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaf0e2e6ca984091d2416c6fc342bc51db">&#9670;&#160;</a></span>wise_spi_init()</h2>
 
@@ -944,7 +1018,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00174">174</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00203">203</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
 
 </div>
 </div>
@@ -983,7 +1057,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00199">199</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00228">228</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
 
 </div>
 </div>
@@ -1060,7 +1134,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00243">243</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00272">272</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
 
 </div>
 </div>
@@ -1088,7 +1162,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Last command byte. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00227">227</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00256">256</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
 
 </div>
 </div>
@@ -1117,7 +1191,7 @@ Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Number of bytes received in the last transaction.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>The underlying hardware counter (SLVDATACNT.RCNT) is 9-bit, so a single transaction can carry at most 512 bytes and the count WRAPS to 0 at exactly 512 (values 0..511 are distinct). After a completed transfer a returned 0 therefore means 512 bytes were received. Transfers larger than 512 bytes must be split into multiple transactions. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00219">219</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00248">248</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
 
 </div>
 </div>
@@ -1148,7 +1222,9 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>Slave mode supports <a class="el" href="#ggaf8f499545938d3fcab3b97e57b6c2609a52b1566969495e15caa78140395a4cc3" title="WISE_SPI_IO_SINGLE">WISE_SPI_IO_SINGLE</a> / <a class="el" href="#ggaf8f499545938d3fcab3b97e57b6c2609a97cb88945e973db6c2f9affb95e94403" title="WISE_SPI_IO_3WIRE">WISE_SPI_IO_3WIRE</a> only. <a class="el" href="#ggaf8f499545938d3fcab3b97e57b6c2609a729befd3e4927d94298dbe9ef56cc6a0" title="WISE_SPI_IO_DUAL">WISE_SPI_IO_DUAL</a> / <a class="el" href="#ggaf8f499545938d3fcab3b97e57b6c2609a7fae0e694fe07528512b4b4b44bfd637" title="WISE_SPI_IO_QUAD">WISE_SPI_IO_QUAD</a> are rejected (HW errata: multi-lane slave receive is unreliable) and return <a class="el" href="group___w_i_s_e___c_o_r_e.html#ga25e5ffe7bb8fc877874cde1c15aefc06">WISE_FAIL</a>.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Slave mode supports <a class="el" href="#ggaf8f499545938d3fcab3b97e57b6c2609a52b1566969495e15caa78140395a4cc3" title="WISE_SPI_IO_SINGLE">WISE_SPI_IO_SINGLE</a> / <a class="el" href="#ggaf8f499545938d3fcab3b97e57b6c2609a97cb88945e973db6c2f9affb95e94403" title="WISE_SPI_IO_3WIRE">WISE_SPI_IO_3WIRE</a> only. <a class="el" href="#ggaf8f499545938d3fcab3b97e57b6c2609a729befd3e4927d94298dbe9ef56cc6a0" title="WISE_SPI_IO_DUAL">WISE_SPI_IO_DUAL</a> / <a class="el" href="#ggaf8f499545938d3fcab3b97e57b6c2609a7fae0e694fe07528512b4b4b44bfd637" title="WISE_SPI_IO_QUAD">WISE_SPI_IO_QUAD</a> are rejected (HW errata: multi-lane slave receive is unreliable) and return <a class="el" href="group___w_i_s_e___c_o_r_e.html#ga25e5ffe7bb8fc877874cde1c15aefc06">WISE_FAIL</a>. </dd>
+<dd>
+The master must drive SCLK and CS before the slave is made ready; see the usage restriction in <a class="el" href="#ga0d39d035b567a6c8a4c8e2a137d2c13c" title="Indicate that the SPI slave is ready to receive commands.">wise_spi_slave_set_ready</a>.</dd></dl>
 <dl class="retval"><dt>Return values</dt><dd>
   <table class="retval">
     <tr><td class="paramname">WISE_SUCCESS</td><td>Channel opened successfully. </td></tr>
@@ -1196,7 +1272,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00235">235</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00264">264</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
 
 </div>
 </div>
@@ -1222,6 +1298,7 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>Note</dt><dd>Usage restriction: the SCLK and CS lines must already be driven by the master before this function is called, and must stay driven while the slave is ready. A ready slave samples whatever is on these lines. If the master opens its SPI port or switches its pin functions afterwards, the slave can receive a shifted command, report a transfer end with no data, or end a transfer early. Bring the master up first, then call this function; call it again after the master restarts.</dd></dl>
 <dl class="retval"><dt>Return values</dt><dd>
   <table class="retval">
     <tr><td class="paramname">WISE_SUCCESS</td><td>Operation successful. </td></tr>
@@ -1230,7 +1307,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00209">209</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00238">238</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
 
 </div>
 </div>
@@ -1309,7 +1386,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00159">159</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00188">188</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
 
 </div>
 </div>
@@ -1348,7 +1425,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00189">189</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__spi__api_8c_source.html#l00218">218</a> of file <a class="el" href="wise__spi__api_8c_source.html">wise_spi_api.c</a>.</p>
 
 </div>
 </div>

@@ -330,10 +330,10 @@ static int _intCmd(int argc, char **argv)
 
 static int _pwsrcCmd(int argc, char **argv)
 {
-    uint8_t pwr_src = 0;
+    NFC_PWR_MODE_T pwr_src = 0;
 
     if (argc == 2) {
-        pwr_src = wise_nfc_get_pwr_src_idx();
+        pwr_src = wise_nfc_get_pwr_src();
         
         debug_print("current nfc power src = %d (0=mcu/ 1=reader)\n", pwr_src);
     }

@@ -17,6 +17,9 @@
 #include "../wise_epd_drv.h"
 #include "../wise_epd_drivers.h"
 
+/* Compiled only when this panel is selected by EPD_PANEL (see wise_epd_drivers.h). */
+#if WISE_EPD_DRV_ENABLED(WISE_EPD_PANEL_JD_BWRY_122X250)
+
 #define JD_WIDTH              (122u)
 #define JD_HEIGHT             (250u)
 #define JD_REFRESH_TIMEOUT_MS (30000u)
@@ -169,3 +172,5 @@ const WISE_EPD_DRV_T wise_epd_drv_jd_bwry_122x250 = {
     .refresh            = _jd_refresh,
     .sleep              = _jd_sleep,
 };
+
+#endif /* WISE_EPD_DRV_ENABLED(WISE_EPD_PANEL_JD_BWRY_122X250) */

@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['gpio_20apis_0',['WISE GPIO APIs',['../group___w_i_s_e___g_p_i_o.html',1,'']]],
-  ['gptmr_20apis_1',['WISE GPTMR APIs',['../group___w_i_s_e___g_p_t_m_r.html',1,'']]]
+  ['core_20api_0',['Core API',['../group___w_i_s_e___c_o_r_e___a_p_i.html',1,'']]],
+  ['core_20apis_1',['WISE Core APIs',['../group___w_i_s_e___c_o_r_e.html',1,'']]],
+  ['crypto_20apis_2',['WISE Crypto APIs',['../group___w_i_s_e___c_r_y_p_t_o.html',1,'']]]
 ];

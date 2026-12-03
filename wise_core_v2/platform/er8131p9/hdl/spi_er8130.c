@@ -117,6 +117,13 @@ void spi_disable_interrupt_er8130(uint32_t spi_base, uint32_t int_src)
     REG_W32(SPI_INT_EN_ADDR, REG_R32(SPI_INT_EN_ADDR) & ~int_src);
 }
 
+/* Enable the given interrupt sources without touching the others. */
+void spi_enable_interrupt_bits_er8130(uint32_t spi_base, uint32_t int_src)
+{
+    SPI_T *SPI = (SPI_T *)spi_base;
+    REG_W32(SPI_INT_EN_ADDR, REG_R32(SPI_INT_EN_ADDR) | int_src);
+}
+
 uint8_t spi_get_tx_fifo_depth_er8130(uint32_t spi_base)
 {
     SPI_T *SPI           = (SPI_T *)spi_base;
@@ -274,7 +281,14 @@ void spi_config_er8130(uint32_t spi_base, uint16_t clock_mode, uint8_t role, uin
         REG_W32(SPI_SCLK_DIV_ADDR, reg);
     }
 
-    spi_set_tx_fifo_threshold_er8130(spi_base, (spi_get_tx_fifo_depth_er8130(spi_base) >> 1));
+    /* TX threshold: a slave cannot hold the master's clock, so ask for a refill
+     * as soon as two units have left the FIFO instead of waiting until it is
+     * half empty. That leaves the refill ISR six units of time, not four. */
+    if (role == ROLE_SLAVE) {
+        spi_set_tx_fifo_threshold_er8130(spi_base, spi_get_tx_fifo_depth_er8130(spi_base) - 2);
+    } else {
+        spi_set_tx_fifo_threshold_er8130(spi_base, (spi_get_tx_fifo_depth_er8130(spi_base) >> 1));
+    }
     /* RX threshold: fire RXTH as early as possible (1 unit) for the slave so the
      * drain ISR gets maximum head-room before the small RX FIFO fills. A slave
      * cannot hold the master's clock, so once the RX FIFO fills the controller

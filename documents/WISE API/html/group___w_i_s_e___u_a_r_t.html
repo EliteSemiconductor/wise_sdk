@@ -168,13 +168,15 @@ Functions</h2></td></tr>
 <tr class="memitem:gaa658e4a04587375b77d1de8bd0178e16" id="r_gaa658e4a04587375b77d1de8bd0178e16"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#gaa658e4a04587375b77d1de8bd0178e16">wise_uart_get_line_status</a> (uint8_t uartIntf)</td></tr>
 <tr class="memdesc:gaa658e4a04587375b77d1de8bd0178e16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read UART Line Status Register.  <br /></td></tr>
 <tr class="memitem:ga9c5a93263f9bc1f7e495429e18b9ad81" id="r_ga9c5a93263f9bc1f7e495429e18b9ad81"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ga9c5a93263f9bc1f7e495429e18b9ad81">wise_uart_get_last_error</a> (uint8_t uartIntf)</td></tr>
-<tr class="memdesc:ga9c5a93263f9bc1f7e495429e18b9ad81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the last error status captured by the ISR.  <br /></td></tr>
+<tr class="memdesc:ga9c5a93263f9bc1f7e495429e18b9ad81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the receive errors seen since the last call.  <br /></td></tr>
 <tr class="memitem:ga094f7161ee4b2f00aafa5d75bcd54dfa" id="r_ga094f7161ee4b2f00aafa5d75bcd54dfa"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga094f7161ee4b2f00aafa5d75bcd54dfa">wise_uart_set_fifo_trigger</a> (uint8_t uartIntf, uint8_t rxTrigger, uint8_t txTrigger)</td></tr>
 <tr class="memdesc:ga094f7161ee4b2f00aafa5d75bcd54dfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set UART hardware FIFO trigger levels.  <br /></td></tr>
 <tr class="memitem:ga03c6082d343f31e0c0013f2bd698ad59" id="r_ga03c6082d343f31e0c0013f2bd698ad59"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga03c6082d343f31e0c0013f2bd698ad59">wise_uart_set_break</a> (uint8_t uartIntf, uint8_t enable)</td></tr>
 <tr class="memdesc:ga03c6082d343f31e0c0013f2bd698ad59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a line break signal.  <br /></td></tr>
 <tr class="memitem:ga3e1ec4751a8a99bb7088120089ae3af0" id="r_ga3e1ec4751a8a99bb7088120089ae3af0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga3e1ec4751a8a99bb7088120089ae3af0">wise_uart_reset_fifo</a> (uint8_t uartIntf, uint8_t type)</td></tr>
 <tr class="memdesc:ga3e1ec4751a8a99bb7088120089ae3af0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset UART FIFO.  <br /></td></tr>
+<tr class="memitem:gaf3c14da12f45765ffc44ea5b2254bbbb" id="r_gaf3c14da12f45765ffc44ea5b2254bbbb"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#gaf3c14da12f45765ffc44ea5b2254bbbb">wise_uart_flush_tx</a> (uint8_t uartIntf)</td></tr>
+<tr class="memdesc:gaf3c14da12f45765ffc44ea5b2254bbbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wait until the transmitter is idle, if that is quick.  <br /></td></tr>
 <tr class="memitem:ga6cf211826d2632365ccaae8995777d4f" id="r_ga6cf211826d2632365ccaae8995777d4f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga6cf211826d2632365ccaae8995777d4f">wise_uart_proc</a> (void)</td></tr>
 <tr class="memdesc:ga6cf211826d2632365ccaae8995777d4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">UART processing routine.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -425,9 +427,9 @@ UART operation flags</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Number of bytes available to read, or a negative error code. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of bytes in the RX FIFO. Always 0 when no RX FIFO is set with <a class="el" href="#ga1561ddc1f6fba98388c06cd4141190d3" title="Set FIFO buffers for a UART interface.">wise_uart_set_buffer()</a>; use <a class="el" href="#ga48e1ed8ef09ae56d17bfd37f7f83e4d1" title="Read a single byte from UART.">wise_uart_read_char()</a> to poll then. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00291">291</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00344">344</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -460,7 +462,7 @@ UART operation flags</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00142">142</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00148">148</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -487,7 +489,7 @@ UART operation flags</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00313">313</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00366">366</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -520,7 +522,7 @@ UART operation flags</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00179">179</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00185">185</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -547,7 +549,42 @@ UART operation flags</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00308">308</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00361">361</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+
+</div>
+</div>
+<a id="gaf3c14da12f45765ffc44ea5b2254bbbb" name="gaf3c14da12f45765ffc44ea5b2254bbbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf3c14da12f45765ffc44ea5b2254bbbb">&#9670;&#160;</a></span>wise_uart_flush_tx()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t wise_uart_flush_tx </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>uartIntf</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wait until the transmitter is idle, if that is quick. </p>
+<p>Returns at once with <a class="el" href="group___w_i_s_e___c_o_r_e.html#ga25e5ffe7bb8fc877874cde1c15aefc06">WISE_FAIL</a> while bytes are still queued in the TX FIFO or a DMA transfer is running (those drain from interrupt context); otherwise waits for the UART shift register to empty, at most about two character times. Call it before entering a low-power mode so the last bytes written are not cut off.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">uartIntf</td><td>UART interface index.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Transmitter idle, or TX is not enabled on <code class="param">uartIntf</code>. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td>Bytes still pending, or <code class="param">uartIntf</code> is out of range; retry later. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00289">289</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -566,17 +603,17 @@ UART operation flags</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Get the last error status captured by the ISR. </p>
-<p>Returns the LSR value saved when a receiver line status error interrupt occurred, then clears the saved value. Useful for polling error status without directly reading LSR (which clears HW flags).</p>
+<p>Get the receive errors seen since the last call. </p>
+<p>The driver collects the LSR error flags (overrun, parity, framing, break) from every LSR read: the line status interrupt, each received byte and <a class="el" href="#gaa658e4a04587375b77d1de8bd0178e16" title="Read UART Line Status Register.">wise_uart_get_line_status()</a>. This returns them and clears the collection, so polling it counts errors without losing any to a later LSR read.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">uartIntf</td><td>UART interface index.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Saved LSR value from the last error interrupt, or 0 if none. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>HAL_UART_LSR_OE / _PE / _FE / _LBREAK flags seen since the last call, or 0 if none. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00334">334</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00387">387</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -596,7 +633,7 @@ UART operation flags</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Read UART Line Status Register. </p>
-<p>Returns the current LSR value which indicates data ready, TX status, and error conditions (overrun, parity, framing, break, RXFIFO error). Reading LSR clears the error bits.</p>
+<p>Returns the current LSR value which indicates data ready, TX status, and error conditions (overrun, parity, framing, break, RXFIFO error). Reading LSR clears the error bits in hardware; the driver still keeps them for <a class="el" href="#ga9c5a93263f9bc1f7e495429e18b9ad81" title="Get the receive errors seen since the last call.">wise_uart_get_last_error()</a>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">uartIntf</td><td>UART interface index.</td></tr>
@@ -615,7 +652,7 @@ UART operation flags</h2></td></tr>
 </ul>
 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00326">326</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00379">379</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -637,7 +674,7 @@ UART operation flags</h2></td></tr>
 <p>Initialize UART subsystem. </p>
 <p>Sets up UART hardware and internal resources. Must be called before using other UART APIs. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00123">123</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00129">129</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -659,7 +696,7 @@ UART operation flags</h2></td></tr>
 <p>UART processing routine. </p>
 <p>Intended to be called periodically or from a main loop to handle UART-related background tasks. </p>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00395">395</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00445">445</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -688,7 +725,7 @@ UART operation flags</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Read data from UART. </p>
-<p>Attempts to read up to <code class="param">reqLen</code> bytes into <code class="param">buf</code>.</p>
+<p>Not implemented yet: always returns <a class="el" href="group___w_i_s_e___c_o_r_e.html#ga25e5ffe7bb8fc877874cde1c15aefc06">WISE_FAIL</a> without reading. Use <a class="el" href="#ga48e1ed8ef09ae56d17bfd37f7f83e4d1" title="Read a single byte from UART.">wise_uart_read_char()</a> instead.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">uartIntf</td><td>UART interface index. </td></tr>
@@ -697,9 +734,14 @@ UART operation flags</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Number of bytes read, or a negative error code on failure. </dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_FAIL</td><td>Always. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00261">261</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00314">314</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -723,6 +765,7 @@ UART operation flags</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Read a single byte from UART. </p>
+<p>Non-blocking. Reads from the RX FIFO when one is set with <a class="el" href="#ga1561ddc1f6fba98388c06cd4141190d3" title="Set FIFO buffers for a UART interface.">wise_uart_set_buffer()</a>, otherwise polls the UART receive register once.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">uartIntf</td><td>UART interface index. </td></tr>
@@ -730,9 +773,15 @@ UART operation flags</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Number of bytes read (1 on success), or a negative error code. </dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>A byte was stored in <code class="param">outputC</code>. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td>No data available; <code class="param">outputC</code> is unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00268">268</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00321">321</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -764,7 +813,7 @@ UART operation flags</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00129">129</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00135">135</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -797,7 +846,7 @@ UART operation flags</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00350">350</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00403">403</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -836,7 +885,7 @@ UART operation flags</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00164">164</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00170">170</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -875,7 +924,7 @@ UART operation flags</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00342">342</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00395">395</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -908,7 +957,7 @@ UART operation flags</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00318">318</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00371">371</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -941,7 +990,7 @@ UART operation flags</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00301">301</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00354">354</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -970,7 +1019,7 @@ UART operation flags</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Write data to UART. </p>
-<p>Sends up to <code class="param">reqLen</code> bytes from <code class="param">buf</code>.</p>
+<p>Sends up to <code class="param">reqLen</code> bytes from <code class="param">buf</code>. When a TX FIFO is set with <a class="el" href="#ga1561ddc1f6fba98388c06cd4141190d3" title="Set FIFO buffers for a UART interface.">wise_uart_set_buffer()</a>, the bytes are queued and sent from the TX interrupt; otherwise the call busy-waits until every byte is handed to the UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">uartIntf</td><td>UART interface index. </td></tr>
@@ -979,9 +1028,15 @@ UART operation flags</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Number of bytes written, or a negative error code on failure. </dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Data sent, queued in the TX FIFO, or DMA transfer started. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td>TX FIFO full (the bytes that did not fit are dropped), or with DMA: <code class="param">buf</code> is outside the DMA pool or the DMA setup failed. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00225">225</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00231">231</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>
@@ -1012,9 +1067,15 @@ UART operation flags</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Number of bytes written (1 on success), or a negative error code. </dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">WISE_SUCCESS</td><td>Byte written to the transmitter. </td></tr>
+    <tr><td class="paramname">WISE_FAIL</td><td>TX is not enabled on <code class="param">uartIntf</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00253">253</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__uart__api_8c_source.html#l00281">281</a> of file <a class="el" href="wise__uart__api_8c_source.html">wise_uart_api.c</a>.</p>
 
 </div>
 </div>

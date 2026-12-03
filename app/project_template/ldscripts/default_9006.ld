@@ -68,6 +68,17 @@ SECTIONS
         KEEP(*(.eh_frame*))
     } > FLASH
 
+    /* Shell command table: SHELL_CMD_AUTO() in middleware/wise_shell_v2.
+       Empty when the project does not use the shell. */
+    .shell_cmds :
+    {
+        . = ALIGN(4);
+        PROVIDE(__shell_cmds_start = .);
+        KEEP(*(.shell_cmds))
+        PROVIDE(__shell_cmds_end = .);
+        . = ALIGN(4);
+    } > FLASH
+
     .ARM.extab :
     {
         *(.ARM.extab* .gnu.linkonce.armextab.*)

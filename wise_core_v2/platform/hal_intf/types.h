@@ -394,6 +394,7 @@ typedef int32_t HAL_STATUS;
 
 #define HAL_NO_ERR (0) //< Operation succeeded
 #define HAL_ERR (-1)   //< Operation failed
+#define HAL_TIMEOUT (-2) //< Operation timed out
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 enum {

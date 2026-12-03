@@ -375,6 +375,9 @@ void wise_gpio_set_pull_sel(uint8_t pin_idx, uint8_t pull_sel);
 /**
  * @brief Set debounce time for a GPIO pin.
  *
+ * The debounce time is one setting for the whole chip: the last time set applies to every
+ * debounced pin. ::DEBS_TIME_OFF turns debounce off for this pin only.
+ *
  * @param[in] pin_idx   GPIO pin index.
  * @param[in] debs_time Debounce setting, see ::GPIO_DEBS_TIME.
  */

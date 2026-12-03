@@ -53,6 +53,10 @@ static WISE_STATUS _do_pwm_ch_configiture(uint8_t channel, WISE_PWM_CONF_T *pwm_
 {
     HAL_PWM_CONF_T hal_pwm_conf = {0};
 
+    /* Output level when stopped, and output polarity. */
+    hal_pwm_conf.idle_status   = pwm_conf->common.idle_status;
+    hal_pwm_conf.low_active_en = pwm_conf->common.low_active_en;
+
     if (pwm_conf->common.mode == PWM_MODE_PERIOD) 
     {
         hal_pwm_conf.period          = pwm_conf->u.period.period;

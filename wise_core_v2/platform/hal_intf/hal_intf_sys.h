@@ -100,6 +100,8 @@ void hal_intf_sys_tcxo_cfg(bool tcxo_enable);
 
 void *hal_intf_sys_get_sclk_cfg(uint8_t osc_idx, uint8_t work_mode);
 void hal_intf_sys_switch_sclk_src(uint8_t sclk_idx);
+/* Read hardware state; false when EXT32K state readback is unsupported. */
+bool hal_intf_sys_is_ext32k_active(void);
 
 void hal_intf_sys_set_xtal_cfg(uint8_t xtal_i, uint8_t xtal_o, uint8_t maincap_i, uint8_t maincap_o);
 uint32_t hal_intf_sys_get_xtal_cfg(void);
@@ -114,6 +116,7 @@ void hal_intf_sys_set_ext32k_lp_workaround(uint8_t enable);
 void hal_intf_asaradc_start(void);
 bool hal_intf_asaradc_is_ready(void);
 void hal_intf_asaradc_config(bool vref, bool fetch_mode, uint8_t timer_mode1, uint8_t timer_mode2, bool daf_enable, uint8_t daf_shift_n);
+void hal_intf_asaradc_set_vref_scaler(bool vref, bool scaler_en, uint8_t scaler_lv);
 void hal_intf_asaradc_set_vin_sel(uint8_t vin_sel);
 uint8_t hal_intf_asaradc_get_vin_sel(void);
 void hal_intf_asaradc_set_interrupt(bool enable);
@@ -122,6 +125,18 @@ bool hal_intf_asaradc_get_int_masked_status(void);
 void hal_intf_asaradc_clear_int_status(void);
 uint16_t hal_intf_asaradc_get_data(void);
 uint32_t hal_intf_asaradc_get_hr_data(void);
+#ifdef CHIP_ADC_HAS_DAF_CTRL
+/* Battery read settings: hardware averaging (CONFIG_1 DAF_EN / DAF_AVG_SHIFT_N, CONFIG_12 DAF mode) and the
+ * CONFIG_17 fetch / timer mode register, so that they can be set and restored around one read. */
+void hal_intf_asaradc_set_daf(bool enable, uint8_t shift_n);
+void hal_intf_asaradc_get_daf(bool *enable, uint8_t *shift_n);
+void hal_intf_asaradc_set_daf_mode(uint8_t daf_mode, bool autoen);
+uint32_t hal_intf_asaradc_get_daf_mode_cfg(void);
+void hal_intf_asaradc_set_daf_mode_cfg(uint32_t cfg);
+void hal_intf_asaradc_set_basic(bool fetch_mode, uint8_t timer_mode1, uint8_t timer_mode2);
+uint32_t hal_intf_asaradc_get_basic_cfg(void);
+void hal_intf_asaradc_set_basic_cfg(uint32_t cfg);
+#endif
 #else
 static inline void hal_intf_asaradc_start(void)
 { /* no-op */
@@ -140,6 +155,13 @@ static inline void hal_intf_asaradc_config(bool vref, bool fetch_mode, uint8_t t
     (void)(timer_mode2);
     (void)(daf_enable);
     (void)(daf_shift_n);
+}
+
+static inline void hal_intf_asaradc_set_vref_scaler(bool vref, bool scaler_en, uint8_t scaler_lv)
+{
+    (void)(vref);
+    (void)(scaler_en);
+    (void)(scaler_lv);
 }
 
 static inline void hal_intf_asaradc_set_vin_sel(uint8_t vin_sel)

@@ -9,6 +9,7 @@ var wise__spi__api_8c =
     [ "_spi_open", "wise__spi__api_8c.html#a45e549198ee83515244da61f30ffb8d5", null ],
     [ "wise_spi_close", "group___w_i_s_e___s_p_i.html#gaad0d91d8aa9b7e0760b383a972854db9", null ],
     [ "wise_spi_deinit", "group___w_i_s_e___s_p_i.html#gabb614c9dc6d08a38014b179742869328", null ],
+    [ "wise_spi_get_dummy_len", "group___w_i_s_e___s_p_i.html#ga366a0e622ae5cb0fa0ae46aa557092e1", null ],
     [ "wise_spi_init", "group___w_i_s_e___s_p_i.html#gaf0e2e6ca984091d2416c6fc342bc51db", null ],
     [ "wise_spi_master_open", "group___w_i_s_e___s_p_i.html#ga7f525645d1eda129f38842550119efa1", null ],
     [ "wise_spi_msg_xfer", "group___w_i_s_e___s_p_i.html#ga834102054fc65b087e7bbad62096d7a8", null ],

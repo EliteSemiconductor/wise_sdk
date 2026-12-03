@@ -1,8 +1,26 @@
 var searchData=
 [
-  ['asaradc_5fcfg_5fdef_5fdaf_5fenable_0',['ASARADC_CFG_DEF_DAF_ENABLE',['../wise__sys__api_8c.html#a96bd38964540ce7aa784390af1c660ee',1,'wise_sys_api.c']]],
-  ['asaradc_5fcfg_5fdef_5fdaf_5fshift_5fn_1',['ASARADC_CFG_DEF_DAF_SHIFT_N',['../wise__sys__api_8c.html#a8e09d1f1fb6a3b35e5568abe64219aa8',1,'wise_sys_api.c']]],
-  ['asaradc_5fcfg_5fdef_5ffetch_5fmode_2',['ASARADC_CFG_DEF_FETCH_MODE',['../wise__sys__api_8c.html#ade3bc1a598ad0ffb777bde616b0bba75',1,'wise_sys_api.c']]],
-  ['asaradc_5fcfg_5fdef_5ftimer_5fmode1_3',['ASARADC_CFG_DEF_TIMER_MODE1',['../wise__sys__api_8c.html#a849d5def5df55f0974ebecd95026206b',1,'wise_sys_api.c']]],
-  ['asaradc_5fcfg_5fdef_5ftimer_5fmode2_4',['ASARADC_CFG_DEF_TIMER_MODE2',['../wise__sys__api_8c.html#a1191918155fef4980eafd64a19fb1163',1,'wise_sys_api.c']]]
+  ['asaradc_5fbatt_5favg_5fcnt_0',['ASARADC_BATT_AVG_CNT',['../wise__sys__api_8c.html#a79e748f0a189b37c9b400b0012b813e7',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fcal_5fdata_5fcrc_5flen_1',['ASARADC_BATT_CAL_DATA_CRC_LEN',['../wise__sys__api_8c.html#a8cb8bf75ef999b8a33a9d0d64189cbf0',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fcal_5fraw_5fmax_2',['ASARADC_BATT_CAL_RAW_MAX',['../wise__sys__api_8c.html#aedfbe23af7f77577421585dd6b3d68f7',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fcal_5fread_5fcnt_3',['ASARADC_BATT_CAL_READ_CNT',['../wise__sys__api_8c.html#a3b1be034f5fcc9c3f1a7485a8d70e95b',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fcal_5fread_5fgap_5fms_4',['ASARADC_BATT_CAL_READ_GAP_MS',['../wise__sys__api_8c.html#a7ffeadfa12d09391bfe03ca7f247af2c',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fcal_5fspread_5fmax_5',['ASARADC_BATT_CAL_SPREAD_MAX',['../wise__sys__api_8c.html#a9baa7949d1fd688d233ec745873cc0fa',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fcal_5ftol_5fpct_6',['ASARADC_BATT_CAL_TOL_PCT',['../wise__sys__api_8c.html#ae5f2091992254b4ee31d41d28be1ffc2',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fdiscard_5fcnt_7',['ASARADC_BATT_DISCARD_CNT',['../wise__sys__api_8c.html#a64c26cb0ba1ccd463970fb77288a5f78',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fdiv_5fden_8',['ASARADC_BATT_DIV_DEN',['../wise__sys__api_8c.html#ab5404fb84d7fe537c6692aa45fab4caf',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fdiv_5fnum_9',['ASARADC_BATT_DIV_NUM',['../wise__sys__api_8c.html#af7283ef9622290a3e073e7f596abfe39',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fnom_5fmv_5fden_10',['ASARADC_BATT_NOM_MV_DEN',['../wise__sys__api_8c.html#a72d3ec6ec68cda9e2dc9b8f58980e2e8',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fnom_5fmv_5fnum_11',['ASARADC_BATT_NOM_MV_NUM',['../wise__sys__api_8c.html#a2e3d35a35f414ff10d5a5591f459d480',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fscaler_5flv_12',['ASARADC_BATT_SCALER_LV',['../wise__sys__api_8c.html#a7f41ed417e953873dc9d162dd02e80f1',1,'wise_sys_api.c']]],
+  ['asaradc_5fbatt_5fvref_5fmv_13',['ASARADC_BATT_VREF_MV',['../wise__sys__api_8c.html#a793ab6ba6904e451f77b4f2e17426fd7',1,'wise_sys_api.c']]],
+  ['asaradc_5fcfg_5fdef_5fdaf_5fenable_14',['ASARADC_CFG_DEF_DAF_ENABLE',['../wise__sys__api_8c.html#a96bd38964540ce7aa784390af1c660ee',1,'wise_sys_api.c']]],
+  ['asaradc_5fcfg_5fdef_5fdaf_5fshift_5fn_15',['ASARADC_CFG_DEF_DAF_SHIFT_N',['../wise__sys__api_8c.html#a8e09d1f1fb6a3b35e5568abe64219aa8',1,'wise_sys_api.c']]],
+  ['asaradc_5fcfg_5fdef_5ffetch_5fmode_16',['ASARADC_CFG_DEF_FETCH_MODE',['../wise__sys__api_8c.html#ade3bc1a598ad0ffb777bde616b0bba75',1,'wise_sys_api.c']]],
+  ['asaradc_5fcfg_5fdef_5ftimer_5fmode1_17',['ASARADC_CFG_DEF_TIMER_MODE1',['../wise__sys__api_8c.html#a849d5def5df55f0974ebecd95026206b',1,'wise_sys_api.c']]],
+  ['asaradc_5fcfg_5fdef_5ftimer_5fmode2_18',['ASARADC_CFG_DEF_TIMER_MODE2',['../wise__sys__api_8c.html#a1191918155fef4980eafd64a19fb1163',1,'wise_sys_api.c']]],
+  ['asaradc_5fconv_5ftimeout_5fms_19',['ASARADC_CONV_TIMEOUT_MS',['../wise__sys__api_8c.html#a9094c6ea7a543500c390a4952455cbe4',1,'wise_sys_api.c']]],
+  ['asaradc_5ffull_5fscale_20',['ASARADC_FULL_SCALE',['../wise__sys__api_8c.html#a37b96f84d311259af245325e4e028d4c',1,'wise_sys_api.c']]],
+  ['asaradc_5fraw_5fmax_21',['ASARADC_RAW_MAX',['../wise__sys__api_8c.html#a16f3077cfd36e9d3deecd5afd89e402e',1,'wise_sys_api.c']]],
+  ['asaradc_5fuser_5fscaler_5flv_22',['ASARADC_USER_SCALER_LV',['../wise__sys__api_8c.html#acbd1c065bdf0ed51a6405883e4d644cf',1,'wise_sys_api.c']]]
 ];

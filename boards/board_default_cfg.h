@@ -1,7 +1,7 @@
 #ifndef __BOARD_DEFAULT_CFG_H 
 #define __BOARD_DEFAULT_CFG_H
 
-#define ES_BOARD_NAME								"ER8130 TC01 DBG"
+#define ES_BOARD_NAME								"ER813x EVK"
 
 #if (defined ES_COMP_ENABLE_UART_0) && (ES_COMP_ENABLE_UART_0 == 1)
 #define ES_UART0_BAUDRATE                           115200

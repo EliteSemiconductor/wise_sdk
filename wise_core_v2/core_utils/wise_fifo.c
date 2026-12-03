@@ -176,33 +176,38 @@ int8_t wise_fifo_pop_char_no_crit(WISE_FIFO_REF fifoRef, uint8_t *c)
     return result;
 }
 
+/* The bulk push / pop hold the critical section in an ISR too: ISRs can nest
+ * once an IRQ priority is raised (the ER8130 AP raises UART0), and the
+ * enter / exit pair saves and restores PRIMASK, so nesting it is safe. */
 uint16_t wise_fifo_push(WISE_FIFO_REF fifoRef, uint8_t *buf, uint16_t len)
 {
     ST_WISE_FIFO_T *fifo = (ST_WISE_FIFO_T *)fifoRef;
-    uint16_t residue     = 0;
-    uint8_t *dataPtr     = buf;
-    
+    uint16_t first       = 0;
+    CORE_DECLARE_IRQ_STATE;
+
+    CORE_ENTER_CRITICAL();
+
     if (len > (fifo->bufLen - fifo->dataLen)) {
         len = fifo->bufLen - fifo->dataLen;
     }
 
-    residue = fifo->bufLen - fifo->wPos - 1;
-    if (residue >= len) {
-        residue = len;
+    first = fifo->bufLen - fifo->wPos; /* room up to the end of the buffer */
+    if (first > len) {
+        first = len;
     }
 
-    memcpy(&fifo->buffer[fifo->wPos], dataPtr, residue);
-    dataPtr += residue;
-    residue  = len - residue;
-
-    if (residue) {
-        memcpy(&fifo->buffer[0], dataPtr, residue);
+    memcpy(&fifo->buffer[fifo->wPos], buf, first);
+    if (len > first) {
+        memcpy(&fifo->buffer[0], &buf[first], len - first);
     }
 
     fifo->wPos += len;
     if (fifo->wPos >= fifo->bufLen) {
         fifo->wPos = fifo->wPos - fifo->bufLen;
     }
+    fifo->dataLen += len;
+
+    CORE_EXIT_CRITICAL();
 
     return len;
 }
@@ -210,38 +215,32 @@ uint16_t wise_fifo_push(WISE_FIFO_REF fifoRef, uint8_t *buf, uint16_t len)
 uint16_t wise_fifo_pop(WISE_FIFO_REF fifoRef, uint8_t *buf, uint16_t len)
 {
     ST_WISE_FIFO_T *fifo = (ST_WISE_FIFO_T *)fifoRef;
-    uint8_t *dataPtr     = buf;
-    uint16_t readLen     = 0;
+    uint16_t first       = 0;
     CORE_DECLARE_IRQ_STATE;
+
     CORE_ENTER_CRITICAL();
 
-    if (!CORE_IS_IN_ISR()) {
-        CORE_ENTER_CRITICAL();
+    if (len > fifo->dataLen) {
+        len = fifo->dataLen;
     }
 
-    len = len > fifo->dataLen ? fifo->dataLen : len;
-
-    readLen = fifo->bufLen - fifo->rPos - 1;
-    if (readLen >= len) {
-        readLen = len;
+    first = fifo->bufLen - fifo->rPos; /* data up to the end of the buffer */
+    if (first > len) {
+        first = len;
     }
 
-    memcpy(dataPtr, &fifo->buffer[fifo->rPos], readLen);
-    dataPtr += readLen;
-    readLen  = len - readLen;
-
-    if (readLen) {
-        memcpy(dataPtr, &fifo->buffer[0], readLen);
+    memcpy(buf, &fifo->buffer[fifo->rPos], first);
+    if (len > first) {
+        memcpy(&buf[first], &fifo->buffer[0], len - first);
     }
 
     fifo->rPos += len;
     if (fifo->rPos >= fifo->bufLen) {
         fifo->rPos = fifo->rPos - fifo->bufLen;
     }
+    fifo->dataLen -= len;
 
-    if (!CORE_IS_IN_ISR()) {
-        CORE_EXIT_CRITICAL();
-    }
+    CORE_EXIT_CRITICAL();
 
     return len;
 }

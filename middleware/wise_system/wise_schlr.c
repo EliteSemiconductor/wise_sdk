@@ -25,6 +25,9 @@
 #define SCHLR_STS_RELOAD_EVENT 0x04
 #define SCHLR_STS_CLOCK_OVERFLOW 0x08
 
+/* One full period of the 32-bit tick counter, in ticks (see updateTimeBase). */
+#define TICK_WRAP_CLK ((uint64_t)1 << 32)
+
 typedef struct {
     uint32_t round;
     uint32_t tu;
@@ -66,7 +69,7 @@ static int8_t findEmptySlot();
 static void timeIncrease(SCHLR_TIME_T *time, uint32_t increaseTU);
 
 void _wise_schlr_proc();
-uint32_t wiseSchlrNextEventTime();
+uint32_t _wise_schlr_next_event_ms(void);
 
 void schlrGetTime(SCHLR_TIME_T *outTime)
 {
@@ -211,6 +214,7 @@ void updateTimeBase()
     static int8_t entry         = 0;
     uint32_t now                = 0;
     uint32_t timelapsed         = 0;
+    uint32_t wraps              = 0;
     uint32_t nowTu              = 0;
     uint32_t nowMs              = 0;
 
@@ -233,10 +237,18 @@ void updateTimeBase()
         //debug_print("tick glitch!! lastSyn=%08lx now=%08lx\n", lastSync, now);
     }
 
+    /* A timed sleep longer than one tick wrap (2^32 / _TICK_SRC_HZ s, 107 s
+       at 40 MHz) comes back with the tick restored modulo 2^32; the whole
+       wraps are banked by wise_tick_take_sleep_wraps(). Credit them here with
+       compile-time constants so no 64-bit arithmetic runs on the hot path. */
+    wraps = wise_tick_take_sleep_wraps();
+
     // update tu
     nowTu      = systemTick.tu;
     nowTu     += (CLK_TO_US(timelapsed) / 100);
+    nowTu     += wraps * (uint32_t)(TICK_WRAP_CLK / (CLK_PER_US * 100));
     truncated += (timelapsed % (CLK_PER_US * 100));
+    truncated += wraps * (uint32_t)(TICK_WRAP_CLK % (CLK_PER_US * 100));
     if (truncated >= (CLK_PER_US * 100)) {
         nowTu     += (truncated / (CLK_PER_US * 100));
         truncated  = (truncated % (CLK_PER_US * 100));
@@ -245,7 +257,9 @@ void updateTimeBase()
     // update ms
     nowMs        = systemTick.ms;
     nowMs       += CLK_TO_MS(timelapsed);
+    nowMs       += wraps * (uint32_t)(TICK_WRAP_CLK / CLK_PER_MS);
     truncatedMs += (timelapsed % CLK_PER_MS);
+    truncatedMs += wraps * (uint32_t)(TICK_WRAP_CLK % CLK_PER_MS);
     if (truncatedMs >= CLK_PER_MS) {
         nowMs       += (truncatedMs / CLK_PER_MS);
         truncatedMs  = (truncatedMs % CLK_PER_MS);
@@ -290,55 +304,42 @@ int8_t wise_schlr_init()
     return WISE_SUCCESS;
 }
 
-uint32_t sysTimeDiff(SCHLR_TIME_T from, SCHLR_TIME_T to)
+/* Milliseconds until the next scheduled callback: 0 when one is due now or a
+   newly added event has not been picked yet, WISE_TIME_FOREVER when nothing
+   is armed. Used by the power manager to size a sleep. */
+uint32_t _wise_schlr_next_event_ms(void)
 {
-    if (from.round == to.round) {
-        if (to.tu > from.tu) {
-            return (from.tu - to.tu);
-        } else {
-            return 0;
-        }
-    } else if (from.round < to.round) {
-        return (to.tu + (0xffffffff - from.tu));
-    } else {
+    uint32_t diffTu;
+    int i;
+
+    if (stSchCtrl.status & SCHLR_STS_RELOAD_EVENT) {
         return 0;
     }
-}
 
-uint32_t wiseSchlrNextEventTime() // unit: us
-{
-    uint32_t sleepInterval = 0xffffffff;
-
-    if (stSchCtrl.nextEventIdx != WISE_INVALID_INDEX) {
-#define MIN_SLEEP_TIME 200
-#define SLEEP_WAKE_OVERHEAD 50
-
-        if (isTimeup(stSchCtrl.nextEvtTime)) {
-            processEvent(stSchCtrl.nextEventIdx);
-            // goto finish;
-        }
-
-        sleepInterval = SCHLR_UNIT_TO_US(
-            time_diff(systemTick.tu, stSchCtrl.nextEvtTime.tu));
-    } else {
-        // no jobs to do, sleep?
-#define SCHEDULE_IDLE_SLEEP_THRESHOLD 3000  // ms
-#define SCHEDULE_IDLE_SLEEP_INTERVAL 300000 // ms
-
-        if (!(stSchCtrl.status & SCHLR_STS_IDLING)) {
-            stSchCtrl.status    |= SCHLR_STS_IDLING;
-            stSchCtrl.idleStart  = wise_get_tu();
-        } else {
-            uint32_t current = wise_get_tu();
-            if (time_diff(stSchCtrl.idleStart, current) >
-                MS_TO_SCHLR_UNIT(SCHEDULE_IDLE_SLEEP_THRESHOLD)) {
-                sleepInterval = (SCHEDULE_IDLE_SLEEP_INTERVAL * 1000);
+    if (WISE_INVALID_INDEX == stSchCtrl.nextEventIdx) {
+        /* The pending slot was just removed: let the next pass pick a new one
+           before anybody decides to sleep on it. */
+        for (i = 0; i < SCHLR_MAX_EVENT_NUM; i++) {
+            if (stSchCtrl.eventBank[i].proc) {
+                return 0;
             }
         }
+        return WISE_TIME_FOREVER;
     }
 
-    // finish:
-    return sleepInterval;
+    updateTimeBase();
+
+    if (isTimeup(stSchCtrl.nextEvtTime)) {
+        return 0;
+    }
+
+    if (stSchCtrl.nextEvtTime.round == systemTick.round) {
+        diffTu = stSchCtrl.nextEvtTime.tu - systemTick.tu;
+    } else {
+        diffTu = (0xffffffffUL - systemTick.tu) + stSchCtrl.nextEvtTime.tu + 1;
+    }
+
+    return SCHLR_UNIT_TO_MS(diffTu);
 }
 
 void _wise_schlr_proc()
@@ -488,6 +489,12 @@ int8_t wise_schlr_add_periodical(uint32_t periodTick,
 
 int8_t wise_schlr_remove(int8_t index)
 {
+    /* An add that failed returns WISE_INVALID_INDEX (-1); handing that back
+       here used to touch eventBank[-1]. */
+    if ((index < 0) || (index >= SCHLR_MAX_EVENT_NUM)) {
+        return WISE_FAIL;
+    }
+
     if (stSchCtrl.nextEventIdx == index) {
         memset(&stSchCtrl.nextEvtTime, 0, sizeof(SCHLR_TIME_T));
         stSchCtrl.nextEventIdx = WISE_INVALID_INDEX;

@@ -1,9 +1,31 @@
+/**
+ * @file wise_radio_802154_api.h
+ * @brief IEEE 802.15.4 radio PHY/MAC control APIs.
+ *
+ * @ingroup WISE_CORE_API
+ *
+ * This header provides the interface for the IEEE 802.15.4 mode of the radio
+ * on ESMT ER81xx SoC family devices: interface init, PAN ID and address
+ * filtering, and waiting for an acknowledgement after transmission.
+ */
+
 #ifndef __WISE_RADIO_802154_API_H 
 #define __WISE_RADIO_802154_API_H
 
 #include "types.h"
 #include "wise_core.h"
 #include "wise_radio_api.h"
+
+/**
+ * @defgroup WISE_RADIO_802154_APIs WISE Radio IEEE 802.15.4 APIs
+ * @ingroup WISE_CORE_API
+ * @brief IEEE 802.15.4 radio control (Core API)
+ *
+ * This module provides APIs to initialize the radio interface in IEEE 802.15.4
+ * mode, set the PAN ID and short / long addresses used to filter received
+ * frames, and make the MAC wait for an ACK after transmission.
+ * @{
+ */
 
 /**
  * @def WISE_802154_MAX_ADDRESSES
@@ -51,65 +73,74 @@ typedef struct {
 
 
 /**
- * @fn int8_t wise_radio_IEEE802154_init(int8_t intfIdx)
  * @brief Initializes the IEEE 802.15.4 radio interface.
  *
  * This function initializes the IEEE 802.15.4 radio interface specified by the
- * index.
+ * index. It follows the same flow as wise_radio_init() and selects the
+ * IEEE 802.15.4 PHY mode; call wise_radio_set_buffer() and wise_radio_config()
+ * afterwards to apply the radio configuration.
  *
- * @param[in] intfIdx The index of the radio interface to initialize.
+ * @param[in] intf_idx The index of the radio interface to initialize.
  * @return 0 on success, or a negative error code on failure.
  */
 int8_t wise_radio_ieee802154_init(int8_t intf_idx);
 
 /**
- * @fn void wise_radio_IEEE802154_deinit(int8_t intfIdx)
  * @brief Deinitializes the IEEE 802.15.4 radio interface.
  *
  * This function deinitializes the IEEE 802.15.4 radio interface specified by
  * the index, releasing any resources allocated during initialization.
  *
- * @param[in] intfIdx The index of the radio interface to deinitialize.
+ * @param[in] intf_idx The index of the radio interface to deinitialize.
  */
 void wise_radio_ieee802154_deinit(int8_t intf_idx);
 
 /**
- * @fn void wise_radio_IEEE802154_SetPanId(int8_t intfIdx, uint16_t panId)
  * @brief Sets the PAN ID for the IEEE 802.15.4 radio interface.
  *
  * This function sets the PAN ID for the specified IEEE 802.15.4 radio
  * interface.
  *
- * @param[in] intfIdx The index of the radio interface to configure.
- * @param[in] panId The PAN ID to set. Set to 0xFFFF to disable.
+ * @param[in] intf_idx The index of the radio interface to configure.
+ * @param[in] pan_id The PAN ID to set. Set to 0xFFFF to disable.
  */
 void wise_radio_ieee802154_set_pan_id(int8_t intf_idx, uint16_t pan_id);
 
 /**
- * @fn void wise_radio_IEEE802154_SetShortAddress(int8_t intfIdx, uint16_t
- * shortAddr)
  * @brief Sets the short address for the IEEE 802.15.4 radio interface.
  *
  * This function sets the short address for the specified IEEE 802.15.4 radio
  * interface.
  *
- * @param[in] intfIdx The index of the radio interface to configure.
- * @param[in] shortAddr The short address to set. Set to 0xFFFF to disable.
+ * @param[in] intf_idx The index of the radio interface to configure.
+ * @param[in] short_addr The short address to set. Set to 0xFFFF to disable.
  */
 void wise_radio_ieee802154_set_short_address(int8_t intf_idx, uint16_t short_addr);
 
 /**
- * @fn void wise_radio_IEEE802154_SetLongAddress(int8_t intfIdx, const uint8_t
- * *longAddr)
  * @brief Sets the long address for the IEEE 802.15.4 radio interface.
  *
  * This function sets the 64-bit long address for the specified IEEE 802.15.4
  * radio interface.
  *
- * @param[in] intfIdx The index of the radio interface to configure.
- * @param[in] longAddr Pointer to the 64-bit long address. Set to 0x00 00 00 00
+ * @param[in] intf_idx The index of the radio interface to configure.
+ * @param[in] long_addr Pointer to the 64-bit long address. Set to 0x00 00 00 00
  * 00 00 00 00 to disable.
  */
 void wise_radio_ieee802154_set_long_address(int8_t intf_idx, const uint8_t *long_addr);
+
+/**
+ * @brief Enable or disable waiting for an ACK after transmission.
+ *
+ * When enabled, the radio waits for an IEEE 802.15.4 acknowledgement after
+ * each transmitted frame; the result is reported by
+ * ::wise_radio_get_tx_stats() (tx_ok / tx_no_ack). Takes effect from the
+ * next transmission.
+ *
+ * @param[in] enable Non-zero to wait for ACK; zero to disable.
+ */
+void wise_radio_ieee802154_set_tx_wait_for_ack(uint8_t enable);
+
+/** @} */ /* end of WISE_RADIO_802154_APIs group */
 
 #endif

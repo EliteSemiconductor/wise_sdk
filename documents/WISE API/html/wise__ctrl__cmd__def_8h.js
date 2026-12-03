@@ -1,5 +1,11 @@
 var wise__ctrl__cmd__def_8h =
 [
+    [ "CMD_APP_ESL", "wise__ctrl__cmd__def_8h.html#a51b790f350e65cd760bd6bc91b9cec02", null ],
+    [ "CMD_APP_GET_GAIN_TBL_MEASURE", "wise__ctrl__cmd__def_8h.html#a95778fd54d5fa3151293d2127a16f564", null ],
+    [ "CMD_APP_REG_DUMP", "wise__ctrl__cmd__def_8h.html#a0e9d60fd628d88634ed11f5832b3b76d", null ],
+    [ "CMD_APP_RX_CLR", "wise__ctrl__cmd__def_8h.html#a781cfd2192f2911d5b63a690a9c355ba", null ],
+    [ "CMD_APP_RX_CTRL", "wise__ctrl__cmd__def_8h.html#a578e122d68b5b1d1d28950e6bd2606af", null ],
+    [ "CMD_APP_RX_STAT", "wise__ctrl__cmd__def_8h.html#a475f53f793613592ae5a4a443261b89e", null ],
     [ "CMD_APP_WMBUS_INIT", "wise__ctrl__cmd__def_8h.html#a228df3e5851d3a9845784b6c788b69d0", null ],
     [ "CMD_APP_WMBUS_SNIFFER", "wise__ctrl__cmd__def_8h.html#aecc53912b54a06855b57ec43c253de47", null ],
     [ "CMD_FS_FORMAT", "wise__ctrl__cmd__def_8h.html#ace5491b3537296e31c2320835e5983af", null ],

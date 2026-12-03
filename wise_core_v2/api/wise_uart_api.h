@@ -155,13 +155,17 @@ void wise_uart_enable(uint8_t uartIntf, uint8_t opMode);
 /**
  * @brief Write data to UART.
  *
- * Sends up to @p reqLen bytes from @p buf.
+ * Sends up to @p reqLen bytes from @p buf. When a TX FIFO is set with
+ * wise_uart_set_buffer(), the bytes are queued and sent from the TX interrupt;
+ * otherwise the call busy-waits until every byte is handed to the UART.
  *
  * @param[in] uartIntf UART interface index.
  * @param[in] buf      Pointer to data buffer.
  * @param[in] reqLen   Number of bytes to send.
  *
- * @return Number of bytes written, or a negative error code on failure.
+ * @retval ::WISE_SUCCESS Data sent, queued in the TX FIFO, or DMA transfer started.
+ * @retval ::WISE_FAIL    TX FIFO full (the bytes that did not fit are dropped), or with DMA:
+ *                        @p buf is outside the DMA pool or the DMA setup failed.
  */
 int32_t wise_uart_write(uint8_t uartIntf, uint8_t *buf, int reqLen);
 
@@ -171,30 +175,36 @@ int32_t wise_uart_write(uint8_t uartIntf, uint8_t *buf, int reqLen);
  * @param[in] uartIntf UART interface index.
  * @param[in] dataByte Byte to transmit.
  *
- * @return Number of bytes written (1 on success), or a negative error code.
+ * @retval ::WISE_SUCCESS Byte written to the transmitter.
+ * @retval ::WISE_FAIL    TX is not enabled on @p uartIntf.
  */
 int32_t wise_uart_write_char(uint8_t uartIntf, uint8_t dataByte);
 
 /**
  * @brief Read data from UART.
  *
- * Attempts to read up to @p reqLen bytes into @p buf.
+ * Not implemented yet: always returns ::WISE_FAIL without reading.
+ * Use wise_uart_read_char() instead.
  *
  * @param[in]  uartIntf UART interface index.
  * @param[out] buf      Pointer to receive buffer.
  * @param[in]  reqLen   Maximum number of bytes to read.
  *
- * @return Number of bytes read, or a negative error code on failure.
+ * @retval ::WISE_FAIL Always.
  */
 int32_t wise_uart_read(uint8_t uartIntf, uint8_t *buf, int reqLen);
 
 /**
  * @brief Read a single byte from UART.
  *
+ * Non-blocking. Reads from the RX FIFO when one is set with
+ * wise_uart_set_buffer(), otherwise polls the UART receive register once.
+ *
  * @param[in]  uartIntf UART interface index.
  * @param[out] outputC  Pointer to variable that receives the byte.
  *
- * @return Number of bytes read (1 on success), or a negative error code.
+ * @retval ::WISE_SUCCESS A byte was stored in @p outputC.
+ * @retval ::WISE_FAIL    No data available; @p outputC is unchanged.
  */
 int32_t wise_uart_read_char(uint8_t uartIntf, uint8_t *outputC);
 
@@ -203,7 +213,8 @@ int32_t wise_uart_read_char(uint8_t uartIntf, uint8_t *outputC);
  *
  * @param[in] uartIntf UART interface index.
  *
- * @return Number of bytes available to read, or a negative error code.
+ * @return Number of bytes in the RX FIFO. Always 0 when no RX FIFO is set
+ *         with wise_uart_set_buffer(); use wise_uart_read_char() to poll then.
  */
 int32_t wise_uart_check_data_len(uint8_t uartIntf);
 
@@ -248,7 +259,8 @@ void wise_uart_set_flow_control(uint8_t uartIntf, uint8_t flowControl);
  *
  * Returns the current LSR value which indicates data ready, TX status,
  * and error conditions (overrun, parity, framing, break, RXFIFO error).
- * Reading LSR clears the error bits.
+ * Reading LSR clears the error bits in hardware; the driver still keeps them
+ * for wise_uart_get_last_error().
  *
  * @param[in] uartIntf UART interface index.
  *
@@ -265,15 +277,17 @@ void wise_uart_set_flow_control(uint8_t uartIntf, uint8_t flowControl);
 uint8_t wise_uart_get_line_status(uint8_t uartIntf);
 
 /**
- * @brief Get the last error status captured by the ISR.
+ * @brief Get the receive errors seen since the last call.
  *
- * Returns the LSR value saved when a receiver line status error interrupt
- * occurred, then clears the saved value. Useful for polling error status
- * without directly reading LSR (which clears HW flags).
+ * The driver collects the LSR error flags (overrun, parity, framing, break)
+ * from every LSR read: the line status interrupt, each received byte and
+ * wise_uart_get_line_status(). This returns them and clears the collection,
+ * so polling it counts errors without losing any to a later LSR read.
  *
  * @param[in] uartIntf UART interface index.
  *
- * @return Saved LSR value from the last error interrupt, or 0 if none.
+ * @return HAL_UART_LSR_OE / _PE / _FE / _LBREAK flags seen since the last call,
+ *         or 0 if none.
  */
 uint8_t wise_uart_get_last_error(uint8_t uartIntf);
 
@@ -308,6 +322,22 @@ void wise_uart_set_break(uint8_t uartIntf, uint8_t enable);
  * @param[in] type     Reset type (implementation-specific).
  */
 void wise_uart_reset_fifo(uint8_t uartIntf, uint8_t type);
+
+/**
+ * @brief Wait until the transmitter is idle, if that is quick.
+ *
+ * Returns at once with ::WISE_FAIL while bytes are still queued in the TX FIFO
+ * or a DMA transfer is running (those drain from interrupt context); otherwise
+ * waits for the UART shift register to empty, at most about two character
+ * times. Call it before entering a low-power mode so the last bytes written
+ * are not cut off.
+ *
+ * @param[in] uartIntf UART interface index.
+ *
+ * @retval ::WISE_SUCCESS Transmitter idle, or TX is not enabled on @p uartIntf.
+ * @retval ::WISE_FAIL    Bytes still pending, or @p uartIntf is out of range; retry later.
+ */
+int32_t wise_uart_flush_tx(uint8_t uartIntf);
 
 /**
  * @brief UART processing routine.

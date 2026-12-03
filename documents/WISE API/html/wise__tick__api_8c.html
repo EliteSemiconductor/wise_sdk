@@ -136,12 +136,15 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga225a9ffc479b6189ea1db97bb272f965"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delay execution for a number of milliseconds.  <br /></td></tr>
 <tr class="memitem:gac6d8ed98b05396d466c22623740473f1" id="r_gac6d8ed98b05396d466c22623740473f1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___w_i_s_e___t_i_c_k.html#gac6d8ed98b05396d466c22623740473f1">wise_tick_delay_us</a> (uint32_t us)</td></tr>
 <tr class="memdesc:gac6d8ed98b05396d466c22623740473f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delay execution for a number of microseconds.  <br /></td></tr>
+<tr class="memitem:ga554636662a64c3ee39f43cb87c3736ab" id="r_ga554636662a64c3ee39f43cb87c3736ab"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group___w_i_s_e___t_i_c_k.html#ga554636662a64c3ee39f43cb87c3736ab">wise_tick_take_sleep_wraps</a> (void)</td></tr>
+<tr class="memdesc:ga554636662a64c3ee39f43cb87c3736ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Take the whole tick wraps slept through since the last call.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:a811ed8ad391b22e9a7df0d1a5772c445" id="r_a811ed8ad391b22e9a7df0d1a5772c445"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a811ed8ad391b22e9a7df0d1a5772c445">_sysTickInited</a> = 0</td></tr>
 <tr class="memitem:a9c358f72a690cf5f70f56c46953d339d" id="r_a9c358f72a690cf5f70f56c46953d339d"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a9c358f72a690cf5f70f56c46953d339d">_sysTickBackupCounter</a> = 0</td></tr>
 <tr class="memitem:a7d14c95d786a419e69177b66f098f2e2" id="r_a7d14c95d786a419e69177b66f098f2e2"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a7d14c95d786a419e69177b66f098f2e2">_backupStartWUTMRTick</a> = 0</td></tr>
+<tr class="memitem:a89e2cb612fd3840c609d00803decfd0a" id="r_a89e2cb612fd3840c609d00803decfd0a"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a89e2cb612fd3840c609d00803decfd0a">_sysTickSleepWraps</a> = 0</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="ae1e87ac119a08128b8a4d0b33717b41e" name="ae1e87ac119a08128b8a4d0b33717b41e"></a>
@@ -159,7 +162,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00055">55</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00056">56</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
 
 </div>
 </div>
@@ -178,7 +181,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00064">64</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00065">65</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
 
 </div>
 </div>
@@ -252,6 +255,30 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00011">11</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
+
+</div>
+</div>
+<a id="a89e2cb612fd3840c609d00803decfd0a" name="a89e2cb612fd3840c609d00803decfd0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89e2cb612fd3840c609d00803decfd0a">&#9670;&#160;</a></span>_sysTickSleepWraps</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t _sysTickSleepWraps = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="wise__tick__api_8c_source.html#l00014">14</a> of file <a class="el" href="wise__tick__api_8c_source.html">wise_tick_api.c</a>.</p>
 
 </div>
 </div>

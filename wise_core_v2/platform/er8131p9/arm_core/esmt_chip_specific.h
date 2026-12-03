@@ -150,6 +150,7 @@ typedef enum {
 
 // features for ADC
 #define CHIP_ADC_SUPPORT
+#define CHIP_ADC_HAS_DAF_CTRL                     /* battery read: DAF, CONFIG_12 and CONFIG_17 can be saved, set and restored */
 #define CHIP_ADC_CHANNEL_NUM                    0 //?
 
 // features for crypto
@@ -161,6 +162,7 @@ typedef enum {
 // features for low-frequency osc
 #define CHIP_HAS_LFOSC
 #define CHIP_LFOSC_SUPPORT_EXT_32K
+#define CHIP_LFOSC_HAS_EXT32K_STATE
 #define CHIP_HAS_EXT32K_LP_WORKAROUND
 
 // features for DMA
@@ -194,7 +196,7 @@ typedef enum {
 // features for RADIO
 #define CHIP_RADIO_HAS_SUB_GHZ
 #define CHIP_RADIO_HAS_IEEE802154
-#define CHIP_RADIO_HAS_W_MBUS
+#define CHIP_RADIO_HAS_W_MBUS                   1 // 1: WMBUS built in, 0: no WMBUS code
 #define CHIP_RADIO_HAS_WOR
 #define CHIP_RADIO_HAS_SYNCWORD_INTERRUPT
 #define CHIP_RADIO_NEED_RX_CAL
@@ -225,6 +227,9 @@ typedef enum {
 #define CHIP_PMU_HAS_CPU_PD
 #define CHIP_PMU_HAS_EXTERNAL
 #define CHIP_PMU_HAS_INT_CTRL
+
+//workaround
+#define WORKAROUND_LONG_PACKET                  1
 
 // #define RAM_TEXT
 #define RAM_TEXT                                __attribute__((section(".ram_text")))

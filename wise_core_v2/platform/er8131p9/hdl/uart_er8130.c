@@ -8,7 +8,7 @@
 #include "hdl/uart_er8130.h"
 #include "types.h"
 
-void uart_config_er8130(uint32_t uart_base, uint32_t baudrate, uint8_t data, uint8_t parity, uint8_t stop, uint8_t dmaConfig)
+void uart_config_er8130(uint32_t uart_base, uint32_t baudrate, uint8_t data, uint8_t parity, uint8_t stop)
 {
     UART_T *UART      = (UART_T *)uart_base;
     uint32_t reg      = 0;
@@ -34,24 +34,15 @@ void uart_config_er8130(uint32_t uart_base, uint32_t baudrate, uint8_t data, uin
     REG_W32(UART_OSCR_ADDR, UART_OSCR);
 
     DISABLE_DLAB();
-
-    /* Set FIFO control register */
-    reg = REG_R32(UART_IIR_FCR_ADDR) | UART_FIFOE_MASK | UART_RFIFORST_MASK | UART_TFIFORST_MASK;
-    if (dmaConfig == ENABLE) {
-        reg |= UART_DMAE_MASK;
-    }
-    REG_W32(UART_IIR_FCR_ADDR, reg);
 }
 
-void uart_reset_fifo_er8130(uint32_t uart_base, UART_RESET_TYPE type)
+/* FCR is write-only (a read returns IIR), and every write sets all its fields:
+ * FIFOE must be 1 in each one, or the FIFOs are switched off. */
+void uart_set_fcr_er8130(uint32_t uart_base, uint8_t fcr)
 {
     UART_T *UART = (UART_T *)uart_base;
 
-    if (type == 0) {
-        return; // Nothing to reset
-    }
-
-    REG_W32(UART_IIR_FCR_ADDR, type);
+    REG_W32(UART_IIR_FCR_ADDR, fcr);
 }
 
 uint8_t uart_get_int_status_er8130(uint32_t uart_base)
@@ -70,11 +61,18 @@ void uart_write_byte_er8130(uint32_t uart_base, uint8_t ch)
     REG_W32(UART_RBR_THR_DLL_ADDR, ch);
 }
 
-int8_t uart_read_byte_er8130(uint32_t uart_base, uint8_t *ch)
+/* Reading LSR clears its error flags, so the value read is passed out in *lsr
+ * (when not NULL) for the caller to keep. */
+int8_t uart_read_byte_er8130(uint32_t uart_base, uint8_t *ch, uint8_t *lsr)
 {
     UART_T *UART = (UART_T *)uart_base;
+    uint8_t status = (uint8_t)(REG_R32(UART_LSR_ADDR) & 0xFF);
 
-    if (!(REG_R32(UART_LSR_ADDR) & UART_DR_MASK)) {
+    if (lsr) {
+        *lsr = status;
+    }
+
+    if (!(status & UART_DR_MASK)) {
         return HAL_ERR;
     }
 
@@ -114,16 +112,6 @@ uint8_t uart_get_lsr_er8130(uint32_t uart_base)
 {
     UART_T *UART = (UART_T *)uart_base;
     return (uint8_t)(REG_R32(UART_LSR_ADDR) & 0xFF);
-}
-
-void uart_set_fifo_trigger_er8130(uint32_t uart_base, uint8_t rx_trigger, uint8_t tx_trigger)
-{
-    UART_T *UART = (UART_T *)uart_base;
-    uint32_t reg = UART_FIFOE_MASK;     /* keep FIFO enabled */
-
-    reg |= ((rx_trigger << UART_RFIFOT_POS) & UART_RFIFOT_MASK);
-    reg |= ((tx_trigger << UART_TFIFOT_POS) & UART_TFIFOT_MASK);
-    REG_W32(UART_IIR_FCR_ADDR, reg);
 }
 
 void uart_set_break_er8130(uint32_t uart_base, uint8_t enable)

@@ -14,5 +14,6 @@ var wise__tick__api_8h =
     [ "wise_tick_delay_ms", "group___w_i_s_e___t_i_c_k.html#ga225a9ffc479b6189ea1db97bb272f965", null ],
     [ "wise_tick_delay_us", "group___w_i_s_e___t_i_c_k.html#gac6d8ed98b05396d466c22623740473f1", null ],
     [ "wise_tick_get_counter", "group___w_i_s_e___t_i_c_k.html#ga452a09bcf132aefede0ced4caa3f3158", null ],
-    [ "wise_tick_init", "group___w_i_s_e___t_i_c_k.html#ga4731030c792ccec32a95767fd85822d8", null ]
+    [ "wise_tick_init", "group___w_i_s_e___t_i_c_k.html#ga4731030c792ccec32a95767fd85822d8", null ],
+    [ "wise_tick_take_sleep_wraps", "group___w_i_s_e___t_i_c_k.html#ga554636662a64c3ee39f43cb87c3736ab", null ]
 ];

@@ -159,6 +159,8 @@ HAL_STATUS hal_intf_dma_extsrc_trigger(uint8_t channel, HAL_DMA_SRC_REQ_SEL_T fu
 /*  SPI DMA Helpers                                                           */
 /* ========================================================================== */
 HAL_STATUS hal_intf_spi_dma_init(void);
+/* True when a DMA channel is routed to the TX side of this SPI channel. */
+bool hal_intf_spi_dma_has_tx_channel(uint8_t spi_index);
 HAL_STATUS hal_intf_spi_dma_update(uint8_t spi_index, void *tx_fifo_ptr, uint32_t tx_count, void *rx_fifo_ptr, uint32_t rx_count, uint8_t data_size);
 HAL_STATUS hal_intf_spi_dma_trigger(uint8_t spi_index, void *tx_fifo_ptr, uint32_t tx_count, void *rx_fifo_ptr, uint32_t rx_count);
 /* ========================================================================== */
@@ -289,6 +291,12 @@ static inline HAL_STATUS hal_intf_dma_extsrc_trigger(uint8_t channel, HAL_DMA_SR
 static inline HAL_STATUS hal_intf_spi_dma_init(void)
 {
     return HAL_ERR;
+}
+
+static inline bool hal_intf_spi_dma_has_tx_channel(uint8_t spi_index)
+{
+    (void)spi_index;
+    return false;
 }
 
 static inline HAL_STATUS hal_intf_spi_dma_update(uint8_t spi_index, void *tx_fifo_ptr, uint32_t tx_count, void *rx_fifo_ptr, uint32_t rx_count, uint8_t data_size)

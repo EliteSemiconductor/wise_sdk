@@ -11,16 +11,12 @@
 #include "wise_core.h"
 #include <stdint.h>
 
-static uint8_t cryptoInited = 0;
-
 WISE_STATUS wise_crypto_init()
 {
 #ifdef CHIP_HAS_CRYPTO
-    if(cryptoInited == 0)
-    {
-        hal_intf_crypto_dma_init();
-        cryptoInited = 1;
-    }
+    /* Always program the channels: sleep resets the DMA registers, so a
+       "done once" flag would leave them unconfigured after wakeup. */
+    hal_intf_crypto_dma_init();
     return WISE_SUCCESS;
 #else
     return WISE_FAIL;
@@ -71,10 +67,14 @@ WISE_STATUS wise_aes_exec(WISE_AES_CONFIG_CTX_T *ctx)
     if (ret != WISE_SUCCESS) {
         return ret;
     }
+    /* Drop done flags left by an earlier operation, or the wait below returns early. */
+    hal_intf_aes_clear_status();
     hal_intf_aes_start(ctx->data_cfg.length, AES_DMA_DATA_TRIG);
     if (ctx->aes_mode == AES_MODE_CBC_MAC) {
         hal_intf_aes_wait_tag_finished();
         hal_intf_aes_read_tag((uint32_t *)ctx->data_cfg.output);
+        /* CBC-MAC also raises FSH; consume it so the engine is idle on return. */
+        hal_intf_aes_wait_finished();
     } else {
         hal_intf_aes_wait_finished();
     }
@@ -151,6 +151,9 @@ WISE_STATUS wise_aes_ccm_exec(WISE_AES_CCM_CTX_T *ctx, const WISE_AES_DATA_T *da
     if (ret != WISE_SUCCESS) {
         return ret;
     }
+
+    /* Drop done flags left by an earlier operation, or the waits below return early. */
+    hal_intf_aes_clear_status();
 
     if (ctx->is_encrypt) {
         if (ctx->ccm_cfg.auth_len > 0) {

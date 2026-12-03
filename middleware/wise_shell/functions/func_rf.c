@@ -351,6 +351,10 @@ void radioInit802154(void)
     fmt->phr.length_bit_size   = 8;
     fmt->phr.length_bit_offset = 0;
     fmt->frame_format          = (FRAME_FMT_PREAMBLE_EN | FRAME_FMT_SYNCWORD_EN | FRAME_FMT_HEADER_EN | FRAME_FMT_WHITENING_EN | FRAME_FMT_CRC_EN);
+    /* IEEE 802.15.4 FCS (CRC-16/KERMIT): CCITT, input LSB first, output bit and byte MSB first */
+    fmt->crc.crc_config   = CRC_INPUT_BIT_ENDIAN_LSB_FIRST | CRC_OUTPUT_BIT_ENDIAN_MSB_FIRST | CRC_OUTPUT_BYTE_ENDIAN_MSB_FIRST;
+    fmt->crc.crc_poly_sel = CRC_POLYNOMIAL_CCITT_16;
+    fmt->crc.crc_seed     = 0;
 
     if (!radioInited[defRadioIntf]) {
         init_rand(wise_tick_get_counter());

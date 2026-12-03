@@ -11,24 +11,20 @@
 #endif
 
 #ifndef ENABLE_RADIO_TRACE_LOG
-#define ENABLE_RADIO_TRACE_LOG                 0
+#define ENABLE_RADIO_TRACE_LOG                  0
 #endif
 
-/**
- * @enum WISE_PHY_MODE_T
- * @brief High-level PHY operating modes.
- */
-typedef enum 
-{
-    E_PHY_TRANSPARENT = 0x0, /**< Transparent (raw) PHY mode. */
-    E_PHY_802154      = 0x1, /**< IEEE 802.15.4-compliant PHY mode. */
-    E_PHY_CCA         = 0x2,
-    E_PHY_BLE         = 0x3,
-    E_PHY_BLE_LR      = 0x4,
-    E_PHY_WMBUS       = 0x5, /**< Wireless M-Bus PHY mode. */
-    E_PHY_NONE        = 0xff, 
-} WISE_PHY_MODE_T;
+#if ENABLE_RADIO_TRACE_LOG
+#define _RADIO_TRACE_LOG(...)          do { debug_print(__VA_ARGS__); } while (0)
+#define _RADIO_TRACE_DUMP(buf, len)    do { dump_buffer((buf), (len)); } while (0)
+#define _RADIO_TRACE_FMT(...)          do { fmt_radio_debug(__VA_ARGS__); } while (0)
+#else
+#define _RADIO_TRACE_LOG(...)          do { } while (0)
+#define _RADIO_TRACE_DUMP(buf, len)    do { } while (0)
+#define _RADIO_TRACE_FMT(...)          do { } while (0)
+#endif
 
+/* WISE_PHY_MODE_T lives in hal_intf_radio.h, shared with the hal_intf and hal_drv layers */
 
 #define RADIO_MAX_RX_BUF_NUM                    8
 
@@ -85,6 +81,12 @@ typedef struct {
 
     uint8_t radio_sts;
 } RADIO_INTF_CFG_T;
+
+// TX/RX statistics counters of every PHY
+typedef struct {
+    WISE_RADIO_RX_STATS_T rx_stats[RADIO_PHY_NUM];
+    WISE_RADIO_TX_STATS_T tx_stats[RADIO_PHY_NUM];
+} WISE_RADIO_STATS_T;
 
 typedef void (*RX_VALIDATE_PROC_T)(RADIO_INTF_CFG_T *intf_cfg, uint8_t *pframe, WISE_RX_META_T *rx_meta, uint32_t status);
 typedef uint16_t (*RX_SYNC_CALLBACK_T)(RADIO_INTF_CFG_T *intf_cfg, volatile uint8_t *pframe);

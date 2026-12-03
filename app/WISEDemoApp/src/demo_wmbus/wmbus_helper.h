@@ -183,5 +183,15 @@ uint16_t wmbus_setup_null_frame(uint8_t *buffer, uint8_t accessNumber, WMBUS_acc
 
 void wmbus_dump_frame_info(uint8_t *pframe, uint16_t len);
 
+/**
+ * @brief Device ID used in the DLL address field and the AES IV.
+ *
+ * Top byte is the build's role marker (0xB0 meter, 0xC0 power-saving meter,
+ * 0xA0 other); the low 24 bits are folded from the 48-bit device address
+ * returned by wise_get_device_addr(). Falls back to ...000001 when the
+ * address is unavailable.
+ */
+uint32_t wmbus_helper_get_dev_id(void);
+
 #endif
 

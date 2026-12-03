@@ -36,9 +36,9 @@ static void hal_drv_pmu_init_dispatch(void)
     s_pmu_dispatch = pmu_isr_body;
 }
 
-void hal_drv_pmu_set_pwr_mode(uint8_t mode)
+HAL_STATUS hal_drv_pmu_set_pwr_mode(uint8_t mode)
 {
-    pmu_set_pwr_mode_er8130(mode);
+    return pmu_set_pwr_mode_er8130(mode);
 }
 
 void hal_drv_pmu_set_sw_reset(void)
@@ -86,14 +86,26 @@ void hal_drv_pmu_set_bbp_cic_clk(uint8_t osr, uint8_t dr_idx)
     pmu_set_bbp_cic_clk_er8130(osr, dr_idx);
 }
 
-void hal_drv_pmu_set_bbp_mbus_cic_clk(uint8_t dr_idx)
+void hal_drv_pmu_set_bbp_rate(uint8_t phy_mode, uint32_t data_rate)
 {
-    pmu_set_bbp_mbus_cic_clk_er8130(dr_idx);
+    pmu_set_bbp_rate_er8130(phy_mode, data_rate);
 }
 
-void hal_drv_pmu_set_bbp_rate(uint8_t phy_mode, uint8_t mod_type, uint32_t data_rate, uint8_t mod_idx)
+#if CHIP_RADIO_HAS_W_MBUS
+void hal_drv_pmu_set_bbp_cic_clk_wmbus(uint8_t dr_idx)
 {
-    pmu_set_bbp_rate_er8130(phy_mode, mod_type, data_rate, mod_idx);
+    pmu_set_bbp_cic_clk_wmbus(dr_idx);
+}
+
+void hal_drv_pmu_set_bbp_rate_wmbus(uint8_t mod_type, uint32_t data_rate)
+{
+    pmu_set_bbp_rate_wmbus(mod_type, data_rate);
+}
+#endif
+
+void hal_drv_pmu_set_bbp_rate_directly(uint32_t val)
+{
+    pmu_set_bbp_rate_directly_er8130(val);
 }
 
 void hal_drv_pmu_set_csr_clk_gated(uint8_t on_off)
@@ -126,8 +138,21 @@ void hal_drv_pmu_clear_interrupt_status(uint32_t source)
     pmu_clear_interrupt_status_er8130(source);
 }
 
+/*
+ * ER8130: a MAC reset must also reset the DMA, in the same reset. Both ends of the
+ * MAC TX DMA handshake keep a state that a TX advances; resetting the MAC alone
+ * desyncs them, and a later blocking TX then moves no data or times out
+ * ("rf txhang"). The DMA channel reset does not clear that state.
+ * hal_intf_pmu_module_sw_reset() keeps the DMA channels' settings across the reset.
+ */
+#define PMU_MAC_RESET_BOUND_MODULES (MAC_MODULE | DMA_MODULE)
+
 void hal_drv_pmu_module_sw_reset(uint32_t module)
 {
+    if ((module & MAC_MODULE) != 0) {
+        module |= PMU_MAC_RESET_BOUND_MODULES;
+    }
+
     pmu_module_sw_reset_er8130(module);
 }
 

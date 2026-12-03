@@ -162,15 +162,6 @@ enum if_freq {
 
 enum bbp_ed_type_t { ED_TYPE_THRES = 0, ED_TYPE_RAMP_UP };
 
-enum radio_phy_mode {
-    PHY_MODE_TRANSPARENT = 0x0,
-    PHY_MODE_802154      = 0x1,
-    PHY_MODE_CCA         = 0x2,
-    PHY_MODE_BLE         = 0x3,
-    PHY_MODE_BLELR       = 0x4,
-    PHY_MODE_MBUS        = 0x5,
-};
-
 enum rx_status {
     ST_RX_IDLE  = 0x0,
     ST_RX_PU    = 0x1,
@@ -239,6 +230,8 @@ typedef struct tx_info_t {
 typedef struct {
     //uint32_t *evt_sts; //not used
     RADIO_RX_INFO_T radio_rx_info;
+    bool tx_cca_mode; // launch TX with CCA, set by mac_tx_csma_en_er81xx()
+    bool tx_wait4ack; // TX waits for ACK, set by mac_set_tx_wait_for_ack_er81xx()
 } MAC_INFO_T;
 
 /* ==== BBP ================================================================= */
@@ -324,10 +317,16 @@ struct bbp_mod_info_t {
     struct dr_para_t *dr_para[E_HAL_DR_MAX];
 };
 
+struct long_pkt_para_t {
+    uint8_t applied;
+    uint32_t saved_mbus[3];   /* MBUS1/2/4 before the patch was applied, restored when it is no longer needed */
+};
+
 typedef struct {
     struct iqk_para_t iqk_para;
     struct gfo_para_t gfo_para;
     struct bbp_mod_info_t mod_info;
+    struct long_pkt_para_t long_pkt_para;
 } BBP_INFO_T;
 
 /* ==== ANA ================================================================= */
@@ -505,7 +504,7 @@ void hal_drv_radio_set_ed_thres(uint16_t thres);
 uint16_t hal_drv_radio_rx_calib(int8_t phy_idx, uint8_t phy_mode, uint8_t times);
 void hal_drv_radio_enable_cdr_est(uint8_t enable);
 void hal_drv_radio_do_iqk(int8_t phy_idx, uint32_t ch_freq);
-void hal_drv_radio_trig_tpm_calib(int8_t phy_idx, RADIO_CFG_T *radio_cfg);
+HAL_STATUS hal_drv_radio_trig_tpm_calib(int8_t phy_idx, RADIO_CFG_T *radio_cfg);
 void hal_drv_radio_get_tpm_cal_val(TPM_CAL_PARA *tpm_cal_val);
 void hal_drv_radio_set_tpm_cal_val(TPM_CAL_PARA *tpm_cal_val);
 void hal_drv_radio_set_dcdc_default_val(void);
@@ -521,7 +520,12 @@ uint8_t hal_drv_radio_is_state_idle(void);
 void hal_drv_radio_enable_efuse_write_data(uint8_t enable);
 void hal_drv_radio_enable_prbs9(uint8_t enable);
 void hal_drv_radio_enable_repeat_mode(uint32_t rpt_len, bool enable);
-void hal_drv_radio_set_tx_csma(uint16_t duration, uint16_t thd, bool enable);
+void hal_drv_radio_set_csma_cfg(CSMA_CFG_T *csma_cfg);
+void hal_drv_radio_get_csma_cfg(CSMA_CFG_T *csma_cfg);
+void hal_drv_radio_tx_csma_en(uint8_t enable);
+void hal_drv_radio_get_rx_status(int8_t phy_idx, HAL_RX_STATS_T *rx_sts);
+void hal_drv_radio_clear_rx_status(int8_t phy_idx);
+void hal_drv_radio_set_tx_wait_for_ack(uint8_t enable);
 uint32_t hal_drv_radio_get_tx_status(void);
 
 #ifdef ES_DEVICE_TRX_RADIO

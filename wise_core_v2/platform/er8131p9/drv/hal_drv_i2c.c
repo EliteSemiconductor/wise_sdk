@@ -10,12 +10,9 @@
 #include <stdint.h>
 
 /*
- * Dir polling iterations for slave AddrHit.
- * At 40 MHz core, each iteration ≈ 175 ns.  80000 iterations ≈ 14 ms.
- * At ≥2 kHz Dir updates well within this window and the loop exits
- * early.  The fast-path poll also has an adaptive STS check that
- * exits on Cmpl/ByteRecv for write transactions, preventing
- * excessive ISR blocking.
+ * Upper bound of the slave AddrHit Dir poll (i2c_slave_wait_dir).
+ * The poll normally ends long before it: at Dir=1 (master reads) or at
+ * the first sign that the master writes (a received byte, Cmpl or Stop).
  *
  * WARNING: values >80000 cause cascading state corruption at 1 kHz
  * that poisons subsequent higher-frequency transactions.
@@ -131,6 +128,29 @@ static bool i2c_probe_arb_lost_latched[CHIP_I2C_CHANNEL_NUM];
 I2C_ISR_FUNC static void hal_drv_i2c_trigger_event(uint8_t i2c_channel, uint32_t i2c_event);
 I2C_ISR_FUNC static void hal_drv_i2c_pull_data(uint8_t i2c_index, I2C_TRANSFER_CONTEXT_T *ctx);
 I2C_ISR_FUNC static void hal_drv_i2c_push_data(uint8_t i2c_index, I2C_TRANSFER_CONTEXT_T *ctx);
+
+/*
+ * Slave AddrHit: return Dir (1 = master reads, 0 = master writes).
+ * Dir stays 0 for a write, so polling only for Dir=1 ran the whole
+ * I2C_DIR_POLL_ITERS on every write. Stop at the first proof of a write
+ * instead: a byte received after AddrHit, Cmpl or Stop.
+ */
+I2C_ISR_FUNC static uint8_t i2c_slave_wait_dir(I2C_T *hw)
+{
+    /* Only events after this point count: ByteRecv is W1C, Cmpl/Stop already set are ignored. */
+    uint32_t write_seen = I2C_STS_ByteRecv_MASK | ((I2C_STS_Cmpl_MASK | I2C_STS_Stop_MASK) & ~hw->STS.reg);
+
+    hw->STS.reg = I2C_STS_ByteRecv_MASK;
+    for (int i = 0; i < I2C_DIR_POLL_ITERS; i++) {
+        if (hw->CTRL.bitfield.Dir) {
+            return 1;
+        }
+        if (hw->STS.reg & write_seen) {
+            return 0;
+        }
+    }
+    return 0;
+}
 
 I2C_ISR_FUNC static void i2c_debug_trace_log(uint8_t i2c_idx, uint8_t evt, I2C_TRANSFER_CONTEXT_T *ctx)
 {
@@ -332,52 +352,22 @@ I2C_ISR_FUNC static void i2c_address_hit_interrupt_handler(void *context, uint8_
      *   Slave Dir=0 → Receiver  (master writes to us)
      *   Slave Dir=1 → Transmitter (master reads from us)
      */
-    /*
-     * Poll Dir — HW may lag AddrHit by a few µs.
-     * 16 iterations (~2 µs) is sufficient for ≥100 kHz.
-     * At lower frequencies Dir may not update in time; caller
-     * handles Dir=0 as RX (safe default).
-     */
-    uint8_t hw_dir = 0;
-    for (int _d = 0; _d < I2C_DIR_POLL_ITERS; _d++) {
-        hw_dir = i2c_channel[i2c_index]->CTRL.bitfield.Dir;
-        if (hw_dir) {
-            break;
-        }
-        __NOP(); __NOP();
-    }
-
     if (ctx->role == I2C_SLAVE) {
-        if (hw_dir == 1) {
+        /*
+         * Wait for Dir: HW may lag AddrHit by a few µs. Slave only: a
+         * master never uses Dir here.
+         */
+        if (i2c_slave_wait_dir(i2c_channel[i2c_index]) == 1) {
             /* Slave Transmitter: master wants to read */
             I2C_T *hw = i2c_channel[i2c_index];
 
             /*
-             * === LATENCY-CRITICAL: preload byte0 FIRST ===
-             *
-             * Direct register write — bypasses all Flash function
-             * calls to minimize cycles before data is on the wire.
-             * 1st DATA write after Dir→TX goes to shift register
-             * (not FIFO), so RX FIFO data is still intact for the
-             * drain below.
-             *
-             * Uses pre-registered slave_tx_buf (set by prior
-             * TRANSFER_DONE callback or initial setup).
-             */
-            if (ctx->slave_tx_buf != NULL && ctx->slave_tx_len > 0) {
-                hw->DATA.reg = (uint32_t)ctx->slave_tx_buf[0];
-            }
-
-            /*
-             * Drain remaining RX FIFO — direct register access.
-             * byte0 preload only touched shift register, RX data
-             * is preserved.  Callback needs this data to decide
-             * what to send next time.
-             *
-             * IMPORTANT: use FIFOEmpty status bit, NOT DataCnt.
-             * After preload (Dir→TX), DataCnt reflects the TX byte
-             * and does NOT decrement on read, causing an infinite
-             * drain loop that reads garbage and wastes critical time.
+             * Drain the RX FIFO BEFORE preloading byte0: the callback needs
+             * the written bytes, and once the FIFO is empty (e.g. the
+             * write-phase Cmpl of a repeated start already drained it) the
+             * preloaded byte sits in the FIFO, so a drain after the preload
+             * would read it back and the master would get nothing.
+             * Use the FIFOEmpty status bit, NOT DataCnt.
              */
             while (ctx->rx_fifo != NULL
                    && ctx->recved_rx_len < ctx->rx_len
@@ -386,6 +376,11 @@ I2C_ISR_FUNC static void i2c_address_hit_interrupt_handler(void *context, uint8_
                     (uint8_t)hw->DATA.bitfield.DATAFIELD;
                 ctx->recved_rx_len++;
                 ctx->debug_rx_drained_len++;
+            }
+
+            /* Preload byte0 from the registered slave_tx_buf (direct register write). */
+            if (ctx->slave_tx_buf != NULL && ctx->slave_tx_len > 0) {
+                hw->DATA.reg = (uint32_t)ctx->slave_tx_buf[0];
             }
 
             ctx->mode          = I2C_MODE_TX;
@@ -1073,15 +1068,7 @@ I2C_ISR_FUNC void i2c_irq_handler_slave_fast(uint8_t i2c_idx)
          * Without this poll, preloaded data goes to RX FIFO (Dir=0)
          * instead of TX shift register, corrupting all subsequent I/O.
          */
-        uint8_t fsr_dir = 0;
-        for (int _d = 0; _d < I2C_DIR_POLL_ITERS; _d++) {
-            fsr_dir = hw->CTRL.bitfield.Dir;
-            if (fsr_dir) {
-                break;
-            }
-            __NOP(); __NOP();
-        }
-        if (fsr_dir == 1) {
+        if (i2c_slave_wait_dir(hw) == 1) {
             ctx->tx_fifo       = ctx->slave_tx_buf;
             ctx->tx_len        = ctx->slave_tx_len;
             ctx->mode          = I2C_MODE_TX;

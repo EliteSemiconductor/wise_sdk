@@ -11,9 +11,15 @@
 #define WUTMR_LOOP_CYCLES (4u)
 #define WUTMR_DELAY_LOOP_CNT ((WUTMR_RESET_HOLD_MS * (WUTMR_XTAL_FREQ_HZ / 1000u)) / WUTMR_LOOP_CYCLES)
 
-#define WUTMR_CLK_HZ (32768u)
-#define WUTMR_RESET_THRESHOLD_HOURS (36u)
-#define WUTMR_RESET_THRESHOLD_CNT (WUTMR_CLK_HZ * WUTMR_RESET_THRESHOLD_HOURS * 3600u)
+/* Reset the counter once it has used 98.9 % of its 32-bit range, before it can overflow. The time this takes
+ * depends on the LFOSC rate set at run time: 36 h at 32768 Hz, 72 h at 16384 Hz (default board), 144 h at
+ * 8192 Hz, leaving 24.5 / 49 / 98 minutes before the overflow. */
+#define WUTMR_RESET_THRESHOLD_CNT (0xFD200000u)
+
+/* Counts the HW counter had reached at each overflow reset: wutmr_get_cnt_er8130() adds them back, so callers
+ * see one counter that keeps running (and wraps at 32 bits) instead of one that jumps back to 0. The time the
+ * counter is held in reset (about 10 ms per reset) is not counted. */
+static volatile uint32_t wutmrCntBase;
 
 static inline void _wutmr_reset_delay(void)
 {
@@ -56,13 +62,25 @@ void wutmr_reset_er8130(void)
     WUTMR->CTL_REG &= ~WUTMR_WUTMR_CTL_RST_MASK;
 }
 
+static uint32_t _wutmr_get_hw_cnt(void)
+{
+    uint8_t status;
+
+    status = _wutmr_get_sync();
+    while (status == _wutmr_get_sync())
+        ;
+
+    return WUTMR->CUR0;
+}
+
 void wutmr_set_cnt_er8130(uint32_t wu_cnt)
 {
     uint8_t status;
     uint32_t cur0;
 
-    cur0 = wutmr_get_cnt_er8130();
+    cur0 = _wutmr_get_hw_cnt();
     if (_wutmr_need_reset_for_overflow(cur0, wu_cnt)) {
+        wutmrCntBase += cur0;
         wutmr_reset_er8130();
     }
 
@@ -77,13 +95,16 @@ void wutmr_set_cnt_er8130(uint32_t wu_cnt)
 
 uint32_t wutmr_get_cnt_er8130(void)
 {
-    uint8_t status;
+    uint32_t base;
+    uint32_t cnt;
 
-    status = _wutmr_get_sync();
-    while (status == _wutmr_get_sync())
-        ;
+    /* wutmr_set_cnt_er8130() may reset the counter from an interrupt in between: read again if the base moved */
+    do {
+        base = wutmrCntBase;
+        cnt  = _wutmr_get_hw_cnt();
+    } while (base != wutmrCntBase);
 
-    return WUTMR->CUR0;
+    return base + cnt;
 }
 
 void wutmr_set_enable_er8130(uint8_t period_en)

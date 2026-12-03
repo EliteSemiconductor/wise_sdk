@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('wise__core_8c_
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">// SDK minor version (2 digits, 0-99): increased for each phase 2 (official) release,</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">// and WISE_SDK_VERSION_RELEASE is reset to 0 at the same time</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="wise__core_8c.html#a63df6df61581c6803f6a5efa6ad65bca">   19</a></span><span class="preprocessor">#define WISE_SDK_VERSION_MINOR                          13</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="wise__core_8c.html#a63df6df61581c6803f6a5efa6ad65bca">   19</a></span><span class="preprocessor">#define WISE_SDK_VERSION_MINOR                          14</span></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">// SDK internal release number (2 digits, 0-99): increased for each phase 1 release to AE team</span></div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="wise__core_8c.html#a8c6360057d9eaee880348007d6aa1bb2">   22</a></span><span class="preprocessor">#define WISE_SDK_VERSION_RELEASE                        0</span></div>
@@ -229,114 +229,155 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('wise__core_8c_
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>}</div>
 </div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
-<div class="foldopen" id="foldopen00100" data-start="{" data-end="}">
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="wise__core_8c.html#a08a5bd6c9e05dcc56233cebc470c63e9">  100</a></span><a class="code hl_function" href="wise__core_8c.html#a08a5bd6c9e05dcc56233cebc470c63e9">__attribute__</a>((used)) <span class="keywordtype">void</span> <a class="code hl_function" href="wise__core_8c.html#ae1bca386117dcfb2e03482488baa75f8">debugHardfault</a>(uint32_t *sp)</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>{</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    uint32_t cfsr  = SCB-&gt;CFSR;</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    uint32_t hfsr  = SCB-&gt;HFSR;</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    uint32_t mmfar = SCB-&gt;MMFAR;</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    uint32_t bfar  = SCB-&gt;BFAR;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    uint32_t r0  = sp[0];</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    uint32_t r1  = sp[1];</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    uint32_t r2  = sp[2];</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    uint32_t r3  = sp[3];</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    uint32_t r12 = sp[4];</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    uint32_t lr  = sp[5];</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    uint32_t pc  = sp[6];</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    uint32_t psr = sp[7];</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;HardFault:\n&quot;</span>);</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;SCB-&gt;CFSR   0x%08lx\n&quot;</span>, cfsr);</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;SCB-&gt;HFSR   0x%08lx\n&quot;</span>, hfsr);</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;SCB-&gt;MMFAR  0x%08lx\n&quot;</span>, mmfar);</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;SCB-&gt;BFAR   0x%08lx\n&quot;</span>, bfar);</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;\n&quot;</span>);</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;SP          0x%08lx\n&quot;</span>, (uint32_t)sp);</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;R0          0x%08lx\n&quot;</span>, r0);</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;R1          0x%08lx\n&quot;</span>, r1);</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;R2          0x%08lx\n&quot;</span>, r2);</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;R3          0x%08lx\n&quot;</span>, r3);</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;R12         0x%08lx\n&quot;</span>, r12);</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;LR          0x%08lx\n&quot;</span>, lr);</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;PC          0x%08lx\n&quot;</span>, pc);</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;PSR         0x%08lx\n&quot;</span>, psr);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment">/* Words on the stack from the exception frame up: the callers&#39; saved registers</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment"> * and return addresses, to tell a bad call path from overwritten stack</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment"> * contents. The dump stops at the initial stack pointer (word 0 of the vector</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment"> * table, the top of the main stack) so it never reads past the end of RAM. */</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="wise__core_8c.html#a616d3173795a753d03764de5ca9b3e04">  104</a></span><span class="preprocessor">#define HARDFAULT_STACK_DUMP_WORDS      64</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="foldopen" id="foldopen00106" data-start="{" data-end="}">
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="wise__core_8c.html#a82375e073181a470a4a13412fb1235e9">  106</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="wise__core_8c.html#a82375e073181a470a4a13412fb1235e9">debugHardfaultStack</a>(uint32_t *sp)</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>{</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    uint32_t top = *(<span class="keyword">volatile</span> uint32_t *)SCB-&gt;VTOR;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    uint32_t words = <a class="code hl_define" href="wise__core_8c.html#a616d3173795a753d03764de5ca9b3e04">HARDFAULT_STACK_DUMP_WORDS</a>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    uint32_t i;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordflow">if</span> ((uint32_t)sp &gt;= top) {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="keywordflow">return</span>;                 <span class="comment">/* not below the main stack top (a task stack elsewhere, or a bad SP) */</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <span class="keywordflow">if</span> ((top - (uint32_t)sp) / 4 &lt; words) {</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        words = (top - (uint32_t)sp) / 4;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    }</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;Stack from SP to 0x%08lx:\n&quot;</span>, (uint32_t)(sp + words));</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keywordflow">for</span> (i = 0; i + 4 &lt;= words; i += 4) {</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        uint32_t addr = (uint32_t)&amp;sp[i];</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        uint32_t w0 = sp[i];</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        uint32_t w1 = sp[i + 1];</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        uint32_t w2 = sp[i + 2];</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        uint32_t w3 = sp[i + 3];</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;0x%08lx: %08lx %08lx %08lx %08lx\n&quot;</span>, addr, w0, w1, w2, w3);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    }</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordflow">for</span> (; i &lt; words; i++) {    <span class="comment">/* the last words below the stack top, one per line */</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        uint32_t addr = (uint32_t)&amp;sp[i];</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        uint32_t w = sp[i];</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;\n&quot;</span>);</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="preprocessor">#ifdef _HARDFAULT_FORCE_RESET</span></div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <a class="code hl_function" href="group___w_i_s_e___s_y_s.html#gad1da5e62516f071f793aa418e040c937">wise_sys_chip_reset</a>();</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordflow">while</span> (1);</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>}</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;0x%08lx: %08lx\n&quot;</span>, addr, w);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    }</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;\n&quot;</span>);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>}</div>
 </div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="preprocessor">#if defined(__CC_ARM)</span></div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment">/* ARM Compiler 5 does not accept GNU extended inline assembly, so the fault</span></div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="comment"> * trampoline is written as an embedded-assembler function. It captures the</span></div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="comment"> * stacked frame pointer (MSP or PSP, per EXC_RETURN bit 2) and tail-calls the</span></div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="comment"> * C handler debugHardfault(uint32_t *sp). */</span></div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>__asm <span class="keywordtype">void</span> <a class="code hl_function" href="wise__core_8c.html#a2af56a8bf3197b2f06cac4c0b84ffc3e">HardFault_Handler</a>(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>{</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    IMPORT  <a class="code hl_function" href="wise__core_8c.html#ae1bca386117dcfb2e03482488baa75f8">debugHardfault</a></div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    TST     lr, #4</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    ITE     EQ</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    MRSEQ   r0, MSP</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    MRSNE   r0, PSP</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    LDR     r1, =<a class="code hl_function" href="wise__core_8c.html#ae1bca386117dcfb2e03482488baa75f8">debugHardfault</a></div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    BX      r1</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>}</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="preprocessor">#else</span></div>
-<div class="foldopen" id="foldopen00158" data-start="{" data-end="}">
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="wise__core_8c.html#a2af56a8bf3197b2f06cac4c0b84ffc3e">  158</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="wise__core_8c.html#a2af56a8bf3197b2f06cac4c0b84ffc3e">HardFault_Handler</a>()</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>{</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    __asm <span class="keyword">volatile</span>(<span class="stringliteral">&quot;tst lr, #4                                    \n&quot;</span></div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>                   <span class="stringliteral">&quot;ite eq                                        \n&quot;</span></div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>                   <span class="stringliteral">&quot;mrseq r0, msp                                 \n&quot;</span></div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>                   <span class="stringliteral">&quot;mrsne r0, psp                                 \n&quot;</span></div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>                   <span class="stringliteral">&quot;ldr r1, debugHardfault_address                \n&quot;</span></div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>                   <span class="stringliteral">&quot;bx r1                                         \n&quot;</span></div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>                   <span class="stringliteral">&quot;debugHardfault_address: .word debugHardfault  \n&quot;</span>);</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keywordflow">while</span> (1);</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>}</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="foldopen" id="foldopen00138" data-start="{" data-end="}">
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="wise__core_8c.html#a08a5bd6c9e05dcc56233cebc470c63e9">  138</a></span><a class="code hl_function" href="wise__core_8c.html#a08a5bd6c9e05dcc56233cebc470c63e9">__attribute__</a>((used)) <span class="keywordtype">void</span> <a class="code hl_function" href="wise__core_8c.html#ae1bca386117dcfb2e03482488baa75f8">debugHardfault</a>(uint32_t *sp)</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>{</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    uint32_t cfsr  = SCB-&gt;CFSR;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    uint32_t hfsr  = SCB-&gt;HFSR;</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    uint32_t mmfar = SCB-&gt;MMFAR;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    uint32_t bfar  = SCB-&gt;BFAR;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    uint32_t r0  = sp[0];</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    uint32_t r1  = sp[1];</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    uint32_t r2  = sp[2];</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    uint32_t r3  = sp[3];</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    uint32_t r12 = sp[4];</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    uint32_t lr  = sp[5];</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    uint32_t pc  = sp[6];</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    uint32_t psr = sp[7];</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;HardFault:\n&quot;</span>);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;SCB-&gt;CFSR   0x%08lx\n&quot;</span>, cfsr);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;SCB-&gt;HFSR   0x%08lx\n&quot;</span>, hfsr);</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;SCB-&gt;MMFAR  0x%08lx\n&quot;</span>, mmfar);</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;SCB-&gt;BFAR   0x%08lx\n&quot;</span>, bfar);</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;\n&quot;</span>);</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;SP          0x%08lx\n&quot;</span>, (uint32_t)sp);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;R0          0x%08lx\n&quot;</span>, r0);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;R1          0x%08lx\n&quot;</span>, r1);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;R2          0x%08lx\n&quot;</span>, r2);</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;R3          0x%08lx\n&quot;</span>, r3);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;R12         0x%08lx\n&quot;</span>, r12);</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;LR          0x%08lx\n&quot;</span>, lr);</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;PC          0x%08lx\n&quot;</span>, pc);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;PSR         0x%08lx\n&quot;</span>, psr);</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <a class="code hl_define" href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a>(<span class="stringliteral">&quot;\n&quot;</span>);</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <a class="code hl_function" href="wise__core_8c.html#a82375e073181a470a4a13412fb1235e9">debugHardfaultStack</a>(sp);</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="preprocessor">#ifdef _HARDFAULT_FORCE_RESET</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <a class="code hl_function" href="group___w_i_s_e___s_y_s.html#gad1da5e62516f071f793aa418e040c937">wise_sys_chip_reset</a>();</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span> </div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keywordflow">while</span> (1);</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>}</div>
 </div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
-<div class="foldopen" id="foldopen00172" data-start="{" data-end="}">
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="wise__core_8c.html#ae96080a04e97c0478af1f6288f01fa7c">  172</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="wise__core_8c.html#ae96080a04e97c0478af1f6288f01fa7c">_core_xip_mode_config</a>()</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>{</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <a class="code hl_struct" href="struct_w_i_s_e___m_s_b_i___i_n_f_o___t.html">WISE_MSBI_INFO_T</a> msbi;</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    uint8_t xipMode, xipClk;</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span><span class="preprocessor">#ifdef CHIP_XIP_FORCE_SPI_QUAD_40M   </span></div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> force_spi_quad_40m = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> force_spi_quad_40m = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <a class="code hl_function" href="wise__core_8c.html#a17217adaed5d5fcc0e8534f973f57b16">_flash_probe</a>();</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    </div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keywordflow">if</span>(<a class="code hl_define" href="group___w_i_s_e___c_o_r_e.html#gab2c6b18caf0c7cd1ca9baa2bc6a3e835">WISE_SUCCESS</a> == <a class="code hl_function" href="group___w_i_s_e___f_l_a_s_h.html#ga38d5d677a5444ae3b8533b629bac14b6">wise_flash_shadow_read_msbi_info</a>(&amp;msbi))</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    {</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        <span class="comment">//bootrom has already configured it according to msbi</span></div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    }</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    </div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keywordflow">if</span>(<a class="code hl_define" href="group___w_i_s_e___c_o_r_e.html#gab2c6b18caf0c7cd1ca9baa2bc6a3e835">WISE_SUCCESS</a> == <a class="code hl_function" href="wise__core_8c.html#aeda6267751629d9225c087b6abcacbb6">_flash_get_xip_cfg</a>(&amp;xipMode, &amp;xipClk))</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    {</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        <span class="keywordflow">if</span> (force_spi_quad_40m) {</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>            xipMode = XIP_SPI_MODE_QUAD;</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>            xipClk  = XIP_SPI_CLK_40M;</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        }</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span> </div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        hal_intf_pmu_set_xip_clk(xipClk);</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        hal_intf_xip_set_spi_mode(xipMode);</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    }</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>}</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span><span class="preprocessor">#if defined(__CC_ARM)</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="comment">/* ARM Compiler 5 does not accept GNU extended inline assembly, so the fault</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span><span class="comment"> * trampoline is written as an embedded-assembler function. It captures the</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="comment"> * stacked frame pointer (MSP or PSP, per EXC_RETURN bit 2) and tail-calls the</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="comment"> * C handler debugHardfault(uint32_t *sp). */</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>__asm <span class="keywordtype">void</span> <a class="code hl_function" href="wise__core_8c.html#a2af56a8bf3197b2f06cac4c0b84ffc3e">HardFault_Handler</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>{</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    IMPORT  <a class="code hl_function" href="wise__core_8c.html#ae1bca386117dcfb2e03482488baa75f8">debugHardfault</a></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    TST     lr, #4</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    ITE     EQ</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    MRSEQ   r0, MSP</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    MRSNE   r0, PSP</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    LDR     r1, =<a class="code hl_function" href="wise__core_8c.html#ae1bca386117dcfb2e03482488baa75f8">debugHardfault</a></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    BX      r1</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>}</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span><span class="preprocessor">#else</span></div>
+<div class="foldopen" id="foldopen00197" data-start="{" data-end="}">
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="wise__core_8c.html#a2af56a8bf3197b2f06cac4c0b84ffc3e">  197</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="wise__core_8c.html#a2af56a8bf3197b2f06cac4c0b84ffc3e">HardFault_Handler</a>()</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>{</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    __asm <span class="keyword">volatile</span>(<span class="stringliteral">&quot;tst lr, #4                                    \n&quot;</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>                   <span class="stringliteral">&quot;ite eq                                        \n&quot;</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>                   <span class="stringliteral">&quot;mrseq r0, msp                                 \n&quot;</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>                   <span class="stringliteral">&quot;mrsne r0, psp                                 \n&quot;</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>                   <span class="stringliteral">&quot;ldr r1, debugHardfault_address                \n&quot;</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>                   <span class="stringliteral">&quot;bx r1                                         \n&quot;</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>                   <span class="stringliteral">&quot;debugHardfault_address: .word debugHardfault  \n&quot;</span>);</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <span class="keywordflow">while</span> (1);</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>}</div>
 </div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
+<div class="foldopen" id="foldopen00211" data-start="{" data-end="}">
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno"><a class="line" href="wise__core_8c.html#ae96080a04e97c0478af1f6288f01fa7c">  211</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="wise__core_8c.html#ae96080a04e97c0478af1f6288f01fa7c">_core_xip_mode_config</a>()</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>{</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <a class="code hl_struct" href="struct_w_i_s_e___m_s_b_i___i_n_f_o___t.html">WISE_MSBI_INFO_T</a> msbi;</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    uint8_t xipMode, xipClk;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span><span class="preprocessor">#ifdef CHIP_XIP_FORCE_SPI_QUAD_40M   </span></div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> force_spi_quad_40m = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> force_spi_quad_40m = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span> </div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <a class="code hl_function" href="wise__core_8c.html#a17217adaed5d5fcc0e8534f973f57b16">_flash_probe</a>();</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    </div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keywordflow">if</span>(<a class="code hl_define" href="group___w_i_s_e___c_o_r_e.html#gab2c6b18caf0c7cd1ca9baa2bc6a3e835">WISE_SUCCESS</a> == <a class="code hl_function" href="group___w_i_s_e___f_l_a_s_h.html#ga38d5d677a5444ae3b8533b629bac14b6">wise_flash_shadow_read_msbi_info</a>(&amp;msbi))</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    {</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        <span class="comment">//bootrom has already configured it according to msbi</span></div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    }</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    </div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <span class="keywordflow">if</span>(<a class="code hl_define" href="group___w_i_s_e___c_o_r_e.html#gab2c6b18caf0c7cd1ca9baa2bc6a3e835">WISE_SUCCESS</a> == <a class="code hl_function" href="wise__core_8c.html#aeda6267751629d9225c087b6abcacbb6">_flash_get_xip_cfg</a>(&amp;xipMode, &amp;xipClk))</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    {</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        <span class="keywordflow">if</span> (force_spi_quad_40m) {</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>            xipMode = XIP_SPI_MODE_QUAD;</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>            xipClk  = XIP_SPI_CLK_40M;</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        }</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>        hal_intf_pmu_set_xip_clk(xipClk);</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        hal_intf_xip_set_spi_mode(xipMode);</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    }</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>}</div>
+</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span> </div>
 <div class="ttc" id="agit__version_8h_html"><div class="ttname"><a href="git__version_8h.html">git_version.h</a></div></div>
 <div class="ttc" id="agroup___w_i_s_e___c_o_r_e_html_ga00269a5979292e0d7fc08b8d84206af1"><div class="ttname"><a href="group___w_i_s_e___c_o_r_e.html#ga00269a5979292e0d7fc08b8d84206af1">core_irq_state_t</a></div><div class="ttdeci">uint32_t core_irq_state_t</div><div class="ttdoc">Type used to store IRQ state for critical sections.</div><div class="ttdef"><b>Definition</b> <a href="wise__core_8h_source.html#l00080">wise_core.h:80</a></div></div>
 <div class="ttc" id="agroup___w_i_s_e___c_o_r_e_html_ga0699196034c2cfa43e513af7589207f0"><div class="ttname"><a href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a></div><div class="ttdeci">int32_t WISE_STATUS</div><div class="ttdoc">Status code type used by core APIs.</div><div class="ttdef"><b>Definition</b> <a href="wise__core_8h_source.html#l00044">wise_core.h:44</a></div></div>
@@ -349,10 +390,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('wise__core_8c_
 <div class="ttc" id="agroup___w_i_s_e___c_o_r_e_html_gae6ff95085124f2e3a2dce2366609a75c"><div class="ttname"><a href="group___w_i_s_e___c_o_r_e.html#gae6ff95085124f2e3a2dce2366609a75c">wise_core_init</a></div><div class="ttdeci">WISE_STATUS wise_core_init(void)</div><div class="ttdoc">Initialize the core system.</div><div class="ttdef"><b>Definition</b> <a href="#l00073">wise_core.c:73</a></div></div>
 <div class="ttc" id="agroup___w_i_s_e___c_o_r_e_html_gafe176332437d3c3ce159b11bfa56211b"><div class="ttname"><a href="group___w_i_s_e___c_o_r_e.html#gafe176332437d3c3ce159b11bfa56211b">wise_core_enable_irq</a></div><div class="ttdeci">void wise_core_enable_irq(void)</div><div class="ttdoc">Enable all interrupts.</div><div class="ttdef"><b>Definition</b> <a href="#l00054">wise_core.c:54</a></div></div>
 <div class="ttc" id="agroup___w_i_s_e___f_l_a_s_h_html_ga38d5d677a5444ae3b8533b629bac14b6"><div class="ttname"><a href="group___w_i_s_e___f_l_a_s_h.html#ga38d5d677a5444ae3b8533b629bac14b6">wise_flash_shadow_read_msbi_info</a></div><div class="ttdeci">int32_t wise_flash_shadow_read_msbi_info(WISE_MSBI_INFO_T *outInfo)</div><div class="ttdoc">Read Master Boot Information from OTP.</div><div class="ttdef"><b>Definition</b> <a href="wise__flash__api_8c_source.html#l00547">wise_flash_api.c:547</a></div></div>
-<div class="ttc" id="agroup___w_i_s_e___s_y_s_html_ga22aff9ddef96b1fe9145aef6c0941b5e"><div class="ttname"><a href="group___w_i_s_e___s_y_s.html#ga22aff9ddef96b1fe9145aef6c0941b5e">wise_sys_get_chip_id</a></div><div class="ttdeci">uint32_t wise_sys_get_chip_id(void)</div><div class="ttdoc">Get chip ID value from hardware.</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8c_source.html#l00145">wise_sys_api.c:145</a></div></div>
-<div class="ttc" id="agroup___w_i_s_e___s_y_s_html_ga2669d20a76f0d4fd9fee373a5a22088d"><div class="ttname"><a href="group___w_i_s_e___s_y_s.html#ga2669d20a76f0d4fd9fee373a5a22088d">wise_sys_cache_config</a></div><div class="ttdeci">WISE_STATUS wise_sys_cache_config(CACHE_SIZE_CFG_T cache_size)</div><div class="ttdoc">Configure and enable the XIP flash cache.</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8c_source.html#l00418">wise_sys_api.c:418</a></div></div>
-<div class="ttc" id="agroup___w_i_s_e___s_y_s_html_ga2a8c3693ceb8cb456e32d7c9d780ac27"><div class="ttname"><a href="group___w_i_s_e___s_y_s.html#ga2a8c3693ceb8cb456e32d7c9d780ac27">wise_sys_lock</a></div><div class="ttdeci">void wise_sys_lock(void)</div><div class="ttdoc">Lock system resources to prevent concurrent modification.</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8c_source.html#l00100">wise_sys_api.c:100</a></div></div>
-<div class="ttc" id="agroup___w_i_s_e___s_y_s_html_gad1da5e62516f071f793aa418e040c937"><div class="ttname"><a href="group___w_i_s_e___s_y_s.html#gad1da5e62516f071f793aa418e040c937">wise_sys_chip_reset</a></div><div class="ttdeci">void wise_sys_chip_reset()</div><div class="ttdoc">Reset the chip using hardware reset logic.</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8c_source.html#l00088">wise_sys_api.c:88</a></div></div>
+<div class="ttc" id="agroup___w_i_s_e___s_y_s_html_ga22aff9ddef96b1fe9145aef6c0941b5e"><div class="ttname"><a href="group___w_i_s_e___s_y_s.html#ga22aff9ddef96b1fe9145aef6c0941b5e">wise_sys_get_chip_id</a></div><div class="ttdeci">uint32_t wise_sys_get_chip_id(void)</div><div class="ttdoc">Get chip ID value from hardware.</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8c_source.html#l00164">wise_sys_api.c:164</a></div></div>
+<div class="ttc" id="agroup___w_i_s_e___s_y_s_html_ga2669d20a76f0d4fd9fee373a5a22088d"><div class="ttname"><a href="group___w_i_s_e___s_y_s.html#ga2669d20a76f0d4fd9fee373a5a22088d">wise_sys_cache_config</a></div><div class="ttdeci">WISE_STATUS wise_sys_cache_config(CACHE_SIZE_CFG_T cache_size)</div><div class="ttdoc">Configure and enable the XIP flash cache.</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8c_source.html#l00443">wise_sys_api.c:443</a></div></div>
+<div class="ttc" id="agroup___w_i_s_e___s_y_s_html_ga2a8c3693ceb8cb456e32d7c9d780ac27"><div class="ttname"><a href="group___w_i_s_e___s_y_s.html#ga2a8c3693ceb8cb456e32d7c9d780ac27">wise_sys_lock</a></div><div class="ttdeci">void wise_sys_lock(void)</div><div class="ttdoc">Lock system resources to prevent concurrent modification.</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8c_source.html#l00113">wise_sys_api.c:113</a></div></div>
+<div class="ttc" id="agroup___w_i_s_e___s_y_s_html_gad1da5e62516f071f793aa418e040c937"><div class="ttname"><a href="group___w_i_s_e___s_y_s.html#gad1da5e62516f071f793aa418e040c937">wise_sys_chip_reset</a></div><div class="ttdeci">void wise_sys_chip_reset()</div><div class="ttdoc">Reset the chip using hardware reset logic.</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8c_source.html#l00101">wise_sys_api.c:101</a></div></div>
 <div class="ttc" id="agroup___w_i_s_e___s_y_s_html_ggad3c7b758c00cc4def04fb573533ccc5bab4e866611a76fa065019857a64b634d9"><div class="ttname"><a href="group___w_i_s_e___s_y_s.html#ggad3c7b758c00cc4def04fb573533ccc5bab4e866611a76fa065019857a64b634d9">CACHE_SIZE_8K_BYTE</a></div><div class="ttdeci">@ CACHE_SIZE_8K_BYTE</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8h_source.html#l00117">wise_sys_api.h:117</a></div></div>
 <div class="ttc" id="agroup___w_i_s_e___u_t_i_l_html_gac9e7326b4569847122754061b96c42d0"><div class="ttname"><a href="group___w_i_s_e___u_t_i_l.html#gac9e7326b4569847122754061b96c42d0">debug_print</a></div><div class="ttdeci">#define debug_print(...)</div><div class="ttdoc">Debug printing macro.</div><div class="ttdef"><b>Definition</b> <a href="util_8h_source.html#l00267">util.h:267</a></div></div>
 <div class="ttc" id="astruct_w_i_s_e___m_s_b_i___i_n_f_o___t_html"><div class="ttname"><a href="struct_w_i_s_e___m_s_b_i___i_n_f_o___t.html">WISE_MSBI_INFO_T</a></div><div class="ttdoc">Master Boot Information stored in OTP.</div><div class="ttdef"><b>Definition</b> <a href="wise__flash__api_8h_source.html#l00269">wise_flash_api.h:269</a></div></div>
@@ -362,16 +403,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('wise__core_8c_
 <div class="ttc" id="astruct_w_i_s_e___s_d_k___v_e_r_s_i_o_n___t_html_a61464f00edf5e53691d0bce867292cdf"><div class="ttname"><a href="struct_w_i_s_e___s_d_k___v_e_r_s_i_o_n___t.html#a61464f00edf5e53691d0bce867292cdf">WISE_SDK_VERSION_T::signature</a></div><div class="ttdeci">uint32_t signature</div><div class="ttdef"><b>Definition</b> <a href="wise__core_8h_source.html#l00096">wise_core.h:96</a></div></div>
 <div class="ttc" id="astruct_w_i_s_e___s_d_k___v_e_r_s_i_o_n___t_html_a70ab0de257851ca43c329e8976763d04"><div class="ttname"><a href="struct_w_i_s_e___s_d_k___v_e_r_s_i_o_n___t.html#a70ab0de257851ca43c329e8976763d04">WISE_SDK_VERSION_T::verMajor</a></div><div class="ttdeci">uint8_t verMajor</div><div class="ttdef"><b>Definition</b> <a href="wise__core_8h_source.html#l00092">wise_core.h:92</a></div></div>
 <div class="ttc" id="astruct_w_i_s_e___s_d_k___v_e_r_s_i_o_n___t_html_abbde167b1f7d7bcf15180ee61d547b61"><div class="ttname"><a href="struct_w_i_s_e___s_d_k___v_e_r_s_i_o_n___t.html#abbde167b1f7d7bcf15180ee61d547b61">WISE_SDK_VERSION_T::verMinor</a></div><div class="ttdeci">uint8_t verMinor</div><div class="ttdef"><b>Definition</b> <a href="wise__core_8h_source.html#l00093">wise_core.h:93</a></div></div>
-<div class="ttc" id="awise__core_8c_html_a08a5bd6c9e05dcc56233cebc470c63e9"><div class="ttname"><a href="wise__core_8c.html#a08a5bd6c9e05dcc56233cebc470c63e9">__attribute__</a></div><div class="ttdeci">__attribute__((used))</div><div class="ttdef"><b>Definition</b> <a href="#l00100">wise_core.c:100</a></div></div>
+<div class="ttc" id="awise__core_8c_html_a08a5bd6c9e05dcc56233cebc470c63e9"><div class="ttname"><a href="wise__core_8c.html#a08a5bd6c9e05dcc56233cebc470c63e9">__attribute__</a></div><div class="ttdeci">__attribute__((used))</div><div class="ttdef"><b>Definition</b> <a href="#l00138">wise_core.c:138</a></div></div>
 <div class="ttc" id="awise__core_8c_html_a17217adaed5d5fcc0e8534f973f57b16"><div class="ttname"><a href="wise__core_8c.html#a17217adaed5d5fcc0e8534f973f57b16">_flash_probe</a></div><div class="ttdeci">void _flash_probe()</div><div class="ttdef"><b>Definition</b> <a href="wise__flash__api_8c_source.html#l00130">wise_flash_api.c:130</a></div></div>
-<div class="ttc" id="awise__core_8c_html_a2af56a8bf3197b2f06cac4c0b84ffc3e"><div class="ttname"><a href="wise__core_8c.html#a2af56a8bf3197b2f06cac4c0b84ffc3e">HardFault_Handler</a></div><div class="ttdeci">void HardFault_Handler()</div><div class="ttdef"><b>Definition</b> <a href="#l00158">wise_core.c:158</a></div></div>
+<div class="ttc" id="awise__core_8c_html_a2af56a8bf3197b2f06cac4c0b84ffc3e"><div class="ttname"><a href="wise__core_8c.html#a2af56a8bf3197b2f06cac4c0b84ffc3e">HardFault_Handler</a></div><div class="ttdeci">void HardFault_Handler()</div><div class="ttdef"><b>Definition</b> <a href="#l00197">wise_core.c:197</a></div></div>
+<div class="ttc" id="awise__core_8c_html_a616d3173795a753d03764de5ca9b3e04"><div class="ttname"><a href="wise__core_8c.html#a616d3173795a753d03764de5ca9b3e04">HARDFAULT_STACK_DUMP_WORDS</a></div><div class="ttdeci">#define HARDFAULT_STACK_DUMP_WORDS</div><div class="ttdef"><b>Definition</b> <a href="#l00104">wise_core.c:104</a></div></div>
 <div class="ttc" id="awise__core_8c_html_a63df6df61581c6803f6a5efa6ad65bca"><div class="ttname"><a href="wise__core_8c.html#a63df6df61581c6803f6a5efa6ad65bca">WISE_SDK_VERSION_MINOR</a></div><div class="ttdeci">#define WISE_SDK_VERSION_MINOR</div><div class="ttdef"><b>Definition</b> <a href="#l00019">wise_core.c:19</a></div></div>
+<div class="ttc" id="awise__core_8c_html_a82375e073181a470a4a13412fb1235e9"><div class="ttname"><a href="wise__core_8c.html#a82375e073181a470a4a13412fb1235e9">debugHardfaultStack</a></div><div class="ttdeci">static void debugHardfaultStack(uint32_t *sp)</div><div class="ttdef"><b>Definition</b> <a href="#l00106">wise_core.c:106</a></div></div>
 <div class="ttc" id="awise__core_8c_html_a8b34c7cc63e8e68c0b61e7d4d8ecb7c3"><div class="ttname"><a href="wise__core_8c.html#a8b34c7cc63e8e68c0b61e7d4d8ecb7c3">WISE_SDK_VERSION_MAJOR</a></div><div class="ttdeci">#define WISE_SDK_VERSION_MAJOR</div><div class="ttdef"><b>Definition</b> <a href="#l00015">wise_core.c:15</a></div></div>
 <div class="ttc" id="awise__core_8c_html_a8c6360057d9eaee880348007d6aa1bb2"><div class="ttname"><a href="wise__core_8c.html#a8c6360057d9eaee880348007d6aa1bb2">WISE_SDK_VERSION_RELEASE</a></div><div class="ttdeci">#define WISE_SDK_VERSION_RELEASE</div><div class="ttdef"><b>Definition</b> <a href="#l00022">wise_core.c:22</a></div></div>
 <div class="ttc" id="awise__core_8c_html_ac0a45421b1ea88a028a82b3a3fc95310"><div class="ttname"><a href="wise__core_8c.html#ac0a45421b1ea88a028a82b3a3fc95310">_wise_sys_init</a></div><div class="ttdeci">void _wise_sys_init(void)</div><div class="ttdef"><b>Definition</b> <a href="wise__sys__api_8c_source.html#l00057">wise_sys_api.c:57</a></div></div>
 <div class="ttc" id="awise__core_8c_html_acf3c77ceaacb735621de13e91bbd3cb5"><div class="ttname"><a href="wise__core_8c.html#acf3c77ceaacb735621de13e91bbd3cb5">WISE_SDK_VERSION_BUILD</a></div><div class="ttdeci">#define WISE_SDK_VERSION_BUILD</div><div class="ttdef"><b>Definition</b> <a href="#l00029">wise_core.c:29</a></div></div>
 <div class="ttc" id="awise__core_8c_html_ae1bca386117dcfb2e03482488baa75f8"><div class="ttname"><a href="wise__core_8c.html#ae1bca386117dcfb2e03482488baa75f8">debugHardfault</a></div><div class="ttdeci">void debugHardfault(uint32_t *sp)</div></div>
-<div class="ttc" id="awise__core_8c_html_ae96080a04e97c0478af1f6288f01fa7c"><div class="ttname"><a href="wise__core_8c.html#ae96080a04e97c0478af1f6288f01fa7c">_core_xip_mode_config</a></div><div class="ttdeci">void _core_xip_mode_config()</div><div class="ttdef"><b>Definition</b> <a href="#l00172">wise_core.c:172</a></div></div>
+<div class="ttc" id="awise__core_8c_html_ae96080a04e97c0478af1f6288f01fa7c"><div class="ttname"><a href="wise__core_8c.html#ae96080a04e97c0478af1f6288f01fa7c">_core_xip_mode_config</a></div><div class="ttdeci">void _core_xip_mode_config()</div><div class="ttdef"><b>Definition</b> <a href="#l00211">wise_core.c:211</a></div></div>
 <div class="ttc" id="awise__core_8c_html_aeda6267751629d9225c087b6abcacbb6"><div class="ttname"><a href="wise__core_8c.html#aeda6267751629d9225c087b6abcacbb6">_flash_get_xip_cfg</a></div><div class="ttdeci">int32_t _flash_get_xip_cfg(uint8_t *mode, uint8_t *clk)</div><div class="ttdef"><b>Definition</b> <a href="wise__flash__api_8c_source.html#l00157">wise_flash_api.c:157</a></div></div>
 <div class="ttc" id="awise__core_8h_html"><div class="ttname"><a href="wise__core_8h.html">wise_core.h</a></div><div class="ttdoc">Core system API.</div></div>
 <div class="ttc" id="awise__flash__api_8h_html"><div class="ttname"><a href="wise__flash__api_8h.html">wise_flash_api.h</a></div><div class="ttdoc">Flash and OTP memory access APIs.</div></div>

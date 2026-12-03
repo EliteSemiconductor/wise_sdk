@@ -1,3 +1,6 @@
+#ifndef __MODEM_CONFIG_H
+#define __MODEM_CONFIG_H
+
 #include <stdint.h>
 #include <stddef.h>
 
@@ -14,14 +17,10 @@ typedef struct {
     size_t mod_count;
 } MODEM_CFG_GRP;
 
-typedef struct {
-    uint8_t wmbus_mode;
-    uint32_t data_rate;
-    MODIDX_CSR_CFG *modidx_cfgs;
-    size_t mod_count;
-} MODEM_CFG_GRP_WMBUS;
-
 extern MODEM_CFG_GRP modem_config_group_normal[7];
-extern MODEM_CFG_GRP_WMBUS modem_config_group_wmbus[6];
 extern const uint32_t bbp_basic_setting[8][2];
 extern const uint32_t bbp_gain_table[35][2];
+// RX LPF tables shared with other modem configs (e.g. modem_config_wmbus.c)
+extern const uint32_t rxlpf_h1_OSR8_S1010[][2];
+
+#endif /* __MODEM_CONFIG_H */

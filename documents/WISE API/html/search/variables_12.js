@@ -14,8 +14,12 @@ var searchData=
   ['total_5fpayload_5flen_11',['total_payload_len',['../struct_w_i_s_e___a_e_s___c_c_m___c_t_x___t.html#a686874c1993c93cfa5f9a6aeefe05f4c',1,'WISE_AES_CCM_CTX_T']]],
   ['trans_5fmode_12',['trans_mode',['../struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#a332f8b54436b1b755865ce6406d0b4f1',1,'WISE_SPI_XFER_MSG_T']]],
   ['trngbuffer_13',['trngBuffer',['../wise__trng__api_8c.html#ac328ca023951a3ee4f8c6d2ce5721aa9',1,'wise_trng_api.c']]],
-  ['tx_5fdata_5fbuff_14',['tx_data_buff',['../struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#a66925171b7fe431a2c365ea388d57614',1,'WISE_SPI_XFER_MSG_T']]],
-  ['tx_5funit_5fcount_15',['tx_unit_count',['../struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#a49b27690f35058e407a2e0594e57166b',1,'WISE_SPI_XFER_MSG_T']]],
-  ['txfifo_16',['txFifo',['../struct_s_t___w_i_s_e___u_a_r_t___c_t_r_l___t.html#a8e592644427ad26ed997ce195c8cbb10',1,'ST_WISE_UART_CTRL_T']]],
-  ['type_17',['type',['../struct_w_i_s_e___t_i_m_e_r___c_t_r_l___t.html#a7b72382c105492dc7667e88edc73f4e3',1,'WISE_TIMER_CTRL_T']]]
+  ['tx_5fch_5fbusy_14',['tx_ch_busy',['../struct_w_i_s_e___r_a_d_i_o___t_x___s_t_a_t_s___t.html#ace1fba9a7a362230598fd812bfcf52e4',1,'WISE_RADIO_TX_STATS_T']]],
+  ['tx_5fdata_5fbuff_15',['tx_data_buff',['../struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#a66925171b7fe431a2c365ea388d57614',1,'WISE_SPI_XFER_MSG_T']]],
+  ['tx_5ferr_16',['tx_err',['../struct_w_i_s_e___r_a_d_i_o___t_x___s_t_a_t_s___t.html#a090d22a2fc809206fbd20f774c524fa9',1,'WISE_RADIO_TX_STATS_T']]],
+  ['tx_5fno_5fack_17',['tx_no_ack',['../struct_w_i_s_e___r_a_d_i_o___t_x___s_t_a_t_s___t.html#a323d923a0d83d3830b5a374048a12930',1,'WISE_RADIO_TX_STATS_T']]],
+  ['tx_5fok_18',['tx_ok',['../struct_w_i_s_e___r_a_d_i_o___t_x___s_t_a_t_s___t.html#a8378f1e2d9f045328568d917a070bef2',1,'WISE_RADIO_TX_STATS_T']]],
+  ['tx_5funit_5fcount_19',['tx_unit_count',['../struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#a49b27690f35058e407a2e0594e57166b',1,'WISE_SPI_XFER_MSG_T']]],
+  ['txfifo_20',['txFifo',['../struct_s_t___w_i_s_e___u_a_r_t___c_t_r_l___t.html#a8e592644427ad26ed997ce195c8cbb10',1,'ST_WISE_UART_CTRL_T']]],
+  ['type_21',['type',['../struct_w_i_s_e___t_i_m_e_r___c_t_r_l___t.html#a7b72382c105492dc7667e88edc73f4e3',1,'WISE_TIMER_CTRL_T']]]
 ];

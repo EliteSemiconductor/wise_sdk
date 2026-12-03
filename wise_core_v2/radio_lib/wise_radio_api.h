@@ -366,13 +366,48 @@ typedef WISE_BUFFER_T WISE_RADIO_BUFFER_T;
  * Defines thresholds and timing parameters for CSMA/CA or LBT operation.
  */
 typedef struct {
-    WISE_CCA_T mode;   /**< CCA operating mode. */
-    uint8_t retry;     /**< Maximum number of CCA retries. */
-    int16_t threshold_dbm;  /**< CCA threshold, typically in RSSI units. */
-    uint16_t duration; /**< CCA sensing duration, in microseconds. */
-    uint16_t backoff;  /**< Backoff time between retries, in microseconds. */
-    uint16_t timeout;  /**< Total CCA timeout, in microseconds. */
+    WISE_CCA_T mode;        /**< CCA operating mode. */
+    uint8_t retry;          /**< CSMA retry number, 0~7. */
+    int16_t threshold_dbm;  /**< CCA RSSI threshold, in dBm. */
+    uint16_t backoff;       /**< Backoff time between retries, in microseconds. */
+    uint16_t timeout;       /**< Total CCA timeout, in microseconds. */
+    uint8_t csma_mode;      /**< CSMA mode, 0~1; 1 = TSCH mode. */
+    uint8_t min_be;         /**< Minimum backoff exponent, 0~15. */
+    uint8_t max_be;         /**< Maximum backoff exponent, 0~15. */
+    uint8_t cca_times;      /**< Number of CCA, 0~3; each CCA senses about 128 us. */
+    uint8_t seed;           /**< Backoff random seed, 0~15. */
+    uint16_t csma_time3;    /**< CSMA timer 3, 0~0xFFF. */
 } WISE_RADIO_CCA_T;
+
+/**
+ * @struct WISE_RADIO_TX_STATS_T
+ * @brief TX statistics counters.
+ *
+ * Each counter is increased once per finished transmission whose hardware
+ * status has the corresponding bit set, until ::wise_radio_clear_stats().
+ */
+typedef struct {
+    uint32_t tx_ok;              /**< Frames transmitted successfully. */
+    uint32_t tx_err;             /**< Transmissions failed. */
+    uint32_t tx_ch_busy;         /**< Transmissions blocked by a busy channel (CCA failed). */
+    uint32_t tx_no_ack;          /**< Transmissions without acknowledgement. */
+    uint32_t crc_standalone_err; /**< Standalone TX CRC errors. */
+} WISE_RADIO_TX_STATS_T;
+
+/**
+ * @struct WISE_RADIO_RX_STATS_T
+ * @brief RX statistics counters.
+ *
+ * Each counter is increased once per RX interrupt whose hardware status has
+ * the corresponding bit set for the current PHY mode (802.15.4,
+ * transparent/WMBUS or BLE), until ::wise_radio_clear_stats().
+ */
+typedef struct {
+    uint32_t rx_ok;   /**< Frames received OK. */
+    uint32_t crc_err; /**< Frames with CRC error. */
+    uint32_t fmt_err; /**< Frames with format error, 802.15.4 mode only. */
+    uint32_t fmt_rej; /**< Frames rejected by filtering, 802.15.4 mode only. */
+} WISE_RADIO_RX_STATS_T;
 
 /**
  * @struct WISE_RX_META_T
@@ -556,16 +591,70 @@ int8_t wise_radio_get_channel_freq(int8_t intf_idx, uint8_t ch_index, uint32_t *
 uint8_t wise_radio_get_channel_num(int8_t intf_idx);
 
 /**
- * @brief Configure CSMA/CA (or LBT) parameters for transmission.
+ * @brief Configure CSMA/CA (or LBT) parameters without changing the enable state.
  *
- * When enabled, transmissions will be governed by the specified CCA policy
- * before a frame is sent.
+ * Programs threshold_dbm, csma_mode, min_be, max_be, cca_times, seed, retry
+ * and csma_time3 used by CCA-gated transmissions; values outside their range
+ * are truncated to the register width. Fields not listed are ignored. Call
+ * ::wise_radio_get_csma_cfg() first to change only some of them, and
+ * ::wise_radio_tx_csma_en() to turn CCA on or off.
+ *
+ * @param[in] intf_idx Radio interface index.
+ * @param[in] csma_cfg Pointer to ::WISE_RADIO_CCA_T containing CCA parameters.
+ */
+void wise_radio_set_csma_cfg(int8_t intf_idx, WISE_RADIO_CCA_T *csma_cfg);
+
+/**
+ * @brief Read the current CSMA/CA (or LBT) parameters.
+ *
+ * Fills threshold_dbm, csma_mode, min_be, max_be, cca_times, seed, retry and
+ * csma_time3 from the radio; other fields are left unchanged.
+ *
+ * @param[in]     intf_idx Radio interface index.
+ * @param[in,out] csma_cfg Pointer to ::WISE_RADIO_CCA_T to receive the parameters.
+ */
+void wise_radio_get_csma_cfg(int8_t intf_idx, WISE_RADIO_CCA_T *csma_cfg);
+
+/**
+ * @brief Enable or disable CCA before transmission.
+ *
+ * Takes effect from the next transmission, using the parameters set by
+ * ::wise_radio_set_csma_cfg().
  *
  * @param[in] intf_idx Radio interface index.
  * @param[in] enable   Non-zero to enable CCA; zero to disable.
- * @param[in] csma_cfg Pointer to ::WISE_RADIO_CCA_T containing CCA parameters.
  */
-void wise_radio_set_tx_csma(int8_t intf_idx, uint8_t enable, WISE_RADIO_CCA_T *csma_cfg);
+void wise_radio_tx_csma_en(int8_t intf_idx, uint8_t enable);
+
+/**
+ * @brief Read the TX statistics counters.
+ *
+ * For example, tx_ch_busy counts CCA-gated transmissions blocked by a busy
+ * channel. Counters keep running across radio re-init.
+ *
+ * @param[in]  intf_idx Radio interface index.
+ * @param[out] tx_stats Pointer to ::WISE_RADIO_TX_STATS_T to receive the counters.
+ */
+void wise_radio_get_tx_stats(int8_t intf_idx, WISE_RADIO_TX_STATS_T *tx_stats);
+
+/**
+ * @brief Read the RX statistics counters.
+ *
+ * 802.15.4 counts rx_ok, crc_err, fmt_err and fmt_rej; transparent, WMBUS
+ * and BLE count rx_ok and crc_err. Counters keep running across radio
+ * re-init.
+ *
+ * @param[in]  intf_idx Radio interface index.
+ * @param[out] rx_stats Pointer to ::WISE_RADIO_RX_STATS_T to receive the counters.
+ */
+void wise_radio_get_rx_stats(int8_t intf_idx, WISE_RADIO_RX_STATS_T *rx_stats);
+
+/**
+ * @brief Clear all TX and RX statistics counters.
+ *
+ * @param[in] intf_idx Radio interface index.
+ */
+void wise_radio_clear_stats(int8_t intf_idx);
 
 /**
  * @brief Configure the TX core I/O mode.
@@ -821,9 +910,6 @@ void wise_radio_enable_prbs9(int8_t intf_idx, uint8_t ch_index, uint8_t enable);
 void wise_radio_enable_repeat_mode(uint32_t rpt_len, bool enable);
 
 void wise_radio_enable_modem_clk(uint8_t enable);
-
-void wise_radio_chsd_init(void);
-
 /** @} */ /* end of WISE_Radio_APIs group */
 
 #endif /* __WSIE_RADIO_API_H_ */

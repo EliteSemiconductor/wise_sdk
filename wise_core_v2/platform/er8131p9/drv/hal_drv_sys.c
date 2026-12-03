@@ -282,13 +282,25 @@ void hal_drv_sys_tick_delay_us(uint32_t us)
 
 void hal_drv_cpu_tick_delay_us(uint32_t us)
 {
-    uint32_t ticks   = HAL_US_TO_CLK(us);
+    uint32_t ticks      = HAL_US_TO_CLK(us);
+    uint32_t saved_ctrl = SysTick->CTRL;
+    uint32_t saved_load = SysTick->LOAD;
+    uint32_t period;
     uint32_t prev, current, elapsed = 0;
+    /* SysTick may already run on the CPU clock as the OS tick (FreeRTOS). Then
+     * only read it and leave it alone: reprogramming or stopping it would stop
+     * the OS tick. Its counter wraps every LOAD + 1 clocks. */
+    uint8_t shared = ((saved_ctrl & SysTick_CTRL_ENABLE_Msk) && (saved_ctrl & SysTick_CTRL_CLKSOURCE_Msk) && saved_load != 0);
 
-    /* Configure SysTick: CPU clock source, no interrupt, enable */
-    SysTick->LOAD = 0xFFFFFF;
-    SysTick->VAL  = 0;                                                           /* clear & reset counter */
-    SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_ENABLE_Msk;
+    if (shared) {
+        period = saved_load + 1;
+    } else {
+        /* Configure SysTick: CPU clock source, no interrupt, enable */
+        SysTick->LOAD = 0xFFFFFF;
+        SysTick->VAL  = 0;                                                       /* clear & reset counter */
+        SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_ENABLE_Msk;
+        period        = 0x1000000;
+    }
 
     prev = SysTick->VAL;
 
@@ -297,12 +309,18 @@ void hal_drv_cpu_tick_delay_us(uint32_t us)
         if (current < prev) {
             elapsed += prev - current;                                           /* normal decrement */
         } else if (current > prev) {
-            elapsed += prev + (0xFFFFFF - current + 1);                          /* wrap-around */
+            elapsed += prev + (period - current);                                /* wrap-around */
         }
         prev = current;
     }
 
-    SysTick->CTRL = 0;                                                           /* disable SysTick */
+    if (!shared) {
+        /* Put back what was there before (normally: stopped). */
+        SysTick->CTRL = 0;
+        SysTick->LOAD = saved_load;
+        SysTick->VAL  = 0;
+        SysTick->CTRL = saved_ctrl;
+    }
 }
 
 int8_t hal_drv_sys_internal_16kosc_calibration(const DRV_SCLK16K_PARAM_T *p)
@@ -364,6 +382,14 @@ int8_t hal_drv_sys_internal_32kosc_calibration(const DRV_SCLK32K_PARAM_T *p)
     return HAL_ERR;
 }
 
+bool hal_drv_sys_is_ext32k_active(void)
+{
+    /* Check both sleep/shutdown selectors and crystal power. A selector alone
+       can still indicate EXT32K after LFOSC has been disabled. */
+    return ((REG_R32(PCRMU_CLK_SRC_32K_REG_ADDR) & PCRMU_CLK_SRC_32K16K_MASK) == 0) &&
+           ((REG_R32(EXTPMU_EXT_PMU_CFG_REG_ADDR) & EXTPMU_PMU_CLK_SRC_MASK) == 0) && ((REG_R32(ANA_XO_CONFIG_2_ADDR) & ANA_LV_LPXTAL_PD_MASK) == 0);
+}
+
 void hal_drv_sys_switch_sclk_src(uint8_t sclk_idx)
 {
     //set sleep source
@@ -378,17 +404,30 @@ void hal_drv_sys_ext32k_workaround(void)
 }
 
 #ifdef CHIP_TICK_TIMER_CHANNEL
-void hal_drv_sys_tick_init()
+/* The system tick is a GPTMR channel counting DOWN over the full 32-bit range;
+   the tick value handed out is ~VALUE so that it counts up and wraps at 2^32,
+   which is what the uint32 time_diff() arithmetic everywhere assumes. The
+   period is set as a raw counter (not via the us-based config, whose
+   0xffffffff * clk_per_us overflows to 2^32 - 40). */
+static void _sys_tick_setup(uint32_t value)
 {
     uint32_t tickTmrModule = (GPTMR0_MODULE << (CHIP_TICK_TIMER_CHANNEL));
-    
+
     hal_drv_pmu_module_clk_enable(tickTmrModule);
-    hal_drv_gptmr_config(CHIP_TICK_TIMER_CHANNEL,
+    hal_drv_gptmr_config_counter(CHIP_TICK_TIMER_CHANNEL,
                             TIMER_PERIODIC,
                             0,
-                            0,
+                            0xffffffff,
                             0xffffffff);
+    hal_drv_gptmr_set_value(CHIP_TICK_TIMER_CHANNEL, value);
     hal_drv_gptmr_start(CHIP_TICK_TIMER_CHANNEL);
+    /* written again in case enabling the timer reloads VALUE from RELOAD */
+    hal_drv_gptmr_set_value(CHIP_TICK_TIMER_CHANNEL, value);
+}
+
+void hal_drv_sys_tick_init()
+{
+    _sys_tick_setup(0xffffffff);
 }
 
 uint32_t hal_drv_sys_tick_get_counter()
@@ -396,17 +435,13 @@ uint32_t hal_drv_sys_tick_get_counter()
     return (~(hal_drv_gptmr_get_cnt(CHIP_TICK_TIMER_CHANNEL)));
 }
 
+/* counterVal is in tick space (the inverted reading), so the hardware VALUE
+   to continue from is its complement. Loading it as RELOAD/VALUE directly, as
+   this used to do, both jumped the tick to 2^32 - old - elapsed and changed
+   the wrap period to counterVal. */
 void hal_drv_sys_tick_restore(uint32_t counterVal)
 {
-    uint32_t tickTmrModule = (GPTMR0_MODULE << (CHIP_TICK_TIMER_CHANNEL));
-    
-    hal_drv_pmu_module_clk_enable(tickTmrModule);
-    hal_drv_gptmr_config_counter(CHIP_TICK_TIMER_CHANNEL,
-                            TIMER_PERIODIC,
-                            0,
-                            counterVal,
-                            0xffffffff);
-    hal_drv_gptmr_start(CHIP_TICK_TIMER_CHANNEL);
+    _sys_tick_setup(~counterVal);
 }
 
 #else
@@ -488,6 +523,52 @@ void hal_drv_asaradc_basic_config(bool fetch_mode, uint8_t timer_mode1, uint8_t 
 void hal_drv_asaradc_enable_digital_average_filter(bool enable, uint8_t shift_n)
 {
     ana_asaradc_daf_mode_er8130(enable, shift_n);
+}
+
+void hal_drv_asaradc_get_digital_average_filter(bool *enable, uint8_t *shift_n)
+{
+    uint32_t reg = REG_R32(ANA_ASARADC_CONFIG_1_ADDR);
+
+    if (enable != NULL) {
+        *enable = ((reg & ANA_ASARADC_DAF_EN_MASK) != 0);
+    }
+    if (shift_n != NULL) {
+        *shift_n = (uint8_t)((reg & ANA_ASARADC_DAF_AVG_SHIFT_N_MASK) >> ANA_ASARADC_DAF_AVG_SHIFT_N_POS);
+    }
+}
+
+/* ASARADC_CONFIG_12: DAF_MODE [1:0], DAF_AUTOEN_MODE [2]. */
+void hal_drv_asaradc_set_daf_mode(uint8_t daf_mode, bool autoen)
+{
+    uint32_t reg = REG_R32(ANA_ASARADC_CONFIG_12_ADDR);
+
+    reg &= ~(ANA_ASARADC_DAF_MODE_MASK | ANA_ASARADC_DAF_AUTOEN_MODE_MASK);
+    reg |= (((uint32_t)daf_mode << ANA_ASARADC_DAF_MODE_POS) & ANA_ASARADC_DAF_MODE_MASK);
+    if (autoen) {
+        reg |= ANA_ASARADC_DAF_AUTOEN_MODE_MASK;
+    }
+    REG_W32(ANA_ASARADC_CONFIG_12_ADDR, reg);
+}
+
+uint32_t hal_drv_asaradc_get_daf_mode_cfg(void)
+{
+    return REG_R32(ANA_ASARADC_CONFIG_12_ADDR);
+}
+
+void hal_drv_asaradc_set_daf_mode_cfg(uint32_t cfg)
+{
+    REG_W32(ANA_ASARADC_CONFIG_12_ADDR, cfg);
+}
+
+/* ASARADC_CONFIG_17: FETCH_MODE [0], TIMER_MODE_1 [2:1], TIMER_MODE_2 [4:3]; read / written as a whole for restore. */
+uint32_t hal_drv_asaradc_get_basic_config_reg(void)
+{
+    return REG_R32(ANA_ASARADC_CONFIG_17_ADDR);
+}
+
+void hal_drv_asaradc_set_basic_config_reg(uint32_t cfg)
+{
+    REG_W32(ANA_ASARADC_CONFIG_17_ADDR, cfg);
 }
 
 void hal_drv_asaradc_set_vin_sel(uint8_t vin_sel)

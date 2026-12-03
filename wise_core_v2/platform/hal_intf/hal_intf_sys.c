@@ -79,9 +79,28 @@ void *hal_intf_sys_get_sclk_cfg(uint8_t osc_idx, uint8_t work_mode)
 
 #endif //CHIP_HAS_LFOSC
 
+bool hal_intf_sys_is_ext32k_active(void)
+{
+#ifdef CHIP_LFOSC_HAS_EXT32K_STATE
+    return hal_drv_sys_is_ext32k_active();
+#else
+    return false;
+#endif
+}
+
 void hal_intf_sys_switch_sclk_src(uint8_t sclk_idx)
 {
-    hal_drv_sys_switch_sclk_src(sclk_idx);
+    if ((sclk_idx != SYS_LFOSC_CLK_SRC_EXTERNAL_32K) || !hal_intf_sys_is_ext32k_active()) {
+        hal_drv_sys_switch_sclk_src(sclk_idx);
+    }
+
+#ifdef CHIP_HAS_LFOSC
+    /* Honor the app's workaround setting even when reusing the bootloader's
+       EXT32K, since calibration can now return without touching hardware. */
+    if ((sclk_idx == SYS_LFOSC_CLK_SRC_EXTERNAL_32K) && _ext32k_lp_workaround_en) {
+        hal_intf_sys_ext32k_workaround();
+    }
+#endif
 }
 
 int8_t hal_intf_sys_exec_internal_sclk_calibration(const HAL_INTERNAL_SCLK_CFG_T *cfg)
@@ -125,9 +144,6 @@ int8_t hal_intf_sys_exec_internal_sclk_calibration(const HAL_INTERNAL_SCLK_CFG_T
         }
         case SYS_LFOSC_CLK_SRC_EXTERNAL_32K:
             hal_intf_sys_switch_sclk_src(cfg->sclk_sel);
-            if (_ext32k_lp_workaround_en) {
-                hal_intf_sys_ext32k_workaround();
-            }
         	return HAL_NO_ERR;
         default:
         	return HAL_ERR;
@@ -318,6 +334,53 @@ void hal_intf_asaradc_config(bool vref, bool fetch_mode, uint8_t timer_mode1, ui
     hal_drv_asaradc_basic_config(fetch_mode, timer_mode1, timer_mode2);
     hal_drv_asaradc_enable_digital_average_filter(daf_enable, daf_shift_n);
 }
+
+void hal_intf_asaradc_set_vref_scaler(bool vref, bool scaler_en, uint8_t scaler_lv)
+{
+    hal_drv_asaradc_verf_config(vref, scaler_en, scaler_lv);
+}
+
+#ifdef CHIP_ADC_HAS_DAF_CTRL
+void hal_intf_asaradc_set_daf(bool enable, uint8_t shift_n)
+{
+    hal_drv_asaradc_enable_digital_average_filter(enable, shift_n);
+}
+
+void hal_intf_asaradc_get_daf(bool *enable, uint8_t *shift_n)
+{
+    hal_drv_asaradc_get_digital_average_filter(enable, shift_n);
+}
+
+void hal_intf_asaradc_set_daf_mode(uint8_t daf_mode, bool autoen)
+{
+    hal_drv_asaradc_set_daf_mode(daf_mode, autoen);
+}
+
+uint32_t hal_intf_asaradc_get_daf_mode_cfg(void)
+{
+    return hal_drv_asaradc_get_daf_mode_cfg();
+}
+
+void hal_intf_asaradc_set_daf_mode_cfg(uint32_t cfg)
+{
+    hal_drv_asaradc_set_daf_mode_cfg(cfg);
+}
+
+void hal_intf_asaradc_set_basic(bool fetch_mode, uint8_t timer_mode1, uint8_t timer_mode2)
+{
+    hal_drv_asaradc_basic_config(fetch_mode, timer_mode1, timer_mode2);
+}
+
+uint32_t hal_intf_asaradc_get_basic_cfg(void)
+{
+    return hal_drv_asaradc_get_basic_config_reg();
+}
+
+void hal_intf_asaradc_set_basic_cfg(uint32_t cfg)
+{
+    hal_drv_asaradc_set_basic_config_reg(cfg);
+}
+#endif
 
 void hal_intf_asaradc_set_vin_sel(uint8_t vin_sel)
 {

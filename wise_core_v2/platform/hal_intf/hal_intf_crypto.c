@@ -49,6 +49,11 @@ uint32_t hal_intf_aes_ccm_decryption_result(void)
     return hal_drv_aes_ccm_decryption_result();
 }
 
+void hal_intf_aes_clear_status(void)
+{
+    hal_drv_aes_clear_status();
+}
+
 void hal_intf_aes_wait_finished(void)
 {
     hal_drv_aes_wait_finished();

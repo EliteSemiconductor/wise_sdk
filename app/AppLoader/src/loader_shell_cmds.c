@@ -154,15 +154,46 @@ int FileSystemCommandHandler(int argc, char **argv)
 }
 #endif
 
+#if (MIDDLEWARE_WISE_FLASH_FILESYSTEM == 0)
+/* End of the APP area: the last two sectors (file system header, patch area) stay free. */
+static uint32_t _appFlashEnd(void)
+{
+    WISE_FLASH_INFO_T flashInfo = {0};
+
+    wise_flash_get_info(&flashInfo);
+    return flashInfo.flashSize - 2 * flashInfo.minEraseSize;
+}
+
+/* CRC of what is now in flash, computed like the kermit receiver computes it. */
+static uint16_t _flashCrc(uint32_t addr, uint32_t len)
+{
+    uint16_t crc = 0xFFFF;
+
+    while (len) {
+        uint32_t readLen = len > LOADER_CMD_BUFFER_LEN ? LOADER_CMD_BUFFER_LEN : len;
+
+        wise_flash_read(addr, &cmdTmpBuf[0], readLen);
+        crc   = crc16_kermit(&cmdTmpBuf[0], readLen, crc);
+        addr += readLen;
+        len  -= readLen;
+    }
+
+    return crc;
+}
+#endif
 
 int KermitCommandhandler(int argc, char **argv)
 {
-    uint32_t rxDataLen = 0;
-    uint16_t rxDataCrc = 0;
-    uint32_t param     = 0;
-    uint8_t target     = E_KERMIT_TARGET_FS;
+    uint32_t rxDataLen   = 0;
+    uint16_t rxDataCrc   = 0;
+    uint32_t param       = 0;
+    uint8_t target       = E_KERMIT_TARGET_FS;
     uint32_t kermitParam = 0;
-    
+
+    if (argc < 2) {
+        goto help;
+    }
+
     if (0 == strcmp(argv[1], "fs")) {
         target = E_KERMIT_TARGET_FS;
     } else if (0 == strcmp(argv[1], "flash")) {
@@ -173,89 +204,101 @@ int KermitCommandhandler(int argc, char **argv)
         goto help;
     }
 
-    param = strtoul(argv[2], NULL, 16);
+    if (argc >= 3) {
+        param = strtoul(argv[2], NULL, 16);
+    }
 
-    switch (target) 
-    {
-        case E_KERMIT_TARGET_FS: 
-        {
+    switch (target) {
+    case E_KERMIT_TARGET_FS: {
 #if MIDDLEWARE_WISE_FLASH_FILESYSTEM
-            WISE_FS_INFO_T fsInfo;
+        WISE_FS_INFO_T fsInfo;
 
-            wise_fs_get_fs_info(&fsInfo);
-            if ((fsInfo.storageSize == 0) || (fsInfo.eraseSize == 0)) {
-                shell_output("Invalid flash info\n");
-                goto finish;
-            }
-
-            if ((param >= 0) && (param < fsInfo.parNum)) 
-            {
-                if (param == 0) 
-                {
-                    shell_output("AppLoader cannot be updapted\n");
-                    goto finish;
-                }
-            } 
-            else 
-            {
-                shell_output("Invalid parition index\n");
-                goto finish;
-            }
-
-            kermitParam = param;
-#else
-            shell_output("File system module not enabled\n");
-#endif
+        if (argc < 3) {
+            goto help;
         }
-        break;
 
-        case E_KERMIT_TARGET_FLASH: 
-        {
-            /*
-            WISE_FLASH_INFO_T flashInfo;
-
-            wise_flash_get_info(&flashInfo);
-
-            if (param >= flashInfo.flashSize) {
-                shell_output("out of flash range\n");
-                goto help;
-            }
-            */
-            shell_output("Kermit loading address - 0x%08x\n", APP_BOOT_ADDR);
-            kermitParam = APP_BOOT_ADDR;
-        } 
-        break;
-
-        case E_KERMIT_TARGET_RAM:
-        defualt:
+        wise_fs_get_fs_info(&fsInfo);
+        if ((fsInfo.storageSize == 0) || (fsInfo.eraseSize == 0)) {
+            shell_output("Invalid flash info\n");
             goto finish;
-            break;
+        }
+
+        if ((param >= 0) && (param < fsInfo.parNum)) {
+            if (param == 0) {
+                shell_output("AppLoader cannot be updapted\n");
+                goto finish;
+            }
+        } else {
+            shell_output("Invalid parition index\n");
+            goto finish;
+        }
+
+        kermitParam = param;
+#else
+        shell_output("File system module not enabled, use: kermit flash\n");
+        goto finish;
+#endif
+    } break;
+
+    case E_KERMIT_TARGET_FLASH: {
+#if MIDDLEWARE_WISE_FLASH_FILESYSTEM
+        /* APP_BOOT_ADDR lies inside this loader when the file system is used */
+        shell_output("Not supported with the file system, use: kermit fs [partition]\n");
+        goto finish;
+#else
+        if ((argc >= 3) && (param != APP_BOOT_ADDR)) {
+            shell_output("Address 0x%08lx ignored\n", param);
+        }
+        shell_output("Kermit loading address - 0x%08x\n", APP_BOOT_ADDR);
+        kermitParam = APP_BOOT_ADDR;
+#endif
+    } break;
+
+    default:
+        shell_output("RAM target not supported\n");
+        goto finish;
+        break;
     }
 
-    if (WISE_SUCCESS == wise_kermit_init(target, kermitParam, STDIO_UART_PORT)) {
-        shell_output("Start kermit receiver\n");
-        wise_kermit_load(&rxDataLen, &rxDataCrc);
+    if (WISE_SUCCESS != wise_kermit_init(target, kermitParam, STDIO_UART_PORT)) {
+        shell_output("Failed to start kermit\n");
+        goto finish;
+    }
+
+#if (MIDDLEWARE_WISE_FLASH_FILESYSTEM == 0)
+    wise_kermit_set_flash_limit(_appFlashEnd());
+#endif
+
+    shell_output("Start kermit receiver\n");
+    if (WISE_SUCCESS != wise_kermit_load(&rxDataLen, &rxDataCrc)) {
+        shell_output("Failed to receive the image\n");
+        goto finish;
+    }
 
 #if MIDDLEWARE_WISE_FLASH_FILESYSTEM
-        if (target == E_KERMIT_TARGET_FS) {
-            if (WISE_SUCCESS ==
-                wise_fs_par_update_info(param, rxDataLen, rxDataCrc)) {
-                shell_output("partition %d update finished\n", param);
-            } else {
-                shell_output("CRC error\n");
-            }
-        }
-#endif
+    if (WISE_SUCCESS == wise_fs_par_update_info(param, rxDataLen, rxDataCrc)) {
+        shell_output("partition %d update finished\n", param);
     } else {
-        shell_output("Failed to start kermit\n");
+        shell_output("CRC error\n");
     }
+#else
+    if (_flashCrc(APP_BOOT_ADDR, rxDataLen) == rxDataCrc) {
+        shell_output("flash update finished, %lu bytes\n", rxDataLen);
+    } else {
+        shell_output("CRC error\n");
+    }
+#endif
 
 finish:
     return SHLCMD_HIST | SHLCMD_DONE;
 
 help:
     shell_output(INVALID_PARAM_MESSAGE);
-    shell_output("  kermit [fs/flash/ram] [partition/flashAddr/ramAddr]\n");
+#if MIDDLEWARE_WISE_FLASH_FILESYSTEM
+    shell_output("  kermit fs [partition]\n");
+#else
+    shell_output("  kermit flash\n");
+#endif
     return SHLCMD_HIST | SHLCMD_DONE;
 }
 

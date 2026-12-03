@@ -22,5 +22,7 @@ var group___w_i_s_e___c_o_r_e___a_p_i =
     [ "WISE Utility APIs", "group___w_i_s_e___u_t_i_l.html", "group___w_i_s_e___u_t_i_l" ],
     [ "WISE FIFO APIs", "group___w_i_s_e___f_i_f_o.html", "group___w_i_s_e___f_i_f_o" ],
     [ "WISE Radio APIs", "group___w_i_s_e___radio___a_p_is.html", "group___w_i_s_e___radio___a_p_is" ],
-    [ "WISE Radio WMbus APIs", "group___w_i_s_e___r_a_d_i_o___w_m_b_u_s___a_p_is.html", "group___w_i_s_e___r_a_d_i_o___w_m_b_u_s___a_p_is" ]
+    [ "WISE Radio WMbus APIs", "group___w_i_s_e___r_a_d_i_o___w_m_b_u_s___a_p_is.html", "group___w_i_s_e___r_a_d_i_o___w_m_b_u_s___a_p_is" ],
+    [ "WISE Radio IEEE 802.15.4 APIs", "group___w_i_s_e___r_a_d_i_o__802154___a_p_is.html", "group___w_i_s_e___r_a_d_i_o__802154___a_p_is" ],
+    [ "wise_radio_802154_api.h", "wise__radio__802154__api_8h.html", null ]
 ];

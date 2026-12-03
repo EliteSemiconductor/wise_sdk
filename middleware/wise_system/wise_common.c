@@ -57,10 +57,6 @@ typedef struct {
 #endif
 } ST_WISE_TASK_T;
 
-typedef struct {
-    E_PWR_MODE_EN_T pmEnable;
-    uint8_t awakeCount;
-} ST_WISE_PWR_CTRL_T;
 
 typedef struct {
     uint8_t uartIntf;
@@ -73,7 +69,6 @@ typedef struct {
 
 static uint32_t rebootAfterMs   = 0;
 static uint32_t rebootTimeStart = 0;
-// static ST_WISE_PWR_CTRL_T pwrCtrl;
 
 static ST_WISE_TASK_T taskBank[WISE_MAX_TASK_NUM];
 
@@ -113,9 +108,23 @@ uint8_t uartTxBuffer2[ES_UART2_TX_BUF_SIZE];
 #define uartTxBuffer2 NULL
 #endif
 
+/* An enabled UART with a TX buffer (ES_UART<n>_TX_BUF_SIZE != 0): the main loop also sends
+ * from it (wise_uart_proc). Without one, TX is blocking and there is nothing to send. */
+#if (defined(ES_COMP_ENABLE_UART_0) && (ES_COMP_ENABLE_UART_0 == ENABLE) && (ES_UART0_TX_BUF_SIZE != 0))
+#define UART_TX_BUFFERED 1
+#endif
+#if (defined(ES_COMP_ENABLE_UART_1) && (ES_COMP_ENABLE_UART_1 == ENABLE) && (ES_UART1_TX_BUF_SIZE != 0))
+#define UART_TX_BUFFERED 1
+#endif
+#if (defined(ES_COMP_ENABLE_UART_2) && (ES_COMP_ENABLE_UART_2 == ENABLE) && (ES_UART2_TX_BUF_SIZE != 0))
+#define UART_TX_BUFFERED 1
+#endif
+
 static void _platform_init();
 static void _peripheral_init();
 static void _peripheral_restore();
+static uint32_t _crc32c(uint32_t poly, uint32_t crc, const uint8_t *buf, size_t len);
+static void _derive_chip_unique(void);
 static void _soft_init();
 static void _hal_proc();
 static void _soft_proc();
@@ -125,6 +134,7 @@ void _wise_uart_dispatch_task();
 extern void _wise_process_event();
 extern uint8_t _wise_get_evt_num();
 extern void _wise_schlr_proc();
+extern uint32_t _wise_schlr_next_event_ms(void);
 extern void retarget_set_port(int uartPort);
 
 /* ------------------------------------------------------------------------- */
@@ -138,6 +148,28 @@ extern void retarget_set_port(int uartPort);
 
 static WISE_BOOT_FAULT_T bootFault[WISE_BOOT_FAULT_MAX];
 static uint32_t          bootFaultNum;
+
+/* _platform_init() steps: one bit per step, set when the step fails.
+   _platform_init() turns the bits into boot fault records at its end;
+   wise_init() prints them once UART is up. */
+#define BOOT_FAIL_CORE_INIT        (1UL << 0)
+#define BOOT_FAIL_LFOSC_SRC_CONFIG (1UL << 1)
+#define BOOT_FAIL_LFOSC_CALIB      (1UL << 2)
+#define BOOT_FAIL_WUTMR_INIT       (1UL << 3)
+#define BOOT_FAIL_TICK_INIT        (1UL << 4)
+
+typedef struct {
+    uint32_t    mask;
+    const char *stage;
+} BOOT_FAIL_STAGE_T;
+
+static const BOOT_FAIL_STAGE_T bootFailStage[] = {
+    {BOOT_FAIL_CORE_INIT,        "wise_core_init"},
+    {BOOT_FAIL_LFOSC_SRC_CONFIG, "lfosc_clk_src_config"},
+    {BOOT_FAIL_LFOSC_CALIB,      "lfosc_clk_calibration"},
+    {BOOT_FAIL_WUTMR_INIT,       "wutmr_init"},
+    {BOOT_FAIL_TICK_INIT,        "tick_init"},
+};
 
 void wise_boot_fault_record(const char *stage, int32_t status)
 {
@@ -169,6 +201,56 @@ int32_t wise_boot_fault_get(uint32_t idx, WISE_BOOT_FAULT_T *fault)
 
     return WISE_SUCCESS;
 }
+
+/* Turn the _platform_init() fail bits into boot fault records. */
+static void _record_boot_fail_mask(uint32_t fail_mask)
+{
+    uint32_t i;
+
+    for (i = 0; i < (sizeof(bootFailStage) / sizeof(bootFailStage[0])); i++) {
+        if ((fail_mask & bootFailStage[i].mask) != 0U) {
+            wise_boot_fault_record(bootFailStage[i].stage, WISE_FAIL);
+        }
+    }
+}
+
+/* Reported instead of print_info() when something failed before UART existed.
+   The system is kept alive rather than halted: UART and the shell are up by
+   this point, so staying in a degraded mode is what makes the failure visible
+   and diagnosable at all. */
+static void _show_init_fault(void)
+{
+    WISE_BOOT_FAULT_T fault;
+    uint32_t total = wise_boot_fault_count();
+    uint32_t shown = (total > WISE_BOOT_FAULT_MAX) ? WISE_BOOT_FAULT_MAX : total;
+    uint32_t i;
+
+    printf("\n");
+    printf("\n");
+    printf("========================================\n");
+    printf("DEGRADED MODE - %lu boot fault(s)\n", (unsigned long)total);
+    printf("Built@ %s %s\n", __DATE__, __TIME__);
+    printf("Platform: %s CHIP_ID=%08lx expected=%08x\n",
+           CHIP_SOC_UNIQUE, wise_sys_get_chip_id(), (unsigned int)ESMT_SOC_CHIP_ID);
+
+    for (i = 0; i < shown; i++) {
+        if (WISE_SUCCESS == wise_boot_fault_get(i, &fault)) {
+            printf("  [%lu] %-24s status=%ld\n",
+                   (unsigned long)i, fault.stage, (long)fault.status);
+        }
+    }
+
+    if (total > shown) {
+        printf("  ... %lu more not retained\n", (unsigned long)(total - shown));
+    }
+
+    printf("Peripherals are not fully initialised.\n");
+    printf("Shell is available for diagnosis.\n");
+    printf("========================================\n");
+
+    fflush(stdout);
+}
+
 
 static ST_UART_PRE_CONF_T uartCfg[] = {
 #if (defined(ES_COMP_ENABLE_UART_0) && (ES_COMP_ENABLE_UART_0 == ENABLE))
@@ -256,6 +338,7 @@ static const WISE_SYS_BOARD_PROPERTY_T boardProperty = {.tcxo_output_en       = 
 
 static void _platform_init()
 {
+    uint32_t boot_fail_mask = 0;
     WISE_LFOSC_SRC_T oscCfg = {
         .clk_src          = ES_DEVICE_LFOSC_SELECT,
         .mode.mode_select = ES_DEVICE_LFOSC_OPTION,
@@ -265,15 +348,25 @@ static void _platform_init()
     /* Deliberately no halt here: UART is not up until _peripheral_init(), so
        stopping at this point would produce no output at all. Record the fault
        and keep going - bringing UART up is what makes it reportable. */
-    wise_boot_fault_record("wise_core_init", wise_core_init());
+    if (wise_core_init() != WISE_SUCCESS) {
+        boot_fail_mask |= BOOT_FAIL_CORE_INIT;
+    }
 
     wise_sys_set_board_property(&boardProperty);
 
 #ifdef TARGET_APP
-    wise_boot_fault_record("lfosc_clk_src_config",  wise_sys_lfosc_clk_src_config(oscCfg));
-    wise_boot_fault_record("lfosc_clk_calibration", wise_sys_lfosc_clk_calibration());
-    wise_boot_fault_record("wutmr_init", wise_wutmr_init());
-    
+    if (wise_sys_lfosc_clk_src_config(oscCfg) != WISE_SUCCESS) {
+        boot_fail_mask |= BOOT_FAIL_LFOSC_SRC_CONFIG;
+    }
+
+    if (wise_sys_lfosc_clk_calibration() != WISE_SUCCESS) {
+        boot_fail_mask |= BOOT_FAIL_LFOSC_CALIB;
+    }
+
+    if (wise_wutmr_init() != WISE_SUCCESS) {
+        boot_fail_mask |= BOOT_FAIL_WUTMR_INIT;
+    }
+
     wise_wutmr_enable();
 
     wise_sys_init_dma_channel(dma_channel_map);
@@ -282,7 +375,11 @@ static void _platform_init()
 #endif
 
     wise_gpio_init();
-    wise_boot_fault_record("tick_init", wise_tick_init());
+
+    if (wise_tick_init() != WISE_SUCCESS) {
+        boot_fail_mask |= BOOT_FAIL_TICK_INIT;
+    }
+
     wise_flash_init();
     wise_efuse_init();
 
@@ -295,6 +392,8 @@ static void _platform_init()
 #endif
 
     wise_nfc_switch_pwr_src(NFC_PWR_MODE_PASSIVE); //for power consumption, initially set NFC power source to passive mode
+
+    _record_boot_fail_mask(boot_fail_mask);
 }
 
 static void _peripheral_init()
@@ -335,15 +434,48 @@ static void _peripheral_init()
 #endif
 }
 
+/* Operation mode re-applied to each uartCfg[] entry after a sleep; set with
+   wise_uart_set_restore_mode(), both directions on until then. */
+static uint8_t uartRestoreMode[sizeof(uartCfg) / sizeof(ST_UART_PRE_CONF_T) + 1];
+static uint8_t uartRestoreModeInit = 0;
+
+static void _uart_restore_mode_init(void)
+{
+    int i;
+    int cfgNum = sizeof(uartCfg) / sizeof(ST_UART_PRE_CONF_T);
+
+    if (uartRestoreModeInit) {
+        return;
+    }
+    for (i = 0; i < cfgNum; i++) {
+        uartRestoreMode[i] = WISE_UART_FLAG_RX | WISE_UART_FLAG_TX;
+    }
+    uartRestoreModeInit = 1;
+}
+
+void wise_uart_set_restore_mode(uint8_t uartIntf, uint8_t opMode)
+{
+    int i;
+    int cfgNum = sizeof(uartCfg) / sizeof(ST_UART_PRE_CONF_T);
+
+    _uart_restore_mode_init();
+    for (i = 0; i < cfgNum; i++) {
+        if (uartCfg[i].uartIntf == uartIntf) {
+            uartRestoreMode[i] = opMode;
+        }
+    }
+}
+
 static void _peripheral_restore()
 {
     int i;
     int cfgNum = 0;
 
+    _uart_restore_mode_init();
     cfgNum = sizeof(uartCfg) / sizeof(ST_UART_PRE_CONF_T);
     for (i = 0; i < cfgNum; i++) {
         wise_uart_config(uartCfg[i].uartIntf, &uartCfg[i].config);
-        wise_uart_enable(uartCfg[i].uartIntf, WISE_UART_FLAG_RX | WISE_UART_FLAG_TX);
+        wise_uart_enable(uartCfg[i].uartIntf, uartRestoreMode[i]);
         wise_uart_enable_interrupt(uartCfg[i].uartIntf);
     }
 
@@ -405,9 +537,80 @@ static int32_t _ctrl_pkt_output(uint8_t *buffer, int len)
 
 #endif //(MIDDLEWARE_WISE_SHELL|| MIDDLEWARE_WISE_SHELL_V2 || MIDDLEWARE_WISE_CTRL_CMD)
 
+/* ------------------------------------------------------------------------- */
+/*                              device address                               */
+/*                                                                           */
+/* The flash UID is folded into two CRC-32 words (first half, second half)   */
+/* and the low 24 bits of each form a 48-bit MAC-style device address. The   */
+/* first byte is forced to a locally administered unicast address.           */
+/* ------------------------------------------------------------------------- */
+
+#define WISE_UID_CRC_POLY 0xC8DF352F /* CRC-32/AUTOSAR (0xF4ACFB13), reflected */
+#define WISE_UID_CRC_INIT 0x00000000
+
+static uint8_t devAddr[WISE_DEVICE_ADDR_LEN];
+static uint8_t devAddrValid = 0;
+
+static uint32_t _crc32c(uint32_t poly, uint32_t crc, const uint8_t *buf, size_t len)
+{
+    int k;
+
+    crc = ~crc;
+    while (len--) {
+        crc ^= *buf++;
+        for (k = 0; k < 8; k++) {
+            crc = (crc & 1) ? ((crc >> 1) ^ poly) : (crc >> 1);
+        }
+    }
+
+    return ~crc;
+}
+
+static void _derive_chip_unique(void)
+{
+    uint8_t flashUid[64];
+    uint8_t flashUidLen = sizeof(flashUid);
+    uint8_t half;
+    uint32_t high, low;
+    int32_t status;
+
+    devAddrValid = 0;
+    memset(devAddr, 0, sizeof(devAddr));
+
+    status = wise_flash_get_uid(flashUid, &flashUidLen);
+    if ((WISE_SUCCESS != status) || (flashUidLen < 2)) {
+        return;
+    }
+
+    half = flashUidLen >> 1;
+    high = _crc32c(WISE_UID_CRC_POLY, WISE_UID_CRC_INIT, &flashUid[0], half);
+    low  = _crc32c(WISE_UID_CRC_POLY, WISE_UID_CRC_INIT, &flashUid[half], half);
+
+    devAddr[0]   = (uint8_t)(((high >> 16) & 0xFC) | 0x02); /* U/L set, I/G clear */
+    devAddr[1]   = (uint8_t)(high >> 8);
+    devAddr[2]   = (uint8_t)(high);
+    devAddr[3]   = (uint8_t)(low >> 16);
+    devAddr[4]   = (uint8_t)(low >> 8);
+    devAddr[5]   = (uint8_t)(low);
+    devAddrValid = 1;
+}
+
+int32_t wise_get_device_addr(uint8_t *addr)
+{
+    if (NULL == addr) {
+        return WISE_FAIL;
+    }
+
+    memcpy(addr, devAddr, WISE_DEVICE_ADDR_LEN);
+
+    return devAddrValid ? WISE_SUCCESS : WISE_FAIL;
+}
+
 static void _soft_init()
 {
     memset(taskBank, 0, sizeof(taskBank));
+
+    _derive_chip_unique();
 
 #if MIDDLEWARE_WISE_SYSTEM
     wise_event_init();
@@ -434,7 +637,7 @@ static void _hal_proc()
 {
     wise_sys_proc();
 
-#if ES_DEVICE_UART
+#ifdef UART_TX_BUFFERED
     wise_uart_proc();
 #endif
 }
@@ -471,17 +674,29 @@ static void _soft_proc()
 
 int32_t wise_init()
 {
+    uint32_t status;
+
     _platform_init();
     _peripheral_init();
     _soft_init();
 
-    return (0U == wise_boot_fault_count()) ? WISE_SUCCESS : WISE_FAIL;
+    if (wise_boot_fault_count() == 0U) {
+        status = WISE_SUCCESS;
+    } else {
+        status = WISE_FAIL;
+        _show_init_fault();
+    }
+
+    return status;
 }
+
+static void _wise_pm_proc(void);
 
 void wise_main_proc()
 {
     _hal_proc();
     _soft_proc();
+    _wise_pm_proc();
 }
 
 void wise_system_idle(uint32_t idleMs)
@@ -533,30 +748,161 @@ void wise_system_restore()
     _peripheral_restore();
 }
 
+/* ------------------------------------------------------------------------- */
+/*                               power manager                               */
+/*                                                                           */
+/* The application opts in with wise_pm_enable(). From then on the end of    */
+/* every wise_main_proc() pass asks whether anything still needs the CPU:    */
+/* a task in RUN state, a queued event, a scheduler callback due soon, a     */
+/* sleep lock held by a module, pending UART traffic or a pending reboot.    */
+/* If nothing does, the system sleeps until the next scheduler callback      */
+/* (minus a wake margin) or, with nothing scheduled, until an interrupt.     */
+/* ------------------------------------------------------------------------- */
+
+typedef struct {
+    E_PWR_MODE_EN_T enable;
+    uint8_t lockCount;
+    uint32_t sleepNum;
+    uint32_t sleepUntimedNum;
+    uint32_t sleepMsTotal;
+    uint32_t lastSleepMs;
+    E_WISE_PM_BLOCKER_T lastBlocker;
+} ST_WISE_PM_T;
+
+static ST_WISE_PM_T pmCtrl;
+
 void wise_pm_enable(E_PWR_MODE_EN_T enable)
 {
+    pmCtrl.enable = enable;
 }
 
-void wise_pm_set_mode(E_PWR_MODE_T mode)
+E_PWR_MODE_EN_T wise_pm_is_enabled(void)
 {
+    return pmCtrl.enable;
 }
 
-#if 0
-static E_PWR_MODE_T wiseTaskCheckPWRMode()
+void wise_pm_sleep_lock(void)
 {
-    ST_WISE_TASK_T* task = NULL;
-    int i;
-    
-    for(i = 0; i < WISE_MAX_TASK_NUM; i++)
-    {
-        task = &taskBank[i];
-        if(task->state == E_TASK_STATE_RUN)
-            return E_WISE_PM_KEEP_AWAKE;
+    WISE_DECLARE_CRITICAL;
+
+    WISE_ENTER_CRITICAL();
+    if (pmCtrl.lockCount < 0xff) {
+        pmCtrl.lockCount++;
+    }
+    WISE_EXIT_CRITICAL();
+}
+
+void wise_pm_sleep_unlock(void)
+{
+    WISE_DECLARE_CRITICAL;
+
+    WISE_ENTER_CRITICAL();
+    if (pmCtrl.lockCount > 0) {
+        pmCtrl.lockCount--;
+    }
+    WISE_EXIT_CRITICAL();
+}
+
+uint8_t wise_pm_sleep_lock_count(void)
+{
+    return pmCtrl.lockCount;
+}
+
+void wise_pm_get_info(WISE_PM_INFO_T *info)
+{
+    if (NULL == info) {
+        return;
     }
 
-    return E_WISE_PM_ALLOW_SLEEP;
+    info->enable          = pmCtrl.enable;
+    info->lockCount       = pmCtrl.lockCount;
+    info->sleepNum        = pmCtrl.sleepNum;
+    info->sleepUntimedNum = pmCtrl.sleepUntimedNum;
+    info->sleepMsTotal    = pmCtrl.sleepMsTotal;
+    info->lastSleepMs     = pmCtrl.lastSleepMs;
+    info->lastBlocker     = pmCtrl.lastBlocker;
 }
-#endif
+
+/* Decide whether the system may sleep now and for how long. */
+static E_WISE_PM_BLOCKER_T _pm_check(uint32_t *sleepMs)
+{
+    int i;
+    int uartNum;
+    uint32_t nextMs;
+
+    if (pmCtrl.lockCount > 0) {
+        return E_WISE_PM_BLK_LOCK;
+    }
+
+    for (i = 0; i < WISE_MAX_TASK_NUM; i++) {
+        if ((taskBank[i].proc) && (E_TASK_STATE_RUN == taskBank[i].state)) {
+            return E_WISE_PM_BLK_TASK;
+        }
+    }
+
+    if (_wise_get_evt_num() > 0) {
+        return E_WISE_PM_BLK_EVENT;
+    }
+
+    if (rebootAfterMs > 0) {
+        return E_WISE_PM_BLK_REBOOT;
+    }
+
+    nextMs = _wise_schlr_next_event_ms();
+    if (WISE_TIME_FOREVER == nextMs) {
+        *sleepMs = WISE_TIME_FOREVER;
+    } else if (nextMs < WISE_PM_MIN_SLEEP_MS) {
+        return E_WISE_PM_BLK_SCHLR;
+    } else {
+        *sleepMs = nextMs - WISE_PM_WAKE_MARGIN_MS;
+
+        /* Whole tick wraps slept through are lost to the scheduler (see
+           WISE_PM_MAX_SLEEP_MS): take a long wait in several sleeps. */
+        if (*sleepMs > WISE_PM_MAX_SLEEP_MS) {
+            *sleepMs = WISE_PM_MAX_SLEEP_MS;
+        }
+    }
+
+    /* UART last: nothing received that the next pass must consume, and
+       nothing still leaving the transmitter (flush may wait a few bit times). */
+    uartNum = sizeof(uartCfg) / sizeof(ST_UART_PRE_CONF_T);
+    for (i = 0; i < uartNum; i++) {
+        if (wise_uart_check_data_len(uartCfg[i].uartIntf) > 0) {
+            return E_WISE_PM_BLK_UART;
+        }
+        if (WISE_SUCCESS != wise_uart_flush_tx(uartCfg[i].uartIntf)) {
+            return E_WISE_PM_BLK_UART;
+        }
+    }
+
+    return E_WISE_PM_BLK_NONE;
+}
+
+static void _wise_pm_proc(void)
+{
+    uint32_t sleepMs = WISE_TIME_FOREVER;
+    E_WISE_PM_BLOCKER_T blocker;
+
+    if (E_WISE_PM_ENABLE != pmCtrl.enable) {
+        return;
+    }
+
+    blocker            = _pm_check(&sleepMs);
+    pmCtrl.lastBlocker = blocker;
+    if (E_WISE_PM_BLK_NONE != blocker) {
+        return;
+    }
+
+    if (WISE_TIME_FOREVER == sleepMs) {
+        pmCtrl.sleepUntimedNum++;
+    } else {
+        pmCtrl.sleepNum++;
+        pmCtrl.sleepMsTotal += sleepMs;
+        pmCtrl.lastSleepMs   = sleepMs;
+    }
+
+    wise_system_sleep(sleepMs);
+}
 
 #if 0
 void gpio_pin_irq_callback(void* cb_data)
@@ -574,108 +920,6 @@ void pmu_isr_cb(void *cb_data)
 {
     printf("[%s] BOD event!! \n", __func__);
 }
-
-#if 0
-int8_t wise_pm_is_system_busy()
-{
-    if(0 == _wise_get_evt_num() && (pwrCtrl.awakeCount == 0)
-        && (1 == wise_fifo_check_empty()))
-    {
-        uint32_t sleepUs = wiseSchlrNextEventTime();
-
-        if(sleepUs == 0xffffffff)
-        {
-            //todo: call sleep API
-            //wise_delay_us(sleepUs);
-            //wise_pmu_set_sleep(sleepUs);
-            return 1;
-        }
-    }
-
-    return 0;
-}
-#endif
-
-#if 0
-void wise_main_proc()
-{
-    if(rebootAfterMs > 0)
-    {
-        uint32_t now = wise_get_clk_counter();
-        
-        if(CLK_TO_MS(time_diff(rebootTimeStart, now)) >= rebootAfterMs)
-            NVIC_SystemReset();
-    }
-
-
-    wise_radio_loop();
-
-
-    _wise_process_task();
-    _wise_process_event();
-    wise_schlr_proc();
-
-#ifdef WISE_PM_CTRL
-#ifndef PROTOCOL_PM_CTRL
-    wise_core_disable_irq();
-    if(0 == _wise_get_evt_num() && (pwrCtrl.awakeCount == 0)
-        && (1 == wise_fifo_check_empty()))
-    {
-        uint32_t sleepUs = wiseSchlrNextEventTime();
-
-        if(sleepUs > 0)
-        {
-#if 0
-            uint32_t now = wise_get_tu();
-            
-            //debug_print("s %08x\n", sleepUs);
-            now = time_diff(now, wise_get_tu());
-            sleepUs -= (SCHLR_UNIT_TO_US(now));
-#endif
-            
-            //todo: call sleep API
-            //wise_delay_us(sleepUs);
-            wise_pmu_set_sleep(sleepUs);
-        }
-        else
-            debug_print(".");
-    }
-    wise_core_enable_irq();
-#endif
-#endif
-
-}
-#endif
-
-#if 0
-void wise_pm_enable(E_PWR_MODE_EN_T enable)
-{
-    pwrCtrl.pmEnable = enable;
-}
-
-void wise_pm_set_mode(E_PWR_MODE_T mode)
-{
-    if(mode == E_WISE_PM_KEEP_AWAKE)
-    {
-        pwrCtrl.awakeCount++;
-        if(pwrCtrl.awakeCount >= 20)
-        {
-            debug_print("BUG!! many awakenCount!!\n");
-        }
-    }
-    else
-    {
-        if(pwrCtrl.awakeCount > 0)
-        {
-            pwrCtrl.awakeCount--;
-        }
-        else
-        {
-            debug_print("BUG!! negative awakenCount!!\n");
-        }
-    }
-}
-#endif
 
 int8_t wise_create_task(wise_task_proc pollProc, void *pData, int8_t *name, uint8_t priority)
 {

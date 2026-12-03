@@ -5,6 +5,7 @@
  */
 
 #include "api/wise_nfc_api.h"
+#include <string.h>
 
 static void _clear_data_and_dynamic_lock_bits(void);
 
@@ -72,6 +73,206 @@ void wise_nfc_block_write_data(uint8_t block_idx, uint8_t block_len, uint32_t *t
     hal_intf_nfc_block_write_data(block_idx, block_len, tx_data_buff);
 }
 
+enum {
+    NFC_NDEF_FIRST_BLOCK = 4,
+    NFC_NDEF_BLOCK_COUNT = 248,
+    NFC_NDEF_CAPACITY    = NFC_NDEF_BLOCK_COUNT * 4,
+    NDEF_TLV             = 0x03,
+    NDEF_TERMINATOR      = 0xFE,
+    NDEF_MB              = 0x80,
+    NDEF_ME              = 0x40,
+    NDEF_CF              = 0x20,
+    NDEF_SR              = 0x10,
+    NDEF_IL              = 0x08
+};
+
+static uint8_t _nfc_uri_prefix(const char **uri)
+{
+    if (strncmp(*uri, "https://www.", 12) == 0) {
+        *uri += 12;
+        return 0x02;
+    }
+    if (strncmp(*uri, "http://www.", 11) == 0) {
+        *uri += 11;
+        return 0x01;
+    }
+    if (strncmp(*uri, "https://", 8) == 0) {
+        *uri += 8;
+        return 0x04;
+    }
+    if (strncmp(*uri, "http://", 7) == 0) {
+        *uri += 7;
+        return 0x03;
+    }
+    return 0x00;
+}
+
+/* Load and check the existing message before moving any records. */
+static WISE_STATUS _nfc_read_ndef(uint32_t *tag_data, uint16_t *offset, uint16_t *length)
+{
+    uint8_t *data = (uint8_t *)tag_data;
+    size_t pos;
+    size_t end;
+
+    *offset = 2;
+    *length = 0;
+    wise_nfc_block_read_data(NFC_NDEF_FIRST_BLOCK, 1, tag_data);
+    if (data[0] == 0 || data[0] == NDEF_TERMINATOR) {
+        return WISE_SUCCESS;
+    }
+    if (data[0] != NDEF_TLV) {
+        return WISE_FAIL;
+    }
+    *length = data[1];
+    if (*length == 0xFF) {
+        *offset = 4;
+        *length = (uint16_t)((data[2] << 8) | data[3]);
+    }
+    end = *offset + *length;
+    if (end > NFC_NDEF_CAPACITY) {
+        return WISE_FAIL;
+    }
+    if (*length == 0) {
+        return WISE_SUCCESS;
+    }
+    wise_nfc_block_read_data(NFC_NDEF_FIRST_BLOCK, (uint8_t)((end + 3) / 4), tag_data);
+    pos = *offset;
+    while (pos < end) {
+        uint8_t header;
+        size_t type_len;
+        size_t payload_len;
+        size_t id_len        = 0;
+        uint8_t first_record = pos == *offset;
+
+        if (end - pos < 3) {
+            return WISE_FAIL;
+        }
+        header = data[pos++];
+        if ((header & NDEF_CF) || (header & 7) >= 6) {
+            return WISE_FAIL;
+        }
+        if (((header & NDEF_MB) != 0) != first_record) {
+            return WISE_FAIL;
+        }
+        type_len = data[pos++];
+        if (header & NDEF_SR) {
+            payload_len = data[pos++];
+        } else {
+            if (end - pos < 4) {
+                return WISE_FAIL;
+            }
+            payload_len  = ((size_t)data[pos] << 24) | ((size_t)data[pos + 1] << 16) | ((size_t)data[pos + 2] << 8) | data[pos + 3];
+            pos         += 4;
+        }
+        if (header & NDEF_IL) {
+            if (pos == end) {
+                return WISE_FAIL;
+            }
+            id_len = data[pos++];
+        }
+        if (type_len + id_len > end - pos || payload_len > end - pos - type_len - id_len) {
+            return WISE_FAIL;
+        }
+        pos += type_len + id_len + payload_len;
+        if (((header & NDEF_ME) != 0) != (pos == end)) {
+            return WISE_FAIL;
+        }
+    }
+    return WISE_SUCCESS;
+}
+
+WISE_STATUS wise_nfc_set_uri(const char *url)
+{
+    uint32_t tag_data[NFC_NDEF_BLOCK_COUNT] = {0};
+    uint32_t capability_container           = 0x007C10E1;
+    uint8_t *data                           = (uint8_t *)tag_data;
+    const char *uri                         = url;
+    uint16_t uri_len                        = 0;
+    uint16_t payload_len;
+    uint16_t record_len;
+    uint16_t old_offset;
+    uint16_t old_len;
+    uint16_t message_len;
+    uint16_t tlv_len;
+    uint16_t total_len;
+    uint16_t pos;
+    uint8_t prefix;
+    uint8_t header = NDEF_MB | 0x01;
+
+    if (url == NULL || *url == '\0') {
+        return WISE_FAIL;
+    }
+    prefix = _nfc_uri_prefix(&uri);
+    while (uri_len < NFC_NDEF_CAPACITY && uri[uri_len] != '\0') {
+        uint8_t ch = (uint8_t)uri[uri_len];
+        if (ch <= 0x20 || ch == 0x7F) {
+            return WISE_FAIL;
+        }
+        uri_len++;
+    }
+    if (uri_len == 0 || uri_len == NFC_NDEF_CAPACITY) {
+        return WISE_FAIL;
+    }
+    payload_len = uri_len + 1;
+    record_len  = payload_len + (payload_len <= 255 ? 4 : 7);
+    if (record_len + 5 > NFC_NDEF_CAPACITY) {
+        return WISE_FAIL;
+    }
+    if (_nfc_read_ndef(tag_data, &old_offset, &old_len) != WISE_SUCCESS) {
+        return WISE_FAIL;
+    }
+    message_len = old_len + record_len;
+    tlv_len     = message_len < 255 ? 2 : 4;
+    total_len   = tlv_len + message_len + 1;
+    if (total_len > NFC_NDEF_CAPACITY) {
+        return WISE_FAIL;
+    }
+
+    /* Keep the old records after the URI so Android sees the URL first. */
+    if (old_len != 0) {
+        data[old_offset] &= (uint8_t)~NDEF_MB;
+        memmove(data + tlv_len + record_len, data + old_offset, old_len);
+    } else {
+        header |= NDEF_ME;
+    }
+    pos         = 0;
+    data[pos++] = NDEF_TLV;
+    if (tlv_len == 2) {
+        data[pos++] = (uint8_t)message_len;
+    } else {
+        data[pos++] = 0xFF;
+        data[pos++] = (uint8_t)(message_len >> 8);
+        data[pos++] = (uint8_t)message_len;
+    }
+
+    if (payload_len <= 255) {
+        header |= NDEF_SR;
+    }
+    data[pos++] = header;
+    data[pos++] = 1;
+    if (!(header & NDEF_SR)) {
+        data[pos++] = 0;
+        data[pos++] = 0;
+        data[pos++] = (uint8_t)(payload_len >> 8);
+    }
+    data[pos++] = (uint8_t)payload_len;
+    data[pos++] = 'U';
+    data[pos++] = prefix;
+    memcpy(data + pos, uri, uri_len);
+    data[total_len - 1] = NDEF_TERMINATOR;
+    memset(data + total_len, 0, (4 - total_len % 4) % 4);
+
+    wise_nfc_block_write_data(NFC_NDEF_FIRST_BLOCK, (uint8_t)((total_len + 3) / 4), tag_data);
+    if (old_len == 0) {
+        uint32_t tag_header[] = {0xC8743400, 0x801CE3E1, 0x0000009E, capability_container};
+        wise_nfc_block_write_data(0, 4, tag_header);
+    } else {
+        wise_nfc_block_write_data(3, 1, &capability_container);
+    }
+
+    return WISE_SUCCESS;
+}
+
 uint8_t wise_nfc_get_dpe_status_info(void)
 {
     return hal_intf_nfc_get_dpe_status_info();
@@ -82,7 +283,7 @@ uint8_t wise_nfc_get_dpe_ctrl_info(void)
     return hal_intf_nfc_get_dpe_ctrl_info();
 }
 
-void wise_nfc_register_int_callback(NFC_INT_IDX_E int_idx, CALLBACK_T cb,            void *context)
+void wise_nfc_register_int_callback(NFC_INT_IDX_E int_idx, CALLBACK_T cb, void *context)
 {
     hal_intf_nfc_register_int_callback(int_idx, cb, context);
 }

@@ -8,6 +8,5 @@ var wise__crypto__api_8c =
     [ "wise_aes_start", "wise__crypto__api_8c.html#a3285fa4b3cdda9a0b6b90294fff7f259", null ],
     [ "wise_crypto_deinit", "group___w_i_s_e___c_r_y_p_t_o.html#gaf89d8eee6869a7ba76034a22b9839b50", null ],
     [ "wise_crypto_init", "group___w_i_s_e___c_r_y_p_t_o.html#ga7380314ceb6957b71e876b5e2d9edd5c", null ],
-    [ "wise_sha_generate", "group___w_i_s_e___c_r_y_p_t_o.html#gad47bf69292d4e674d4d1401a24d9dba2", null ],
-    [ "cryptoInited", "wise__crypto__api_8c.html#a58eb2b77e8231688f27998d395911e96", null ]
+    [ "wise_sha_generate", "group___w_i_s_e___c_r_y_p_t_o.html#gad47bf69292d4e674d4d1401a24d9dba2", null ]
 ];

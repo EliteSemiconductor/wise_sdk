@@ -127,8 +127,145 @@ typedef struct {
 } WISE_ASARADC_DATA_T;
 
 /**
+ * @enum WISE_ASARADC_BATT_CAL_MODE_T
+ * @brief Battery voltage conversion used by wise_asaradc_read_battery_mv(), see
+ *        wise_asaradc_get_battery_cal_mode().
+ *
+ * @par Quick start
+ * @code
+ * uint16_t mv;
+ *
+ * wise_asaradc_init();
+ * wise_asaradc_read_battery_mv(&mv);         // any time: uses the best calibration available
+ * wise_asaradc_calibrate_battery(actual_mv); // production: once = single point, again at another voltage = two points
+ * @endcode
+ * In production, hold the battery pin at a known voltage, measured with a meter, and call
+ * wise_asaradc_calibrate_battery() with that voltage. For two-point calibration call it again at a second voltage at
+ * least ::ASARADC_BATT_CAL_2PT_GAP_MIN_MV away (about 2.0 V and 3.0 V). Store the block returned by
+ * wise_asaradc_get_battery_cal_data() in non-volatile memory and pass it to wise_asaradc_set_battery_cal_data()
+ * after every boot. Without a calibration wise_asaradc_read_battery_mv() uses the nominal conversion.
+ * wise_asaradc_config() is not needed for the battery functions: every battery read applies the reference, divider,
+ * timing and hardware averaging it needs and restores the previous settings afterwards.
+ *
+ * @par Comparison of the three methods
+ * | Method | Production step | Measured maximum error (2 boards, room temperature, 1.80 to 3.00 V) |
+ * |---|---|---|
+ * | None (nominal), wise_asaradc_read_battery_mv_uncal() | none | -3 to +39 mV (the two boards: -3 to +9 and +29 to +39 mV) |
+ * | Single point | each chip measured once at one known voltage | 9 to 15 mV (calibration at 2.25 V or about 3.0 V; calibrating below 1.9 V gives up to 24 mV) |
+ * | Two points | each chip measured once at each of two known voltages | 5 to 6 mV (calibration at about 2.0 V and 3.0 V); badly chosen points give up to 12 to 14 mV |
+ *
+ * @par Recommendation and limits
+ * - Recommended: single-point calibration of each chip for low-battery notification and similar uses. Use two
+ *   points only when the error must stay within 10 mV. No calibration only suits products that accept about 40 mV
+ *   of error plus a margin for noise.
+ * - A calibration belongs to one chip. Do not write the calibration of one chip to another one: applied across
+ *   boards the error was 30 to 53 mV.
+ * - The error of the voltage measurement used for calibration goes into the result by the same amount.
+ * - The figures above were measured on 2 boards at room temperature. They are neither a production distribution
+ *   nor a guarantee over temperature; keep your own margin.
+ * - Usable range: VBAT 1.80 V and above. With the fixed divider level the reading saturates at about 3.5 V.
+ *   Calibration points are accepted up to ::ASARADC_BATT_MV_MAX (3.3 V), but there is no measured accuracy for
+ *   calibration or reading between 3.0 V and 3.3 V (the meter resolution was not sufficient there).
+ * - Noise of one read (hardware average of 256 samples, the default): about 0.6 mV 1 sigma.
+ */
+typedef enum {
+    ASARADC_BATT_CAL_NONE = 0, /**< No calibration: nominal conversion, see wise_asaradc_read_battery_mv_uncal(). */
+    ASARADC_BATT_CAL_1PT,      /**< Single-point calibration, see ::WISE_ASARADC_BATT_CAL_T. */
+    ASARADC_BATT_CAL_2PT,      /**< Two-point calibration, see ::WISE_ASARADC_BATT_CAL2_T. */
+} WISE_ASARADC_BATT_CAL_MODE_T;
+
+/** Lowest battery voltage, in mV, accepted for a two-point calibration point. Below it the raw value is not
+ *  proportional to the battery voltage. */
+#define ASARADC_BATT_MV_MIN 1800u
+/** Highest battery voltage, in mV, accepted as a calibration point. */
+#define ASARADC_BATT_MV_MAX 3300u
+/** Lowest actual_mv accepted by wise_asaradc_calibrate_battery(): calibrating between 1.8 V and 1.9 V gave
+ *  errors up to 24 mV. */
+#define ASARADC_BATT_CAL_MV_MIN 1900u
+/** Minimum distance, in mV, between the two points of a two-point calibration. Closer points give errors
+ *  above 100 mV. */
+#define ASARADC_BATT_CAL_2PT_GAP_MIN_MV 600u
+
+/** Measured maximum error without calibration, in mV, see wise_asaradc_get_battery_accuracy_mv(). */
+#define ASARADC_BATT_ACCURACY_UNCAL_MV 40u
+/** Measured maximum error with single-point calibration at about 2.25 V or about 3.0 V, in mV, see
+ *  wise_asaradc_get_battery_accuracy_mv(). */
+#define ASARADC_BATT_ACCURACY_1PT_MV 15u
+/** Measured maximum error with two-point calibration at about 2.0 V and about 3.0 V, in mV, see
+ *  wise_asaradc_get_battery_accuracy_mv(). */
+#define ASARADC_BATT_ACCURACY_2PT_MV 6u
+
+/** WISE_ASARADC_BATT_CAL_DATA_T::magic of a valid calibration block. */
+#define ASARADC_BATT_CAL_DATA_MAGIC 0xBA7Du
+/** WISE_ASARADC_BATT_CAL_DATA_T::version written by this SDK. */
+#define ASARADC_BATT_CAL_DATA_VERSION 1u
+
+/**
+ * @struct WISE_ASARADC_BATT_CAL_T
+ * @brief Single-point calibration of the battery voltage measurement.
+ *
+ * Both members are taken at the same moment: the battery voltage measured with an external meter, and the
+ * raw value at that voltage, see wise_asaradc_measure_battery_cal_raw(). wise_asaradc_calibrate_battery() does
+ * both steps in one call.
+ *
+ * @note cal_raw depends on the reference and divider setting the SDK uses for the battery input. Calibrate
+ *       again if an SDK update changes how the battery input is read. Changing from software to hardware
+ *       averaging changed the average by less than 0.3 code, so a calibration taken with either stays valid.
+ * @note Accuracy: the conversion assumes that the raw value is proportional to the battery voltage, so the
+ *       error grows with the distance from cal_mv. See ::WISE_ASARADC_BATT_CAL_MODE_T for the measured error
+ *       (9 to 15 mV with the calibration point at 2.25 V or about 3.0 V). Do not calibrate below 1.9 V, and do
+ *       not rely on the result below 1.8 V, where the raw value is no longer proportional to the battery voltage.
+ */
+typedef struct {
+    uint16_t cal_mv;  /**< Battery voltage at calibration time, in mV. Must not be 0. */
+    uint16_t cal_raw; /**< wise_asaradc_measure_battery_cal_raw() result at cal_mv. Valid range 1..4095. */
+} WISE_ASARADC_BATT_CAL_T;
+
+/**
+ * @struct WISE_ASARADC_BATT_CAL2_T
+ * @brief Two-point calibration of the battery voltage measurement.
+ *
+ * Each point is taken like the point of ::WISE_ASARADC_BATT_CAL_T. The conversion is the straight line through
+ * both points: mV = lo_mv + (raw - lo_raw) * (hi_mv - lo_mv) / (hi_raw - lo_raw).
+ *
+ * Requirements: lo_raw >= 1, hi_raw <= 4095, hi_raw > lo_raw, hi_mv > lo_mv, hi_mv - lo_mv >=
+ * ::ASARADC_BATT_CAL_2PT_GAP_MIN_MV, lo_mv >= ::ASARADC_BATT_MV_MIN and hi_mv <= ::ASARADC_BATT_MV_MAX.
+ * Points about 2.0 V and 3.0 V are recommended, see ::WISE_ASARADC_BATT_CAL_MODE_T.
+ */
+typedef struct {
+    uint16_t lo_mv;  /**< Battery voltage of the lower point, in mV. */
+    uint16_t lo_raw; /**< wise_asaradc_measure_battery_cal_raw() result at lo_mv. */
+    uint16_t hi_mv;  /**< Battery voltage of the higher point, in mV. */
+    uint16_t hi_raw; /**< wise_asaradc_measure_battery_cal_raw() result at hi_mv. */
+} WISE_ASARADC_BATT_CAL2_T;
+
+/**
+ * @struct WISE_ASARADC_BATT_CAL_DATA_T
+ * @brief Battery calibration as one block to store in non-volatile memory.
+ *
+ * Get it with wise_asaradc_get_battery_cal_data() after calibration, store its sizeof() bytes as they are, and
+ * hand them to wise_asaradc_set_battery_cal_data() after every boot. The application does not need to interpret
+ * the members. The size is 16 bytes without padding; the CRC covers the members before it in little-endian byte
+ * order. Erased flash (all 0xFF) and all 0 are rejected by the magic.
+ */
+typedef struct {
+    uint16_t magic;    /**< ::ASARADC_BATT_CAL_DATA_MAGIC. */
+    uint8_t version;   /**< ::ASARADC_BATT_CAL_DATA_VERSION. */
+    uint8_t mode;      /**< ::ASARADC_BATT_CAL_1PT or ::ASARADC_BATT_CAL_2PT. */
+    uint16_t p1_mv;    /**< Single point: its voltage in mV. Two points: the lower voltage. */
+    uint16_t p1_raw;   /**< Raw value at p1_mv. */
+    uint16_t p2_mv;    /**< Single point: 0. Two points: the higher voltage in mV. */
+    uint16_t p2_raw;   /**< Single point: 0. Two points: raw value at p2_mv. */
+    uint16_t reserved; /**< Always 0. */
+    uint16_t crc;      /**< CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF) of the 14 bytes before it. */
+} WISE_ASARADC_BATT_CAL_DATA_T;
+
+/**
  * @enum WISE_ASARADC_VREF
  * @brief ASARADC voltage reference selection.
+ *
+ * The selection applies to all inputs except ::ASARADC_VIN_BATTERY. When reading the battery input the
+ * driver temporarily uses the 1.6 V reference and restores the selected one afterwards.
  */
 typedef enum {
     ASARADC_VREF_1P6V = 0, /**< 1.6 V reference. */
@@ -172,7 +309,9 @@ typedef enum {
 typedef enum {
     ASARADC_VIN_EXTERNAL = 0,  /**< External analog input (ANAGPIO). */
     ASARADC_VIN_VREF09   = 11, /**< Internal 0.9 V reference (process drift monitor). */
-    ASARADC_VIN_BATTERY  = 12, /**< Battery voltage (VOUT). */
+    ASARADC_VIN_BATTERY  = 12, /**< Battery voltage (VOUT). The driver temporarily uses the 1.6 V reference and a fixed
+                                    internal divider level while reading this input, so the raw value is approximately
+                                    proportional to the battery voltage. */
     ASARADC_VIN_TEMP     = 14, /**< Temperature sensor (bandgap-related). */
 } ASARADC_VIN_SEL_T;
 
@@ -275,8 +414,14 @@ void wise_sys_set_cpu_pd(void);
 
 /**
  * @brief Enter MCU sleep mode.
+ *
+ * Returns after the chip wakes up and the system is back in activity mode.
+ *
+ * @retval WISE_SUCCESS Slept and woke up normally.
+ * @retval WISE_FAIL    The PMU did not report the wakeup state in time
+ *                      (wakeup timeout); the system continues anyway.
  */
-void wise_sys_enter_sleep_mode(void);
+int8_t wise_sys_enter_sleep_mode(void);
 
 /**
  * @brief Enter MCU shutdown mode.
@@ -434,6 +579,10 @@ void wise_sys_enable_bod(uint8_t bod_lv, uint8_t bod_en);
 /**
  * @brief Configure LFOSC clock source.
  *
+ * On ER8130A/ER8131A, an already selected and powered EXT32K is reused
+ * without switching the source again. The software configuration and WUTMR
+ * clock base are still updated.
+ *
  * @param[in] clk_cfg Structure specifying LFOSC mode and source.
  *
  * @retval 0   Success.
@@ -450,6 +599,10 @@ void wise_sys_lfosc_clk_get_config(WISE_LFOSC_SRC_T *clk_cfg);
 
 /**
  * @brief Perform LFOSC calibration procedure.
+ *
+ * On ER8130A/ER8131A, when EXT32K is configured and hardware readback confirms
+ * it is selected and powered, mark calibration complete and return success
+ * without repeating the procedure. Internal oscillator calibration is unchanged.
  *
  * @retval 0   Success.
  * @retval <0  Failure.
@@ -471,6 +624,11 @@ WISE_STATUS wise_asaradc_init(void);
 /**
  * @brief Configure ASARADC voltage reference.
  *
+ * The selected reference is remembered and re-applied before every read by wise_asaradc_read_input() and
+ * wise_asaradc_read_input_hires(), except for ::ASARADC_VIN_BATTERY, which always uses the 1.6 V reference
+ * (the selected one is restored after the read). If this function has not been called, the 1.6 V
+ * reference is used.
+ *
  * @param[in] vref Reference setting, see ::WISE_ASARADC_VREF.
  *
  * @retval WISE_SUCCESS Configuration successful.
@@ -480,6 +638,12 @@ WISE_STATUS wise_asaradc_config(WISE_ASARADC_VREF vref);
 
 /**
  * @brief Read 12-bit ASARADC value from a selected input.
+ *
+ * Before the conversion the driver re-applies the reference selected by wise_asaradc_config() (1.6 V if it
+ * was never called) with the internal divider disabled. For ::ASARADC_VIN_BATTERY it instead uses the 1.6 V
+ * reference with a fixed divider level and discards the first conversions before returning a value; the
+ * returned raw value is approximately proportional to the battery voltage. Afterwards the selected
+ * reference is applied again with the divider disabled, also on failure.
  *
  * @param[in]  vin_sel  Analog input select, see ::ASARADC_VIN_SEL_T.
  * @param[out] rawValue Pointer to variable that receives the 12-bit result.
@@ -492,6 +656,9 @@ WISE_STATUS wise_asaradc_read_input(ASARADC_VIN_SEL_T vin_sel, uint16_t *rawValu
 /**
  * @brief Read high-resolution (27-bit) ASARADC value.
  *
+ * The reference and divider handling is the same as in wise_asaradc_read_input(), including the fixed
+ * divider level and 1.6 V reference used for ::ASARADC_VIN_BATTERY.
+ *
  * @param[in]  vin_sel  Analog input select.
  * @param[out] rawValue Pointer to variable that receives 27-bit data.
  *
@@ -499,6 +666,244 @@ WISE_STATUS wise_asaradc_read_input(ASARADC_VIN_SEL_T vin_sel, uint16_t *rawValu
  * @retval WISE_FAIL    Read failed.
  */
 WISE_STATUS wise_asaradc_read_input_hires(ASARADC_VIN_SEL_T vin_sel, uint32_t *rawValue);
+
+/*
+ * Battery voltage. Basic use needs three functions: wise_asaradc_init(), wise_asaradc_read_battery_mv() and, in
+ * production, wise_asaradc_calibrate_battery(). See WISE_ASARADC_BATT_CAL_MODE_T for the quick start, the
+ * comparison of the three methods and the recommendation.
+ */
+
+/**
+ * @brief Read the averaged 12-bit raw value of the battery input.
+ *
+ * Reads ::ASARADC_VIN_BATTERY with the 1.6 V reference and the fixed divider level, averaged by the ADC hardware
+ * over 2^N samples: one conversion after three discarded ones. N is ASARADC_BATT_DAF_SHIFT_N, set when the SDK is
+ * built (default 8, i.e. 256 samples and about 1.2 ms in total; one conversion takes about 33 us + 1 us * 2^N). The
+ * read also applies the timing of wise_asaradc_config(), so it does not depend on whether that was called. The
+ * hardware averaging and timing settings are restored afterwards, so wise_asaradc_read_input() and
+ * wise_asaradc_read_input_hires() behave as before. To get the value to store as WISE_ASARADC_BATT_CAL_T::cal_raw, use wise_asaradc_measure_battery_cal_raw(),
+ * which repeats this read.
+ *
+ * @note Blocking: returns after all conversions have completed or one of them has timed out; the
+ *       reference is then re-applied, which can take further conversions. Not
+ *       thread-safe: the caller must serialize all ASARADC calls. @p rawValue is not written on failure.
+ *
+ * @param[out] rawValue Pointer to variable that receives the averaged 12-bit result.
+ *
+ * @retval WISE_SUCCESS Read successful.
+ * @retval WISE_FAIL    @p rawValue is NULL or the conversion timed out.
+ */
+WISE_STATUS wise_asaradc_read_battery_raw(uint16_t *rawValue);
+
+/**
+ * @brief Measure the raw value to store as WISE_ASARADC_BATT_CAL_T::cal_raw.
+ *
+ * Calls wise_asaradc_read_battery_raw() 16 times, 10 ms apart, and returns the rounded average together
+ * with the difference between the highest and the lowest read. Call it while the battery pin is held at
+ * the voltage that is measured with the external meter. The application decides whether @p spread is small
+ * enough to accept the result, then passes it to wise_asaradc_set_battery_cal() and stores it.
+ * wise_asaradc_calibrate_battery() does these steps in one call. See ::WISE_ASARADC_BATT_CAL_MODE_T for the
+ * supported voltage range and the expected accuracy.
+ *
+ * @note Blocking for about 160 ms plus the conversions, and not thread-safe, see
+ *       wise_asaradc_read_battery_raw(). @p rawValue and @p spread are not written on failure.
+ *
+ * @param[out] rawValue Pointer to variable that receives the averaged 12-bit result.
+ * @param[out] spread   Pointer to variable that receives highest minus lowest read; a large value means the
+ *                      supply was not stable during the measurement. May be NULL when not needed.
+ *
+ * @retval WISE_SUCCESS Measurement successful.
+ * @retval WISE_FAIL    @p rawValue is NULL or a conversion timed out.
+ */
+WISE_STATUS wise_asaradc_measure_battery_cal_raw(uint16_t *rawValue, uint16_t *spread);
+
+/**
+ * @brief Set the single-point calibration (advanced use).
+ *
+ * The calibration is kept in RAM only and is lost on reset. The application is responsible for storing it
+ * in non-volatile memory and calling this function again after every boot; wise_asaradc_get_battery_cal_data() /
+ * wise_asaradc_set_battery_cal_data() do this with one block. The single point and the two points are stored
+ * independently: setting the single point does not clear the two points, and wise_asaradc_read_battery_mv() uses the
+ * two points whenever they are set. Use wise_asaradc_clear_battery_cal() to return to the uncalibrated state.
+ *
+ * @param[in] cal Calibration point, see ::WISE_ASARADC_BATT_CAL_T.
+ *
+ * @retval WISE_SUCCESS Calibration accepted.
+ * @retval WISE_FAIL    @p cal is NULL or one of its members is out of range; the previous calibration is kept.
+ */
+WISE_STATUS wise_asaradc_set_battery_cal(const WISE_ASARADC_BATT_CAL_T *cal);
+
+/**
+ * @brief Get the single-point calibration (advanced use).
+ *
+ * When a two-point calibration is in use, this is the point set last by wise_asaradc_set_battery_cal(), or the
+ * higher point after wise_asaradc_calibrate_battery() or wise_asaradc_set_battery_cal_data().
+ *
+ * @param[out] cal Pointer to structure that receives the calibration point.
+ *
+ * @retval WISE_SUCCESS Calibration copied to @p cal.
+ * @retval WISE_FAIL    @p cal is NULL or no single point is set (never set since reset, or cleared). This does not
+ *                      mean that wise_asaradc_read_battery_mv() fails: it then uses the two points or the nominal
+ *                      conversion.
+ */
+WISE_STATUS wise_asaradc_get_battery_cal(WISE_ASARADC_BATT_CAL_T *cal);
+
+/**
+ * @brief Clear the single-point and the two-point calibration.
+ *
+ * Afterwards wise_asaradc_get_battery_cal() and wise_asaradc_get_battery_cal_2pt() fail and
+ * wise_asaradc_read_battery_mv() uses the nominal conversion (earlier SDK versions made it fail) until a new
+ * calibration is set. Calling it when no calibration is set has no effect.
+ *
+ * @retval WISE_SUCCESS Calibration cleared.
+ */
+WISE_STATUS wise_asaradc_clear_battery_cal(void);
+
+/**
+ * @brief Read the battery voltage in millivolts, with the best conversion available.
+ *
+ * Reads the raw value as wise_asaradc_read_battery_raw() does and converts it with, in this order of priority:
+ * the two-point calibration (::WISE_ASARADC_BATT_CAL2_T), the single-point calibration
+ * (::WISE_ASARADC_BATT_CAL_T, mV = raw * cal_mv / cal_raw), or the nominal conversion of
+ * wise_asaradc_read_battery_mv_uncal() when no calibration is set. wise_asaradc_get_battery_cal_mode() tells which
+ * one is used, wise_asaradc_get_battery_accuracy_mv() its measured error. Integer arithmetic, rounded; the result
+ * is limited to 0..65535.
+ *
+ * @note Behaviour change: earlier SDK versions failed when no calibration was set. This function now returns the
+ *       nominal conversion instead; check wise_asaradc_get_battery_cal_mode() for ::ASARADC_BATT_CAL_NONE if the
+ *       application needs to know that the board is not calibrated.
+ * @note Blocking and not thread-safe, see wise_asaradc_read_battery_raw(). @p mv is not written on failure.
+ *
+ * @param[out] mv Pointer to variable that receives the battery voltage in mV.
+ *
+ * @retval WISE_SUCCESS Read successful.
+ * @retval WISE_FAIL    @p mv is NULL or the conversion timed out.
+ */
+WISE_STATUS wise_asaradc_read_battery_mv(uint16_t *mv);
+
+/**
+ * @brief Read the battery voltage in millivolts with the nominal conversion, ignoring any calibration.
+ *
+ * mV = raw * 1600 * 33 / (4096 * 15), rounded, integer arithmetic only: the 1.6 V reference and the divider ratio
+ * 15/33 of the fixed divider level used for the battery input (the factor 33 was fitted to measurements). Needs no
+ * calibration. Useful to compare with the calibrated result; see ::WISE_ASARADC_BATT_CAL_MODE_T for its error.
+ *
+ * @note Blocking and not thread-safe, see wise_asaradc_read_battery_raw(). @p mv is not written on failure.
+ *
+ * @param[out] mv Pointer to variable that receives the battery voltage in mV.
+ *
+ * @retval WISE_SUCCESS Read successful.
+ * @retval WISE_FAIL    @p mv is NULL or the conversion timed out.
+ */
+WISE_STATUS wise_asaradc_read_battery_mv_uncal(uint16_t *mv);
+
+/**
+ * @brief Calibrate the battery measurement at a known voltage, in one call.
+ *
+ * Call it while the battery pin is held at @p actual_mv, measured with an external meter. The function measures
+ * the raw value as wise_asaradc_measure_battery_cal_raw() does and rejects the measurement when the reads were not
+ * stable, when the raw value is close to the ADC full scale, or when it is more than 10 % away from the nominal
+ * value for @p actual_mv (wrong meter value or wrong supply). Recommended calibration voltages: about 2.25 V or
+ * about 3.0 V for a single point; about 2.0 V and about 3.0 V for two points. Other choices are accepted but give a
+ * larger error, see ::WISE_ASARADC_BATT_CAL_MODE_T. An accepted measurement updates the calibration:
+ * - no calibration: it becomes the single-point calibration;
+ * - single point, new voltage less than ::ASARADC_BATT_CAL_2PT_GAP_MIN_MV away: it replaces the single point
+ *   (a new calibration at about the same voltage);
+ * - single point, new voltage at least ::ASARADC_BATT_CAL_2PT_GAP_MIN_MV away: the two points form the two-point
+ *   calibration, sorted by voltage; the single point is set to the higher one;
+ * - two points: the new point replaces the one with the closer voltage (on a tie the higher one), and the single
+ *   point is set to the higher point. If the two points are then less than ::ASARADC_BATT_CAL_2PT_GAP_MIN_MV
+ *   apart, the call fails and the calibration is not changed.
+ * Call wise_asaradc_get_battery_cal_mode() afterwards to see which calibration is in use, and
+ * wise_asaradc_get_battery_cal_data() to get the block to store. Use wise_asaradc_clear_battery_cal() to start
+ * again from no calibration.
+ *
+ * @note Blocking for about 180 ms, and not thread-safe, see wise_asaradc_measure_battery_cal_raw(). The
+ *       calibration is kept in RAM only; storing it is up to the application.
+ *
+ * @param[in] actual_mv Battery voltage in mV, ::ASARADC_BATT_CAL_MV_MIN..::ASARADC_BATT_MV_MAX.
+ *
+ * @retval WISE_SUCCESS Calibration updated.
+ * @retval WISE_FAIL    @p actual_mv is out of range, a conversion timed out, the measurement was rejected, or the
+ *                      resulting two points are not valid. The calibration is not changed.
+ */
+WISE_STATUS wise_asaradc_calibrate_battery(uint16_t actual_mv);
+
+/**
+ * @brief Get the calibration in use as one block to store in non-volatile memory.
+ *
+ * @param[out] data Pointer to the block, see ::WISE_ASARADC_BATT_CAL_DATA_T. For a two-point calibration it holds
+ *                  the two points; the single point is restored as the higher one.
+ *
+ * @retval WISE_SUCCESS Block written to @p data.
+ * @retval WISE_FAIL    @p data is NULL or no calibration is set; @p data is not written.
+ */
+WISE_STATUS wise_asaradc_get_battery_cal_data(WISE_ASARADC_BATT_CAL_DATA_T *data);
+
+/**
+ * @brief Load a calibration block stored by the application, typically once after boot.
+ *
+ * Replaces the single-point and the two-point calibration with the content of the block.
+ *
+ * @param[in] data Block from wise_asaradc_get_battery_cal_data().
+ *
+ * @retval WISE_SUCCESS Calibration loaded.
+ * @retval WISE_FAIL    @p data is NULL, or the magic, version, CRC or a calibration value is not valid (for example
+ *                      erased flash). All calibration is cleared, so wise_asaradc_read_battery_mv() uses the nominal
+ *                      conversion.
+ */
+WISE_STATUS wise_asaradc_set_battery_cal_data(const WISE_ASARADC_BATT_CAL_DATA_T *data);
+
+/**
+ * @brief Get the calibration method used by wise_asaradc_read_battery_mv().
+ *
+ * @return ::ASARADC_BATT_CAL_2PT when a two-point calibration is set, else ::ASARADC_BATT_CAL_1PT when a
+ *         single-point calibration is set, else ::ASARADC_BATT_CAL_NONE.
+ */
+WISE_ASARADC_BATT_CAL_MODE_T wise_asaradc_get_battery_cal_mode(void);
+
+/**
+ * @brief Get the measured maximum error of the method used by wise_asaradc_read_battery_mv().
+ *
+ * Returns ::ASARADC_BATT_ACCURACY_UNCAL_MV (40), ::ASARADC_BATT_ACCURACY_1PT_MV (15) or
+ * ::ASARADC_BATT_ACCURACY_2PT_MV (6) according to wise_asaradc_get_battery_cal_mode().
+ *
+ * @note The values assume the recommended calibration voltages: 15 mV applies to a single point at about 2.25 V or
+ *       about 3.0 V, 6 mV to two points at about 2.0 V and about 3.0 V. Other calibration voltages are accepted,
+ *       but were measured up to 24 mV for a single point below 1.9 V (set with wise_asaradc_set_battery_cal()) and
+ *       12 to 14 mV for badly chosen two points. This function does not check where the calibration was taken.
+ * @note These are values measured on 2 boards at room temperature. They do not include the noise of one read
+ *       (about 0.6 mV 1 sigma), temperature, the production distribution, or the error of the voltage source used
+ *       for calibration. Keep a further margin when setting a low-battery threshold. Example: to notify for sure
+ *       below 2.0 V, notify when wise_asaradc_read_battery_mv() is below 2000 + wise_asaradc_get_battery_accuracy_mv()
+ *       plus your own margin.
+ *
+ * @return Maximum error in mV.
+ */
+uint16_t wise_asaradc_get_battery_accuracy_mv(void);
+
+/**
+ * @brief Set the two-point calibration (advanced use).
+ *
+ * Kept in RAM only, like wise_asaradc_set_battery_cal(). Setting the two points does not clear the single point;
+ * wise_asaradc_read_battery_mv() uses the two points while they are set.
+ *
+ * @param[in] cal Calibration points, see ::WISE_ASARADC_BATT_CAL2_T for the requirements.
+ *
+ * @retval WISE_SUCCESS Calibration accepted.
+ * @retval WISE_FAIL    @p cal is NULL or does not meet the requirements; the previous calibration is kept.
+ */
+WISE_STATUS wise_asaradc_set_battery_cal_2pt(const WISE_ASARADC_BATT_CAL2_T *cal);
+
+/**
+ * @brief Get the two-point calibration (advanced use).
+ *
+ * @param[out] cal Pointer to structure that receives the calibration points.
+ *
+ * @retval WISE_SUCCESS Calibration copied to @p cal.
+ * @retval WISE_FAIL    @p cal is NULL or no two-point calibration is set.
+ */
+WISE_STATUS wise_asaradc_get_battery_cal_2pt(WISE_ASARADC_BATT_CAL2_T *cal);
 
 /* ------------------------------------------------------------------------- */
 /*                           Warm Reset Info                                 */

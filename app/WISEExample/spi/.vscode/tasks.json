@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SPI Example: Configure (CMake + Ninja)",
+      "type": "shell",
+      "options": {
+        "cwd": "${workspaceFolder}/cmake",
+        "env": {
+          "PATH": "C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin;${env:PATH}"
+        }
+      },
+      "command": "cmake -S . -B build -G Ninja --toolchain toolchains/arm-gcc.cmake -DARM_GCC_BIN=\"${env:ARM_GCC_BIN}\" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "problemMatcher": []
+    },
+    {
+      "label": "SPI Example: Build",
+      "type": "shell",
+      "options": {
+        "cwd": "${workspaceFolder}/cmake",
+        "env": {
+          "PATH": "C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin;${env:PATH}"
+        }
+      },
+      "command": "cmake --build build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "SPI Example: Clean",
+      "type": "shell",
+      "options": {
+        "cwd": "${workspaceFolder}/cmake",
+        "env": {
+          "PATH": "C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin;${env:PATH}"
+        }
+      },
+      "command": "cmake --build build --target clean",
+      "problemMatcher": []
+    }
+  ]
+}

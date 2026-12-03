@@ -105,6 +105,21 @@ int32_t wise_tick_init(void);
 uint32_t wise_tick_get_counter(void);
 
 /**
+ * @brief Take the whole tick wraps slept through since the last call.
+ *
+ * The tick counter is 32 bits wide and wraps every 2^32 / _TICK_SRC_HZ
+ * seconds (107 s at 40 MHz). When the system wakes from a timed sleep the
+ * elapsed time is measured on the wake-up timer and restored into the tick
+ * modulo 2^32; the number of whole wraps dropped by that is accumulated here
+ * so a time base built on the tick can add them back. Reading clears the
+ * count. The WISE scheduler calls this when it advances its time base;
+ * an application only needs it when it keeps its own time from the tick.
+ *
+ * @return Number of whole 2^32-tick wraps slept through since the last call.
+ */
+uint32_t wise_tick_take_sleep_wraps(void);
+
+/**
  * @brief Delay execution for a number of milliseconds.
  *
  * Busy-wait delay based on the current system tick source.

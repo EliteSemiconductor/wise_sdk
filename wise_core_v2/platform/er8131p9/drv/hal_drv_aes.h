@@ -18,6 +18,7 @@ int32_t hal_drv_aes_start(uint32_t len, uint32_t trig_mode);
 
 uint32_t hal_drv_aes_ccm_decryption_result(void);
 void hal_drv_aes_wait_finished(void);
+void hal_drv_aes_clear_status(void);
 void hal_drv_aes_wait_tag_finished(void);
 int8_t hal_drv_aes_read_tag(uint32_t tags[4]);
 int hal_drv_aes_set_ccm_info(const uint8_t *nonce, uint8_t nonce_len, uint8_t tag_len, uint32_t auth_len);

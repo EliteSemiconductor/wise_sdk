@@ -18,6 +18,7 @@ void gptmr_disable_int_er8130(GPTMR_T *gptmr);
 bool gptmr_is_enabled_er8130(GPTMR_T *gptmr);
 void gptmr_clear_int_flag_er8130(GPTMR_T *gptmr);
 void gptmr_set_cnt_er8130(GPTMR_T *gptmr, uint32_t u32Cnt);
+void gptmr_set_value_er8130(GPTMR_T *gptmr, uint32_t value);
 void gptmr_set_freq_er8130(GPTMR_T *gptmr, uint32_t u32Freq);
 void gptmr_reset_counter_er8130(GPTMR_T *gptmr);
 uint32_t gptmr_get_cnt_er8130(GPTMR_T *gptmr);

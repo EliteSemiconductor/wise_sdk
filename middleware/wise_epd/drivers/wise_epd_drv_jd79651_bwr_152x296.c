@@ -27,6 +27,9 @@
 #include "../wise_epd_drv.h"
 #include "../wise_epd_drivers.h"
 
+/* Compiled only when this panel is selected by EPD_PANEL (see wise_epd_drivers.h). */
+#if WISE_EPD_DRV_ENABLED(WISE_EPD_PANEL_JD79651_BWR_152X296)
+
 #define JD79651_WIDTH              (152u)
 #define JD79651_HEIGHT             (296u)
 #ifndef JD79651_RAM_WIDTH
@@ -195,3 +198,5 @@ const WISE_EPD_DRV_T wise_epd_drv_jd79651_bwr_152x296 = {
     .refresh            = _jd79651_refresh,
     .sleep              = _jd79651_sleep,
 };
+
+#endif /* WISE_EPD_DRV_ENABLED(WISE_EPD_PANEL_JD79651_BWR_152X296) */

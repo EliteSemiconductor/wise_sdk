@@ -53,6 +53,20 @@ typedef struct {
 // Backup storage for all DMA channels
 static DMA_CH_BACKUP_T dma_bkup_ch_regs[CHIP_DMA_CHANNEL_NUM];
 
+// Backup storage for the per-channel interrupt enable bits (INT_EN_CH_* registers):
+// a DMA module reset clears them too, which would silence every DMA user's interrupt
+static const uint32_t dma_int_en_reg_addr[] = {
+    DMA_INT_EN_CH_CMPLT_A_REG_ADDR,
+    DMA_INT_EN_CH_CMPLT_B_REG_ADDR,
+    DMA_INT_EN_CH_ERR_EX_SIZE_A_REG_ADDR,
+    DMA_INT_EN_CH_ERR_EX_SIZE_B_REG_ADDR,
+    DMA_INT_EN_CH_ERR_OVRN_A_REG_ADDR,
+    DMA_INT_EN_CH_ERR_OVRN_B_REG_ADDR,
+    DMA_INT_EN_CH_M2M_CMPLT_REG_ADDR,
+};
+#define DMA_INT_EN_REG_NUM (sizeof(dma_int_en_reg_addr) / sizeof(dma_int_en_reg_addr[0]))
+static uint32_t dma_bkup_int_en[DMA_INT_EN_REG_NUM];
+
 const DMA_EXTSRC_INFO_T dma_extsrc_info[DMA_FUNC_MAX] = {
 
     [DMA_SPI0_TX]  = {SPI0_DAT_ADDR, 2, DMA_DIR_MEM_TO_PERIPH, EXT_SRC_DMA_SPI0_TX},
@@ -196,9 +210,10 @@ void hal_drv_dma_modem_backup(void)
 void hal_drv_dma_backup_channels(void)
 {
     uint32_t ch_ofs;
+    uint32_t i;
 
     // Save the settings of all DMA channels before sleep
-    for (int i = 0; i < CHIP_DMA_CHANNEL_NUM; i++) {
+    for (i = 0; i < CHIP_DMA_CHANNEL_NUM; i++) {
         ch_ofs = i * CH_ADDR_ALIGN;
         dma_bkup_ch_regs[i].config         = REG_R32(DMA_CH0_CONFIG_REG_ADDR + ch_ofs);
         dma_bkup_ch_regs[i].buf_word_size  = REG_R32(DMA_CH0_BUF_WORD_SIZE_REG_ADDR + ch_ofs);
@@ -209,13 +224,20 @@ void hal_drv_dma_backup_channels(void)
         dma_bkup_ch_regs[i].buf_base_addr_a = REG_R32(DMA_CH0_BUF_BASE_ADDR_A_REG_ADDR + ch_ofs);
         dma_bkup_ch_regs[i].buf_base_addr_b = REG_R32(DMA_CH0_BUF_BASE_ADDR_B_REG_ADDR + ch_ofs);
     }
+
+    for (i = 0; i < DMA_INT_EN_REG_NUM; i++) {
+        dma_bkup_int_en[i] = REG_R32(dma_int_en_reg_addr[i]);
+    }
 }
 
 void hal_drv_dma_restore_channels(void)
 {
+    uint32_t ch_ofs;
+    uint32_t i;
+
     // Restore the settings of all DMA channels after wakeup from sleep
-    for (int i = 0; i < CHIP_DMA_CHANNEL_NUM; i++) {
-        uint32_t ch_ofs = i * CH_ADDR_ALIGN;
+    for (i = 0; i < CHIP_DMA_CHANNEL_NUM; i++) {
+        ch_ofs = i * CH_ADDR_ALIGN;
         REG_W32(DMA_CH0_CONFIG_REG_ADDR + ch_ofs, dma_bkup_ch_regs[i].config);
         REG_W32(DMA_CH0_BUF_WORD_SIZE_REG_ADDR + ch_ofs, dma_bkup_ch_regs[i].buf_word_size);
         REG_W32(DMA_CH0_M2M_SRC_ADDR_REG_ADDR + ch_ofs, dma_bkup_ch_regs[i].m2m_src_addr);
@@ -224,6 +246,10 @@ void hal_drv_dma_restore_channels(void)
         REG_W32(DMA_CH0_TRIG_REG_ADDR + ch_ofs, dma_bkup_ch_regs[i].trig);
         REG_W32(DMA_CH0_BUF_BASE_ADDR_A_REG_ADDR + ch_ofs, dma_bkup_ch_regs[i].buf_base_addr_a);
         REG_W32(DMA_CH0_BUF_BASE_ADDR_B_REG_ADDR + ch_ofs, dma_bkup_ch_regs[i].buf_base_addr_b);
+    }
+
+    for (i = 0; i < DMA_INT_EN_REG_NUM; i++) {
+        REG_W32(dma_int_en_reg_addr[i], dma_bkup_int_en[i]);
     }
 }
 

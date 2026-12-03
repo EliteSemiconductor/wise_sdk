@@ -16,7 +16,7 @@
 
 // SDK minor version (2 digits, 0-99): increased for each phase 2 (official) release,
 // and WISE_SDK_VERSION_RELEASE is reset to 0 at the same time
-#define WISE_SDK_VERSION_MINOR                          13
+#define WISE_SDK_VERSION_MINOR                          14
 
 // SDK internal release number (2 digits, 0-99): increased for each phase 1 release to AE team
 #define WISE_SDK_VERSION_RELEASE                        0
@@ -97,6 +97,44 @@ WISE_STATUS wise_core_init(void)
     return status;
 }
 
+/* Words on the stack from the exception frame up: the callers' saved registers
+ * and return addresses, to tell a bad call path from overwritten stack
+ * contents. The dump stops at the initial stack pointer (word 0 of the vector
+ * table, the top of the main stack) so it never reads past the end of RAM. */
+#define HARDFAULT_STACK_DUMP_WORDS      64
+
+static void debugHardfaultStack(uint32_t *sp)
+{
+    uint32_t top = *(volatile uint32_t *)SCB->VTOR;
+    uint32_t words = HARDFAULT_STACK_DUMP_WORDS;
+    uint32_t i;
+
+    if ((uint32_t)sp >= top) {
+        return;                 /* not below the main stack top (a task stack elsewhere, or a bad SP) */
+    }
+    if ((top - (uint32_t)sp) / 4 < words) {
+        words = (top - (uint32_t)sp) / 4;
+    }
+
+    debug_print("Stack from SP to 0x%08lx:\n", (uint32_t)(sp + words));
+    for (i = 0; i + 4 <= words; i += 4) {
+        uint32_t addr = (uint32_t)&sp[i];
+        uint32_t w0 = sp[i];
+        uint32_t w1 = sp[i + 1];
+        uint32_t w2 = sp[i + 2];
+        uint32_t w3 = sp[i + 3];
+
+        debug_print("0x%08lx: %08lx %08lx %08lx %08lx\n", addr, w0, w1, w2, w3);
+    }
+    for (; i < words; i++) {    /* the last words below the stack top, one per line */
+        uint32_t addr = (uint32_t)&sp[i];
+        uint32_t w = sp[i];
+
+        debug_print("0x%08lx: %08lx\n", addr, w);
+    }
+    debug_print("\n");
+}
+
 __attribute__((used)) void debugHardfault(uint32_t *sp)
 {
     uint32_t cfsr  = SCB->CFSR;
@@ -131,6 +169,7 @@ __attribute__((used)) void debugHardfault(uint32_t *sp)
     debug_print("PSR         0x%08lx\n", psr);
 
     debug_print("\n");
+    debugHardfaultStack(sp);
 
 #ifdef _HARDFAULT_FORCE_RESET
     wise_sys_chip_reset();

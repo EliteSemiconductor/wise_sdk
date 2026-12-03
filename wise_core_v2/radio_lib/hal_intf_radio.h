@@ -9,6 +9,38 @@
 
 #include "esmt_chip_specific.h"
 #include "types.h"
+#include <stdbool.h>
+#include <stdint.h>
+
+/**
+ * @enum WISE_PHY_MODE_T
+ * @brief PHY operating modes; the one definition used by the wise_radio API, hal_intf and hal_drv.
+ */
+typedef enum 
+{
+    E_PHY_TRANSPARENT = 0x0, /**< Transparent (raw) PHY mode. */
+    E_PHY_802154      = 0x1, /**< IEEE 802.15.4-compliant PHY mode. */
+    E_PHY_CCA         = 0x2, /**< CCA PHY mode. */
+    E_PHY_BLE         = 0x3, /**< BLE PHY mode. */
+    E_PHY_BLE_LR      = 0x4, /**< BLE long-range PHY mode. */
+    E_PHY_WMBUS       = 0x5, /**< Wireless M-Bus PHY mode. */
+    E_PHY_NONE        = 0xff, /**< No PHY mode configured. */
+} WISE_PHY_MODE_T;
+
+/*
+ * True when phy_mode is WMBUS and WMBUS is built in. Always false with
+ * CHIP_RADIO_HAS_W_MBUS 0, so the compiler drops every WMBUS branch that
+ * tests it; callers need no #if.
+ */
+static inline bool hal_intf_radio_is_wmbus(uint8_t phy_mode)
+{
+#if CHIP_RADIO_HAS_W_MBUS
+    return (phy_mode == E_PHY_WMBUS);
+#else
+    (void)phy_mode;
+    return false;
+#endif
+}
 
 /* ==== define ============================================================== */
 #ifndef ES_DEVICE_RADIO
@@ -38,6 +70,13 @@
 #define HAL_RADIO_INT_RX_SYNCWORD                       0x00000020
 #define HAL_RADIO_INT_MBUS_C_FA                         0x00000040
 #define HAL_RADIO_INT_MBUS_C_FB                         0x00000080
+
+// bits of hal_intf_radio_get_tx_status()
+#define HAL_RADIO_TX_STS_OK                             0x00000001
+#define HAL_RADIO_TX_STS_ERR                            0x00000002
+#define HAL_RADIO_TX_STS_CH_BUSY                        0x00000004
+#define HAL_RADIO_TX_STS_NO_ACK                         0x00000008
+#define HAL_RADIO_TX_STS_CRC_STANDALONE_ERR             0x00000010
 
 #define INT_RX_FIN(event_info)                          (event_info->event_b.rx_ok)
 #define INT_RX_ERR(event_info)                          (event_info->event_b.rx_err)
@@ -184,9 +223,31 @@ typedef enum {
 typedef struct {
     FPGA_ROLE_E role;
     uint32_t chip_id;
+    uint32_t data_rate;
     uint8_t phy_mode;
     uint8_t la_en;
 } FPGA_INFO_T;
+
+// TX CSMA config, raw register values
+typedef struct {
+    uint16_t rssi_thd;   // CCA1[27:16], raw RSSI threshold
+    uint8_t csma_mode;   // CSMA[0], 1 = TSCH mode
+    uint8_t min_be;      // CSMA[11:8], minimum backoff exponent
+    uint8_t max_be;      // CSMA[15:12], maximum backoff exponent
+    uint8_t seed;        // CSMA[19:16], backoff random seed
+    uint8_t cca_times;   // CSMA[21:20], CCA count, 128 us each
+    uint8_t retry_num;   // CSMA[26:24], CSMA retry number
+    uint16_t csma_time3; // CSMAT3[11:0]
+} CSMA_CFG_T;
+
+// RX status of the last frame, decoded by the MAC according to the PHY mode
+typedef struct {
+    uint8_t rx_ok;   // frame received OK
+    uint8_t crc_err; // CRC error
+    uint8_t fmt_err; // 802.15.4 only: frame format error
+    uint8_t fmt_rej; // 802.15.4 only: frame rejected by filtering
+    uint16_t rx_len; // received length
+} HAL_RX_STATS_T;
 
 /* ==== Function ============================================================ */
 
@@ -220,7 +281,7 @@ void hal_intf_radio_set_long_addr(int8_t phy_idx, const uint8_t *long_addr);
 HAL_STATUS hal_intf_radio_set_synthesizer(int8_t phy_idx, uint32_t ch);
 HAL_STATUS hal_intf_radio_wor_start(int8_t phy_idx, uint32_t fsh_time_ms, uint32_t rx_to_ms);
 uint16_t hal_intf_radio_rx_calib(int8_t phy_idx, uint8_t phy_mode, uint8_t mod_type, uint16_t rx_sig_thres);
-void hal_intf_radio_trig_tpm_calib(int8_t phy_idx, RADIO_CFG_T * radio_cfg);
+HAL_STATUS hal_intf_radio_trig_tpm_calib(int8_t phy_idx, RADIO_CFG_T * radio_cfg);
 void hal_intf_radio_get_tpm_cal_val(TPM_CAL_PARA *tpm_cal_val);
 void hal_intf_radio_set_tpm_cal_val(TPM_CAL_PARA *tpm_cal_val);
 void hal_intf_radio_set_dcdc_default_val(void);
@@ -230,7 +291,12 @@ HAL_STATUS hal_intf_radio_iq_calib(int8_t phy_idx, uint32_t ch_freq);
 void hal_intf_radio_enable_bod(uint8_t enable, uint8_t bod_lv);
 void hal_intf_radio_enable_prbs9(uint8_t enable);
 void hal_intf_radio_enable_repeat_mode(uint32_t rpt_len, bool enable);
-void hal_intf_radio_set_tx_csma(uint16_t duration, uint16_t thd, bool enable);
+void hal_intf_radio_set_csma_cfg(CSMA_CFG_T *csma_cfg);
+void hal_intf_radio_get_csma_cfg(CSMA_CFG_T *csma_cfg);
+void hal_intf_radio_tx_csma_en(uint8_t enable);
+void hal_intf_radio_get_rx_status(int8_t phy_idx, HAL_RX_STATS_T *rx_sts);
+void hal_intf_radio_clear_rx_status(int8_t phy_idx);
+void hal_intf_radio_set_tx_wait_for_ack(uint8_t enable);
 uint32_t hal_intf_radio_get_tx_status(void);
 
 #ifdef CHIP_RADIO_HAS_BLE
@@ -246,11 +312,17 @@ void hal_intf_radio_test(uint32_t val);
 void hal_intf_radio_set_ulpldo(uint8_t enable);
 void hal_intf_radio_set_ulpldo_enmode(uint8_t enable);
 uint8_t hal_intf_radio_is_state_idle(void);
-void hal_intf_radio_chsd_init(void);
+void hal_intf_radio_trig_4fsk_tpm_cal(void);
+void hal_intf_radio_modem_init(uint32_t data_rate);
+#ifdef WORKAROUND_B402_INIT_CONFIG
+void hal_intf_radio_init_config(void);
+#endif
 void hal_intf_radio_fpga_init(FPGA_INFO_T *fpga_info);
 void hal_intf_radio_fpga_init_step2(FPGA_INFO_T *fpga_info);
 void hal_intf_radio_set_la_init(uint8_t la_output_fmt);
 void hal_intf_radio_chsd_set_zero_if(void);
+uint8_t hal_intf_radio_get_tx_test_pattern(void);
+void hal_intf_radio_set_tx_test_pattern(uint8_t pat_id);
 
 
 #endif

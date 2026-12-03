@@ -116,7 +116,13 @@ static void _wise_uart_rx_isr(void *context, uint8_t uart_idx)
 
 static void _wise_uart_tx_isr(void *context, uint8_t uart_idx)
 {
+    CORE_DECLARE_IRQ_STATE;
+
+    /* uartBusyFlag is shared by all channels, and their ISRs may nest */
+    CORE_ENTER_CRITICAL();
     UART_CLR_BUSY(uart_idx);
+    CORE_EXIT_CRITICAL();
+
     _wise_uart_process_tx_fifo(uart_idx);
 }
 
@@ -228,6 +234,28 @@ int32_t wise_uart_write(uint8_t uartIntf, uint8_t *buf, int reqLen)
         if (uartCtrl[uartIntf].onFlag & WISE_UART_FLAG_TX) {
             // if(uartCtrl[uartIntf].onFlag & UART_TX_FIFO_ON)
             if (uartCtrl[uartIntf].txFifo) {
+                int i;
+
+                /* The caller may be an ISR that the UART TX interrupt can preempt
+                 * (a UART IRQ priority set above the others), and wise_fifo_push_char()
+                 * skips its critical section in an ISR. Protect each byte here. */
+                for (i = 0; i < reqLen; i++) {
+                    int8_t pushed;
+                    CORE_DECLARE_IRQ_STATE;
+
+                    CORE_ENTER_CRITICAL();
+                    pushed = wise_fifo_push_char_no_crit(uartCtrl[uartIntf].txFifo, buf[i]);
+                    CORE_EXIT_CRITICAL();
+
+                    if (pushed != WISE_SUCCESS) {
+                        break;
+                    }
+                }
+                _wise_uart_process_tx_fifo(uartIntf);
+
+                if (i < reqLen) {
+                    return WISE_FAIL;
+                }
             } else {
                 hal_intf_uart_write_data(uartIntf, buf, reqLen);
             }
@@ -256,6 +284,31 @@ int32_t wise_uart_write_char(uint8_t uartIntf, uint8_t dataByte)
         return WISE_FAIL;
     }
     return hal_intf_uart_write_char(uartIntf, dataByte);
+}
+
+int32_t wise_uart_flush_tx(uint8_t uartIntf)
+{
+    if (uartIntf >= CHIP_UART_CHANNEL_NUM) {
+        return WISE_FAIL;
+    }
+
+    if (!(uartCtrl[uartIntf].onFlag & WISE_UART_FLAG_TX)) {
+        return WISE_SUCCESS;
+    }
+
+    /* Queued bytes leave from the TX interrupt; do not wait for them here. */
+    if ((uartCtrl[uartIntf].txFifo) && (wise_fifo_get_data_len(uartCtrl[uartIntf].txFifo) > 0)) {
+        return WISE_FAIL;
+    }
+
+    if (UART_IS_BUSY(uartIntf)) {
+        return WISE_FAIL;
+    }
+
+    /* Only the shift register can still hold data now. */
+    hal_intf_uart_wait_tx_done(uartIntf);
+
+    return WISE_SUCCESS;
 }
 
 int32_t wise_uart_read(uint8_t uartIntf, uint8_t *buf, int reqLen)
@@ -363,33 +416,30 @@ static void _wise_uart_process_tx_fifo(uint8_t channel)
         return;
     }
 
-    if (!CORE_IS_IN_ISR()) {
-        CORE_ENTER_CRITICAL();
-    }
+    /* Also in an ISR: the UART TX interrupt can preempt another ISR between the
+     * busy check and UART_SET_BUSY when its priority is set higher. */
+    CORE_ENTER_CRITICAL();
 
     if (!UART_IS_BUSY(channel)) {
         uint8_t outputC;
 
         if (WISE_SUCCESS == wise_fifo_pop_char_no_crit(uartCtrl[channel].txFifo, &outputC)) {
             if (uartCtrl[channel].dma_enable != ENABLE) {
-                hal_intf_uart_write_data(0, &outputC, 1);
+                hal_intf_uart_write_data(channel, &outputC, 1);
                 UART_SET_BUSY(channel);
             } else {
 #if (defined CHIP_HAS_DMA) && (defined CHIP_DMA_SUPPORT_PERIPHERAL)
                 uint8_t *dma_tx = &uart_dma_tx_byte[channel];
                 *dma_tx = outputC;
-                if (hal_intf_dma_channel_setup(HAL_DMA_UART_TX(channel), dma_tx, NULL, 1, 0, 1) == HAL_ERR) {
-                    return; //FAIL
-                }
-                hal_intf_dma_channel_trigger(HAL_DMA_UART_TX(channel));
+                if (hal_intf_dma_channel_setup(HAL_DMA_UART_TX(channel), dma_tx, NULL, 1, 0, 1) != HAL_ERR) {
+                    hal_intf_dma_channel_trigger(HAL_DMA_UART_TX(channel));
+                } /* on failure the byte is dropped, but the critical section must still end */
 #endif
             }
         }
     }
 
-    if (!CORE_IS_IN_ISR()) {
-        CORE_EXIT_CRITICAL();
-    }
+    CORE_EXIT_CRITICAL();
 }
 
 void wise_uart_proc()

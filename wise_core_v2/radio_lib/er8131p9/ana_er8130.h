@@ -33,10 +33,10 @@ void ana_set_pwr_mode_er81xx(uint8_t mode);
 void ana_set_ctrl_mode_er81xx(uint8_t ctrl_mode);
 void ana_enable_singletone_er81xx(uint8_t mod_type, uint32_t pwr_lv, uint8_t on_off);
 void ana_set_mod_type_er81xx(uint32_t mod_type);
-void ana_set_rx_data_rate_er81xx(uint8_t phy_mode, uint32_t data_rate, uint8_t mod_idx, uint8_t wmbus_mode);
+void ana_set_rx_data_rate_er81xx(uint32_t data_rate, uint8_t mod_idx);
 uint32_t ana_get_data_rate_er81xx(void);
 void ana_set_basic_cfg_er81xx(void);
-void ana_set_adc_cfg_er81xx(uint8_t phy_mode, uint32_t data_rate);
+void ana_set_adc_cfg_er81xx(uint32_t data_rate);
 void ana_set_dcdc_cfg_er81xx(uint8_t pa_type, uint8_t mat_type);
 void ana_set_module_pd_rst_er81xx(void);
 void ana_set_tpm_dmi_sampling_freq(uint32_t mod_type, uint32_t data_rate);
@@ -45,20 +45,20 @@ void ana_set_pa_pwr_tbl_er81xx(uint32_t mod_type);
 void ana_set_rx_atop_cfg_er81xx(void);
 void ana_set_gain_src_er81xx(uint8_t gain_src);
 void ana_set_rx_gain_er81xx(void);
-void ana_set_rx_filt_er81xx(uint8_t phy_mode, uint32_t data_rate, uint8_t mod_idx, uint8_t wmbus_mode);
-void ana_set_rx_pgafsettle_er81xx(uint8_t phy_mode, uint32_t data_rate, uint8_t wmbus_mode);
-void ana_set_rx_pgaopampdrv_er81xx(uint8_t phy_mode, uint32_t data_rate, uint8_t mod_idx, uint8_t wmbus_mode);
-void ana_set_rx_filtcalrst_n_er81xx(uint8_t phy_mode, uint32_t data_rate, uint8_t wmbus_mode);
+void ana_set_rx_filt_er81xx(uint32_t data_rate, uint8_t mod_idx);
+void ana_set_rx_pgafsettle_er81xx(uint32_t data_rate);
+void ana_set_rx_pgaopampdrv_er81xx(uint32_t data_rate, uint8_t mod_idx);
+void ana_set_rx_filtcalrst_n_er81xx(void);
 void ana_set_user_cfg_er81xx(void);
-uint32_t ana_get_lo_for_data_rate_er8130(uint8_t phy_mode, uint32_t data_rate, uint8_t wmbus_mode);
-uint32_t ana_get_adc_clk_er8130(uint8_t phy_mode, uint32_t data_rate);
+uint32_t ana_get_lo_for_data_rate_er8130(uint32_t data_rate);
+uint32_t ana_get_adc_clk_er8130(uint32_t data_rate);
 void ana_set_iqk_cfg_er81xx(IQK_MODE mode, uint32_t ch_freq, uint32_t lo);
 void ana_clean_iqk_cfg_er81xx(IQK_MODE mode);
 void ana_set_osc_backup_er81xx(void);
 uint8_t ana_get_rx_status_er81xx(void);
 void ana_set_freq_devia_er81xx(uint32_t freq_devia);
 void hal_drv_ana_switch_nfc_pwr_src(uint8_t src);
-void ana_set_charge_pump_er81xx(uint8_t phy_mode, uint32_t data_rate);
+void ana_set_charge_pump_er81xx(uint32_t data_rate);
 void ana_set_iqbuf_ictrl_er81xx(void);
 void ana_set_ldo_sel_er81xx(uint8_t pa_type);
 void ana_set_ulpldo_enmode_er81xx(uint8_t enable);
@@ -66,7 +66,7 @@ void ana_set_tpm_cal_er81xx(uint32_t mod_type, uint32_t data_rate);
 void ana_set_xtal_cfg_er81xx(void);
 void ana_set_tx_ramp_cfg_er81xx(uint8_t mod_type);
 uint32_t ana_get_tpm_din_val_er81xx(void);
-void ana_toggle_tx_en_er81xx(void);
+HAL_STATUS ana_toggle_tx_en_er81xx(void);
 uint8_t ana_is_tpm_cal_done_er81xx(void);
 uint32_t ana_get_tpm_din_hb_er81xx(void);
 void ana_set_tpm_din_hb_er81xx(uint32_t val);
@@ -105,7 +105,42 @@ bool ana_asaradc_get_int_status_er8130(void);
 bool ana_asaradc_get_int_masked_status_er8130(void);
 uint16_t ana_asaradc_get_data_er8130(void);
 uint32_t ana_asaradc_get_hr_data_er8130(void);
-void ana_set_rx_general_config_er8130(uint8_t phy_mode, uint32_t data_rate, uint8_t mod_idx);
+void ana_set_rx_general_config_er8130(uint32_t data_rate, uint8_t mod_idx);
+
+#if CHIP_RADIO_HAS_W_MBUS
+// WMBUS mode (the *_er8130 / *_er81xx functions above have no WMBUS code)
+uint32_t ana_get_lo_for_data_rate_wmbus(uint8_t wmbus_mode);
+uint32_t ana_get_adc_clk_wmbus(uint32_t data_rate);
+void ana_set_rx_data_rate_wmbus(uint32_t data_rate, uint8_t mod_idx, uint8_t wmbus_mode);
+void ana_set_rx_filt_wmbus(uint8_t wmbus_mode);
+void ana_set_adc_cfg_wmbus(uint32_t data_rate);
+#else
+// WMBUS disabled: empty stubs so callers need no #if (the compiler drops the dead calls)
+static inline uint32_t ana_get_lo_for_data_rate_wmbus(uint8_t wmbus_mode)
+{
+    (void)wmbus_mode;
+    return 0;
+}
+static inline uint32_t ana_get_adc_clk_wmbus(uint32_t data_rate)
+{
+    (void)data_rate;
+    return 0;
+}
+static inline void ana_set_rx_data_rate_wmbus(uint32_t data_rate, uint8_t mod_idx, uint8_t wmbus_mode)
+{
+    (void)data_rate;
+    (void)mod_idx;
+    (void)wmbus_mode;
+}
+static inline void ana_set_rx_filt_wmbus(uint8_t wmbus_mode)
+{
+    (void)wmbus_mode;
+}
+static inline void ana_set_adc_cfg_wmbus(uint32_t data_rate)
+{
+    (void)data_rate;
+}
+#endif
 void ana_set_bod_lv_er81xx(uint8_t enable, uint8_t bod_lv);
 uint32_t ana_get_mac_status_er81xx(void);
 void ana_enable_prbs9_er81xx(uint8_t enable);

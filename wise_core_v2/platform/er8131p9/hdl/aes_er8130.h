@@ -34,6 +34,7 @@ typedef enum {
 
 uint32_t aes_ccm_decryption_result_er8130(void);
 void aes_wait_finished_er8130(void);
+void aes_clear_status_er8130(void);
 void aes_wait_tag_finished_er8130(void);
 void aes_set_mode_and_dir_er8130(uint8_t cpt_dir, uint8_t mode);
 void aes_set_config_er8130(uint8_t cpt_dir, uint8_t mode, uint8_t in_swap, uint8_t out_swap);

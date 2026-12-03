@@ -134,6 +134,7 @@ Data Fields</h2></td></tr>
 <tr class="memitem:a9c6a3901f8682e5186b02e9a26f11178" id="r_a9c6a3901f8682e5186b02e9a26f11178"><td class="memItemLeft"><a class="el" href="struct_w_i_s_e___e_p_d___t_i_m_i_n_g___t.html">WISE_EPD_TIMING_T</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9c6a3901f8682e5186b02e9a26f11178">timing</a></td></tr>
 <tr class="memitem:af7b74be2e03f0c403a3230f8a5667dd0" id="r_af7b74be2e03f0c403a3230f8a5667dd0"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#af7b74be2e03f0c403a3230f8a5667dd0">reset_timeout_ms</a></td></tr>
 <tr class="memitem:a740958098910eb7af8ce942c684a3084" id="r_a740958098910eb7af8ce942c684a3084"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a740958098910eb7af8ce942c684a3084">refresh_timeout_ms</a></td></tr>
+<tr class="memitem:a44bb529589065423d7b44183f81aa1d8" id="r_a44bb529589065423d7b44183f81aa1d8"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a44bb529589065423d7b44183f81aa1d8">no_bus</a></td></tr>
 <tr class="memitem:a9eae8337745b1aa0a08da76b2629e435" id="r_a9eae8337745b1aa0a08da76b2629e435"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>(*&#160;</td><td class="memItemRight"><a class="el" href="#a9eae8337745b1aa0a08da76b2629e435">init</a> )(void)</td></tr>
 <tr class="memdesc:a9eae8337745b1aa0a08da76b2629e435"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send the panel initialization sequence. May be NULL.  <br /></td></tr>
 <tr class="memitem:ada8f72a4f1f4f87be1338671e08f1e58" id="r_ada8f72a4f1f4f87be1338671e08f1e58"><td class="memItemLeft"><a class="el" href="group___w_i_s_e___c_o_r_e.html#ga0699196034c2cfa43e513af7589207f0">WISE_STATUS</a>(*&#160;</td><td class="memItemRight"><a class="el" href="#ada8f72a4f1f4f87be1338671e08f1e58">write_frame</a> )(const <a class="el" href="struct_w_i_s_e___e_p_d___f_r_a_m_e___t.html">WISE_EPD_FRAME_T</a> *frame)</td></tr>
@@ -214,7 +215,7 @@ Data Fields</h2></td></tr>
 <p>Send the panel initialization sequence. May be NULL. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group___w_i_s_e___c_o_r_e.html#gab2c6b18caf0c7cd1ca9baa2bc6a3e835">WISE_SUCCESS</a> or a WISE_EPD_ERR_* code. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__epd__drv_8h_source.html#l00079">79</a> of file <a class="el" href="wise__epd__drv_8h_source.html">wise_epd_drv.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__epd__drv_8h_source.html#l00082">82</a> of file <a class="el" href="wise__epd__drv_8h_source.html">wise_epd_drv.h</a>.</p>
 
 </div>
 </div>
@@ -235,6 +236,23 @@ Data Fields</h2></td></tr>
 
 </div>
 </div>
+<a id="a44bb529589065423d7b44183f81aa1d8" name="a44bb529589065423d7b44183f81aa1d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44bb529589065423d7b44183f81aa1d8">&#9670;&#160;</a></span>no_bus</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t WISE_EPD_DRV_S::no_bus</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>1 = no SPI/GPIO panel (e.g. a virtual panel): the middleware skips power, reset, BUSY and bus open/close, and the ops must not use wise_epd_bus_*. busy_level, timing and the timeouts are then unused. </p>
+
+<p class="definition">Definition at line <a class="el" href="wise__epd__drv_8h_source.html#l00074">74</a> of file <a class="el" href="wise__epd__drv_8h_source.html">wise_epd_drv.h</a>.</p>
+
+</div>
+</div>
 <a id="adc5a98c5ebb348fad14cf3d3c87539ff" name="adc5a98c5ebb348fad14cf3d3c87539ff"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adc5a98c5ebb348fad14cf3d3c87539ff">&#9670;&#160;</a></span>refresh</h2>
 
@@ -250,7 +268,7 @@ Data Fields</h2></td></tr>
 <p>Turn on panel power and refresh from panel RAM; return when done. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group___w_i_s_e___c_o_r_e.html#gab2c6b18caf0c7cd1ca9baa2bc6a3e835">WISE_SUCCESS</a> or a WISE_EPD_ERR_* code. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__epd__drv_8h_source.html#l00092">92</a> of file <a class="el" href="wise__epd__drv_8h_source.html">wise_epd_drv.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__epd__drv_8h_source.html#l00095">95</a> of file <a class="el" href="wise__epd__drv_8h_source.html">wise_epd_drv.h</a>.</p>
 
 </div>
 </div>
@@ -303,7 +321,7 @@ Data Fields</h2></td></tr>
 <p>Turn off panel power and enter deep sleep. May be NULL. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group___w_i_s_e___c_o_r_e.html#gab2c6b18caf0c7cd1ca9baa2bc6a3e835">WISE_SUCCESS</a> or a WISE_EPD_ERR_* code. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__epd__drv_8h_source.html#l00098">98</a> of file <a class="el" href="wise__epd__drv_8h_source.html">wise_epd_drv.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__epd__drv_8h_source.html#l00101">101</a> of file <a class="el" href="wise__epd__drv_8h_source.html">wise_epd_drv.h</a>.</p>
 
 </div>
 </div>
@@ -362,7 +380,7 @@ Data Fields</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group___w_i_s_e___c_o_r_e.html#gab2c6b18caf0c7cd1ca9baa2bc6a3e835">WISE_SUCCESS</a> or a WISE_EPD_ERR_* code. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wise__epd__drv_8h_source.html#l00086">86</a> of file <a class="el" href="wise__epd__drv_8h_source.html">wise_epd_drv.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wise__epd__drv_8h_source.html#l00089">89</a> of file <a class="el" href="wise__epd__drv_8h_source.html">wise_epd_drv.h</a>.</p>
 
 </div>
 </div>

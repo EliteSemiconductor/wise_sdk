@@ -29,6 +29,7 @@ static struct {
     uint32_t flashSize;
     uint32_t sectorSize;
     uint32_t sectorOffset;
+    uint32_t limit; /* flash targets: the image must end at or below this address */
     uint16_t crc;
 } stKermitLoad;
 
@@ -129,6 +130,11 @@ int _kermit_output_flash(struct k_data *k, uint8_t *s, int n)
         uint32_t sectorSpace =
             stKermitLoad.sectorSize - stKermitLoad.sectorOffset;
 
+        if ((flashWriteStart + (uint32_t)n) > stKermitLoad.limit) {
+            debug_print("kermit: image exceeds the flash area\n");
+            return X_ERROR;
+        }
+
         stKermitLoad.crc = crc16_kermit(s, n, stKermitLoad.crc);
 
         while (n > 0) {
@@ -205,12 +211,15 @@ int32_t wise_kermit_init(int8_t target, uint32_t param, int8_t uartIntf)
         if ((param > 0) && (param < fsInfo.parNum)) {
             stKermitLoad.address      = fsInfo.partitions[param].offset;
             stKermitLoad.sectorOffset = 0;
+            /* the partition header takes the last sector of the partition */
+            stKermitLoad.limit = fsInfo.partitions[param].offset + fsInfo.partitions[param].parLen - fsInfo.eraseSize;
         } else {
             result = WISE_FAIL;
             goto finish;
         }
 #else
         debug_print("File system module not exists\n");
+        result = WISE_FAIL;
 #endif
     } 
     break;
@@ -226,6 +235,7 @@ int32_t wise_kermit_init(int8_t target, uint32_t param, int8_t uartIntf)
 
         stKermitLoad.address      = param;
         stKermitLoad.sectorOffset = 0;
+        stKermitLoad.limit        = flashInfo.flashSize;
     } break;
 
     case E_KERMIT_TARGET_RAM: {
@@ -239,6 +249,19 @@ int32_t wise_kermit_init(int8_t target, uint32_t param, int8_t uartIntf)
 
 finish:
     return result;
+}
+
+int32_t wise_kermit_set_flash_limit(uint32_t end_addr)
+{
+    if ((stKermitLoad.target == E_KERMIT_TARGET_RAM) || (end_addr <= stKermitLoad.address)) {
+        return WISE_FAIL;
+    }
+
+    if (end_addr < stKermitLoad.limit) {
+        stKermitLoad.limit = end_addr;
+    }
+
+    return WISE_SUCCESS;
 }
 
 int32_t wise_kermit_load(uint32_t *rxDataLen, uint16_t *rxDataCrc)

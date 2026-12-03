@@ -11,6 +11,9 @@
 #define DEBUG_BUS_DEBUG_SIGNAL_REG_ADDR 0x400FE004U
 #define GIO_CTRL_REG_ADDR               0x40014A80U
 
+/* largest debounce time code; DEBS_TIME_OFF and above turn debounce off */
+#define GPIO_DEBS_CFG_MAX 3U
+
 void gpio_set_mode_er8130(uint8_t pin_idx, uint8_t mode)
 {
     uint32_t base_addr = (IOCTRL_GPIO_0_MODE_REG_ADDR + (pin_idx << 2));
@@ -54,8 +57,13 @@ void gpio_set_debs_time_er8130(uint8_t pin_idx, uint8_t debs_time)
     uint32_t reg_val;
 
     reg_val = REG_R32(IOCTRL_GPIO_DEBS_REG_ADDR);
-    reg_val = (reg_val | BIT(pin_idx));
-    REG_W32(IOCTRL_GPIO_DEBS_REG_ADDR, reg_val);
+    if (debs_time > GPIO_DEBS_CFG_MAX) {
+        /* off: only this pin stops debouncing, the shared time is left as it is */
+        REG_W32(IOCTRL_GPIO_DEBS_REG_ADDR, reg_val & ~BIT(pin_idx));
+        return;
+    }
+    REG_W32(IOCTRL_GPIO_DEBS_REG_ADDR, reg_val | BIT(pin_idx));
+    /* one debounce time for the whole chip */
     REG_W32(IOCTRL_GPIO_DEBS_CFG_REG_ADDR, debs_time);
 }
 

@@ -36,11 +36,29 @@ var group___w_i_s_e___radio___a_p_is =
     ] ],
     [ "WISE_RADIO_CCA_T", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html", [
       [ "backoff", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#ad484c82d4b404c684c466b7b21c8158d", null ],
-      [ "duration", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a5350f59d870787b6c39eeb38ebde109c", null ],
+      [ "cca_times", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a5d37ddfa9189a9252903443a3b5c9a18", null ],
+      [ "csma_mode", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a83b1d40f7fc881ad34a59265214ee188", null ],
+      [ "csma_time3", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#ab29c6bba8aa6f94286d2bb8f174cf295", null ],
+      [ "max_be", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a68e16dc90e74ad5f13490213acf9b85b", null ],
+      [ "min_be", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a0978b47b7194c525fb7f1a3564bc0d36", null ],
       [ "mode", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#ac445092fe756877d8caf689f8cad1a04", null ],
       [ "retry", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#ac62f7f88d65efb279a12f5c141e5c570", null ],
+      [ "seed", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a66cbb52a1e1fe35b49f0402725d43dfb", null ],
       [ "threshold_dbm", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a019ad6ec0bec0328462f1a43f505b06a", null ],
       [ "timeout", "struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a5f87090d90c00cc05b1b82b477287134", null ]
+    ] ],
+    [ "WISE_RADIO_TX_STATS_T", "struct_w_i_s_e___r_a_d_i_o___t_x___s_t_a_t_s___t.html", [
+      [ "crc_standalone_err", "struct_w_i_s_e___r_a_d_i_o___t_x___s_t_a_t_s___t.html#aed03697ef4aba27d4b08644722b84b8f", null ],
+      [ "tx_ch_busy", "struct_w_i_s_e___r_a_d_i_o___t_x___s_t_a_t_s___t.html#ace1fba9a7a362230598fd812bfcf52e4", null ],
+      [ "tx_err", "struct_w_i_s_e___r_a_d_i_o___t_x___s_t_a_t_s___t.html#a090d22a2fc809206fbd20f774c524fa9", null ],
+      [ "tx_no_ack", "struct_w_i_s_e___r_a_d_i_o___t_x___s_t_a_t_s___t.html#a323d923a0d83d3830b5a374048a12930", null ],
+      [ "tx_ok", "struct_w_i_s_e___r_a_d_i_o___t_x___s_t_a_t_s___t.html#a8378f1e2d9f045328568d917a070bef2", null ]
+    ] ],
+    [ "WISE_RADIO_RX_STATS_T", "struct_w_i_s_e___r_a_d_i_o___r_x___s_t_a_t_s___t.html", [
+      [ "crc_err", "struct_w_i_s_e___r_a_d_i_o___r_x___s_t_a_t_s___t.html#abac352d95f9b787ade97db9ff5d4027f", null ],
+      [ "fmt_err", "struct_w_i_s_e___r_a_d_i_o___r_x___s_t_a_t_s___t.html#a3bd660e5e0f62df72fff1be405293fca", null ],
+      [ "fmt_rej", "struct_w_i_s_e___r_a_d_i_o___r_x___s_t_a_t_s___t.html#af1071ab45fdef603c701ff592ea5c6bc", null ],
+      [ "rx_ok", "struct_w_i_s_e___r_a_d_i_o___r_x___s_t_a_t_s___t.html#a109eb1c583622cd474da5b4495589f06", null ]
     ] ],
     [ "WISE_RX_META_T", "struct_w_i_s_e___r_x___m_e_t_a___t.html", [
       [ "ch_frequency", "struct_w_i_s_e___r_x___m_e_t_a___t.html#aadcdcdb1db00b6137600068094d07955", null ],
@@ -168,7 +186,7 @@ var group___w_i_s_e___radio___a_p_is =
       [ "E_WHITENING_DISABLE", "group___w_i_s_e___radio___a_p_is.html#ggaec15a92bc0ae38f4269e1bb3293adda4a93d40cb4e0b03119c5d0269b854473f9", null ],
       [ "E_WHITENING_PN9", "group___w_i_s_e___radio___a_p_is.html#ggaec15a92bc0ae38f4269e1bb3293adda4a2be94bf6d461e8962f828a6121c7ce02", null ]
     ] ],
-    [ "wise_radio_chsd_init", "group___w_i_s_e___radio___a_p_is.html#gac7673811661e90c138029b84e069be27", null ],
+    [ "wise_radio_clear_stats", "group___w_i_s_e___radio___a_p_is.html#gacb433476f632012a5f4c5d6fd007f2c7", null ],
     [ "wise_radio_config", "group___w_i_s_e___radio___a_p_is.html#ga19f85295424a60776a203916fa62fd45", null ],
     [ "wise_radio_deinit", "group___w_i_s_e___radio___a_p_is.html#ga0457c771fdf65f41de8d040b7f621bd4", null ],
     [ "wise_radio_enable_modem_clk", "group___w_i_s_e___radio___a_p_is.html#ga4ef31e6ca8e1aa6ddc1be8fd05037b60", null ],
@@ -178,12 +196,15 @@ var group___w_i_s_e___radio___a_p_is =
     [ "wise_radio_get_active_rx_frame_addr", "group___w_i_s_e___radio___a_p_is.html#ga33cf05d1e7a93d9c6dd6aa8321c13dd5", null ],
     [ "wise_radio_get_channel_freq", "group___w_i_s_e___radio___a_p_is.html#ga26350a2749d1dcb1cedc1caf14f7cf19", null ],
     [ "wise_radio_get_channel_num", "group___w_i_s_e___radio___a_p_is.html#gaf9915a39f3e96048e0f7c8f745b835f7", null ],
+    [ "wise_radio_get_csma_cfg", "group___w_i_s_e___radio___a_p_is.html#gad06889bf71f0613eb1236059325b5bc9", null ],
     [ "wise_radio_get_raw_rssi", "group___w_i_s_e___radio___a_p_is.html#ga43e8395280b62a8504a9591d1c267e65", null ],
     [ "wise_radio_get_rssi", "group___w_i_s_e___radio___a_p_is.html#gaed578d574d90d1a531108d0c82bfbb94", null ],
     [ "wise_radio_get_rx_frame_info", "group___w_i_s_e___radio___a_p_is.html#gafd7ac6600ee04068fdccffd43d2c8912", null ],
     [ "wise_radio_get_rx_frame_num", "group___w_i_s_e___radio___a_p_is.html#ga48ca56c6424d3b01cd4a3ec4d14508ab", null ],
+    [ "wise_radio_get_rx_stats", "group___w_i_s_e___radio___a_p_is.html#ga14e3e5f13df36e9b6f2d7a3c298f3120", null ],
     [ "wise_radio_get_tx_pwr", "group___w_i_s_e___radio___a_p_is.html#gaeb2f6bc20ca28de6cf02ce73305048e4", null ],
     [ "wise_radio_get_tx_pwr_dbm", "group___w_i_s_e___radio___a_p_is.html#ga76eb89b219bf45c5b95cd0b1d922d58a", null ],
+    [ "wise_radio_get_tx_stats", "group___w_i_s_e___radio___a_p_is.html#gaa58c4e28c3ca2c061294dbec6fe57f00", null ],
     [ "wise_radio_get_version", "group___w_i_s_e___radio___a_p_is.html#ga71806f13fbfe1c19272f12590268e861", null ],
     [ "wise_radio_init", "group___w_i_s_e___radio___a_p_is.html#ga7c7da09f5638fe1091f14ce6899bf733", null ],
     [ "wise_radio_read_rx_frame", "group___w_i_s_e___radio___a_p_is.html#ga562188ac49af3e80bd08fe993e7d630c", null ],
@@ -192,14 +213,15 @@ var group___w_i_s_e___radio___a_p_is =
     [ "wise_radio_rx_stop", "group___w_i_s_e___radio___a_p_is.html#ga66c2d16906603349960abf07b6cd06b1", null ],
     [ "wise_radio_set_buffer", "group___w_i_s_e___radio___a_p_is.html#ga8644b094408c135cc7b03932905b484f", null ],
     [ "wise_radio_set_channel_table", "group___w_i_s_e___radio___a_p_is.html#ga12fb7e31a955dac8e3baae2729d92616", null ],
+    [ "wise_radio_set_csma_cfg", "group___w_i_s_e___radio___a_p_is.html#ga7ab1524d5bfbdff2eddbee2c47472136", null ],
     [ "wise_radio_set_evt_callback", "group___w_i_s_e___radio___a_p_is.html#gaf71ab90dc4180f53293d308a2c5c60cb", null ],
     [ "wise_radio_set_evt_enable", "group___w_i_s_e___radio___a_p_is.html#ga903470c526ab85ade34a92f06bdd0501", null ],
     [ "wise_radio_set_rx_max_frame_length", "group___w_i_s_e___radio___a_p_is.html#gad0e2b3f9d4e73e36d115c2b5e26bf1dc", null ],
     [ "wise_radio_set_rx_mode", "group___w_i_s_e___radio___a_p_is.html#ga270ccfcc2bfa1d80223e4214308e8542", null ],
-    [ "wise_radio_set_tx_csma", "group___w_i_s_e___radio___a_p_is.html#ga7b7fc4fa2c8cc935f8cb36d2fd827bfc", null ],
     [ "wise_radio_set_tx_io_mode", "group___w_i_s_e___radio___a_p_is.html#gac70e1cca056111664f424d5bb1dc971f", null ],
     [ "wise_radio_set_tx_pwr", "group___w_i_s_e___radio___a_p_is.html#gae066c80ebc703fbf9c11d83aaeda1374", null ],
     [ "wise_radio_set_tx_pwr_dbm", "group___w_i_s_e___radio___a_p_is.html#ga6fa0689b52539ce733ccccfca2a53cdf", null ],
     [ "wise_radio_set_tx_state_transition", "group___w_i_s_e___radio___a_p_is.html#gaad0e1a5a25af2722392a37b58cbef447", null ],
+    [ "wise_radio_tx_csma_en", "group___w_i_s_e___radio___a_p_is.html#gaa2807acfc9ed4f66502cb133489376b7", null ],
     [ "wise_radio_tx_frame", "group___w_i_s_e___radio___a_p_is.html#ga9ba4ef5dd3ec7a514646fb17c371b04d", null ]
 ];

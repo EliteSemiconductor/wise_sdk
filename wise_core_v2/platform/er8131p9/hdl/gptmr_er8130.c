@@ -59,6 +59,12 @@ void gptmr_set_cnt_er8130(GPTMR_T *gptmr, uint32_t cnt)
     gptmr->VALUE  = cnt;
 }
 
+/* Move the running count only; RELOAD (the period) is left as it is. */
+void gptmr_set_value_er8130(GPTMR_T *gptmr, uint32_t value)
+{
+    gptmr->VALUE = value;
+}
+
 void gptmr_set_freq_er8130(GPTMR_T *gptmr, uint32_t freq)
 {
     gptmr->RELOAD = SystemCoreClock / freq;

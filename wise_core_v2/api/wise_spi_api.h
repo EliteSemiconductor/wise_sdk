@@ -263,6 +263,12 @@ typedef enum {
 /* ================================================================== */
 
 /**
+ * @brief Dummy clock cycles an ER81xx SPI slave expects after a built-in
+ *        data command (read/write data, single/dual/quad). Fixed by hardware.
+ */
+#define WISE_SPI_SLAVE_DUMMY_CYCLES 8
+
+/**
  * @struct WISE_SPI_CONF_T
  * @brief Channel-wide SPI configuration, applied once per open.
  *
@@ -347,7 +353,10 @@ typedef struct {
     uint16_t               rx_unit_count;  /**< Number of RX units. Range 0..512; 0 means no RX. HW field RdTranCnt+1, 9 bits. */
 
     /* === dummy phase ============================================== */
-    uint8_t                dummy_len;      /**< Dummy unit count, range 1..4 (HW field DummyCnt+1, 2 bits). Used only for trans_mode WRITE_DMY_READ / READ_DMY_WRITE / DMY_WRITE / DMY_READ. */
+    uint8_t                dummy_len;      /**< Dummy unit count, range 1..4 (HW field DummyCnt+1, 2 bits). Used only for trans_mode WRITE_DMY_READ / READ_DMY_WRITE / DMY_WRITE / DMY_READ.
+                                            *   One unit is one data frame, so the dummy clock count is dummy_len * data_bit_width / IO lanes
+                                            *   (single/3-wire 1, dual 2, quad 4). Use ::wise_spi_get_dummy_len to convert a clock count.
+                                            *   Ignored by a slave receiving a built-in command, whose dummy is always 8 clocks. */
 } WISE_SPI_XFER_MSG_T;
 
 /* ==== API functions ====================================================== */
@@ -391,6 +400,8 @@ WISE_STATUS wise_spi_master_open(uint8_t spi_channel, const WISE_SPI_CONF_T *spi
  *       only. @ref WISE_SPI_IO_DUAL / @ref WISE_SPI_IO_QUAD are rejected
  *       (HW errata: multi-lane slave receive is unreliable) and return
  *       ::WISE_FAIL.
+ * @note The master must drive SCLK and CS before the slave is made ready;
+ *       see the usage restriction in ::wise_spi_slave_set_ready.
  *
  * @retval WISE_SUCCESS Channel opened successfully.
  * @retval WISE_FAIL    Operation failed (incl. dual/quad requested in slave mode).
@@ -479,6 +490,14 @@ WISE_STATUS wise_spi_msg_xfer(uint8_t spi_channel, WISE_SPI_XFER_MSG_T *msg);
  *
  * @param[in] spi_channel SPI channel index.
  *
+ * @note Usage restriction: the SCLK and CS lines must already be driven by the
+ *       master before this function is called, and must stay driven while the
+ *       slave is ready. A ready slave samples whatever is on these lines. If the
+ *       master opens its SPI port or switches its pin functions afterwards,
+ *       the slave can receive a shifted command, report a transfer end with
+ *       no data, or end a transfer early. Bring the master up first, then
+ *       call this function; call it again after the master restarts.
+ *
  * @retval WISE_SUCCESS Operation successful.
  * @retval WISE_FAIL    Operation failed.
  */
@@ -498,6 +517,30 @@ WISE_STATUS wise_spi_slave_set_ready(uint8_t spi_channel);
  *       than 512 bytes must be split into multiple transactions.
  */
 uint16_t wise_spi_slave_get_recv_count(uint8_t spi_channel);
+
+/**
+ * @brief Convert a dummy clock count into the dummy_len of ::WISE_SPI_XFER_MSG_T.
+ *
+ * SPI devices specify the dummy phase in clock cycles, while dummy_len counts
+ * data frames: clocks = dummy_len * data_bit_width / IO lanes (single/3-wire 1,
+ * dual 2, quad 4). This helper does the conversion for the configuration the
+ * channel was opened with and rejects a clock count the controller cannot
+ * generate, for example 8 clocks with 16-bit frames on a single data line.
+ *
+ * A master talking to an ER81xx SPI slave with the built-in data commands
+ * needs ::WISE_SPI_SLAVE_DUMMY_CYCLES dummy clocks in every data width and
+ * IO mode.
+ *
+ * @param[in]  spi_channel  SPI channel index. The channel must be open.
+ * @param[in]  dummy_cycles Number of dummy clock cycles wanted on the bus.
+ * @param[out] dummy_len    Receives the dummy unit count, 1..4.
+ *
+ * @retval WISE_SUCCESS       dummy_len holds a valid value.
+ * @retval WISE_INVALID_INDEX Invalid channel.
+ * @retval WISE_FAIL          Channel not open, NULL pointer, or the clock count
+ *                            cannot be generated with this configuration.
+ */
+WISE_STATUS wise_spi_get_dummy_len(uint8_t spi_channel, uint8_t dummy_cycles, uint8_t *dummy_len);
 
 /**
  * @brief Get the most recent SPI command received in slave mode.

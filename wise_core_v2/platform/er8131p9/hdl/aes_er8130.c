@@ -43,6 +43,11 @@ void aes_wait_finished_er8130(void)
     REG_W32(AES_INT_ST_ADDR, AES_INT_ST_FSH_MASK);
 }
 
+void aes_clear_status_er8130(void)
+{
+    REG_W32(AES_INT_ST_ADDR, AES_INT_ST_CCM_INVALID_MASK | AES_INT_ST_TAG_MASK | AES_INT_ST_FSH_MASK);
+}
+
 uint32_t aes_ccm_decryption_result_er8130(void)
 {
     return (REG_R32(AES_INT_ST_ADDR) & AES_INT_ST_CCM_INVALID_MASK);

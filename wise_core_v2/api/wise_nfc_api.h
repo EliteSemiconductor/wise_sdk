@@ -192,6 +192,18 @@ void wise_nfc_block_write_data(uint8_t block_idx,
                                uint32_t *tx_data_buff);
 
 /**
+ * @brief Write a URI as the first NDEF record, preserving existing records.
+ *
+ * @note Initialize and configure NFC first. If no NDEF records exist,
+ *       blocks 0..3 are initialized with the default tag header.
+ *
+ * @param[in] url Null-terminated UTF-8 URI string.
+ * @retval WISE_SUCCESS URI encoded and write issued.
+ * @retval WISE_FAIL Invalid URI/NDEF data or insufficient memory.
+ */
+WISE_STATUS wise_nfc_set_uri(const char *url);
+
+/**
  * @brief Get DPE (Digital Power Engine) status information.
  *
  * @return DPE status value (device-specific bitfield).

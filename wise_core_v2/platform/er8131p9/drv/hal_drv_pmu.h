@@ -25,7 +25,7 @@ enum {
 
 typedef void (*PMU_EVT_CALLBACK_T)(void* context);
 
-void hal_drv_pmu_set_pwr_mode(uint8_t mode);
+HAL_STATUS hal_drv_pmu_set_pwr_mode(uint8_t mode);
 void hal_drv_pmu_set_sw_reset(void);
 void hal_drv_pmu_module_clk_enable(uint32_t module_idx);
 void hal_drv_pmu_module_clk_disable(uint32_t module_idx);
@@ -35,8 +35,23 @@ void hal_drv_pmu_set_clk_src_align(uint8_t clk_src);
 void hal_drv_pmu_set_mcu_clk_factor(uint8_t clk_fact);
 void hal_drv_pmu_set_xip_clk(uint8_t clk_fac);
 void hal_drv_pmu_set_bbp_cic_clk(uint8_t osr, uint8_t dr_idx);
-void hal_drv_pmu_set_bbp_mbus_cic_clk(uint8_t dr_idx);
-void hal_drv_pmu_set_bbp_rate(uint8_t phy_mode, uint8_t mod_type, uint32_t data_rate, uint8_t mod_idx);
+void hal_drv_pmu_set_bbp_rate(uint8_t phy_mode, uint32_t data_rate);
+#if CHIP_RADIO_HAS_W_MBUS
+void hal_drv_pmu_set_bbp_cic_clk_wmbus(uint8_t dr_idx);
+void hal_drv_pmu_set_bbp_rate_wmbus(uint8_t mod_type, uint32_t data_rate);
+#else
+// WMBUS disabled: empty stubs so callers need no #if (the compiler drops the dead calls)
+static inline void hal_drv_pmu_set_bbp_cic_clk_wmbus(uint8_t dr_idx)
+{
+    (void)dr_idx;
+}
+static inline void hal_drv_pmu_set_bbp_rate_wmbus(uint8_t mod_type, uint32_t data_rate)
+{
+    (void)mod_type;
+    (void)data_rate;
+}
+#endif
+void hal_drv_pmu_set_bbp_rate_directly(uint32_t val);
 void hal_drv_pmu_set_csr_clk_gated(uint8_t on_off);
 void hal_drv_pmu_set_bod_reset_en(uint8_t enable);
 void hal_drv_pmu_set_bod_deglitch(uint8_t enable, uint8_t dg_period);

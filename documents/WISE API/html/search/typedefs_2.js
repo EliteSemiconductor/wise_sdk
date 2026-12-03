@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['i2c_5fevt_5fcallback_5ft_0',['I2C_EVT_CALLBACK_T',['../group___w_i_s_e___i2_c.html#ga9762b61abf6b5c5a6d4e8770f3762387',1,'wise_i2c_api.h']]]
+  ['gpio_5fuser_5fisr_5fcb_0',['GPIO_USER_ISR_CB',['../group___w_i_s_e___g_p_i_o.html#gae467385ffb380d8d124fe6fa021a4e24',1,'wise_gpio_api.h']]]
 ];

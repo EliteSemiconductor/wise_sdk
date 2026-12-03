@@ -24,6 +24,7 @@ int32_t hal_intf_aes_configure(uint32_t aes_direction, uint32_t aes_mode, uint32
 int32_t hal_intf_aes_start(uint32_t len, uint32_t trig_mode);
 uint32_t hal_intf_aes_ccm_decryption_result(void);
 void hal_intf_aes_wait_finished(void);
+void hal_intf_aes_clear_status(void);
 void hal_intf_aes_wait_tag_finished(void);
 int32_t hal_intf_aes_read_tag(uint32_t tags[4]);
 #endif //CHIP_CRYPTO_HAS_AES
