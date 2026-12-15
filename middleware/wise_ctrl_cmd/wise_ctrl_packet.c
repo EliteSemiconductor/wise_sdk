@@ -15,7 +15,7 @@
 
 #include "wise_ctrl_packet.h"
 
-#include "radio_lib/util_crc.h"
+#include "util_crc.h"
 
 #ifdef TARGET_HAL_CTRL
 #include "util.h"

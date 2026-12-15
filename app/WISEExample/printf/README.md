@@ -5,7 +5,8 @@ Example demonstrating redirecting C standard printf output to UART0.
 ## Features
 - Pure WISE Core API only (zero middleware).
 - Target: `er8131p9` configuration only.
-- Radio Library: Links `wise_core_v2/prebuilt_libs/libWISERadioLib_er8131p9.a`.
+- Platform Library: links `wise_core_v3/prebuilt_libs/libWISEPlatformLib_er8131p9.a` (drivers
+  and radio) and compiles only `wise_core_v3/arm_core/cm3/startup_cm3.c` of the core.
 
 ## Build Systems
 - **CMake + Ninja**: see `cmake/setup_powershell.txt`

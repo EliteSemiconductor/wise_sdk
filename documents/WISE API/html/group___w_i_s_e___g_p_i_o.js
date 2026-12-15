@@ -12,15 +12,15 @@ var group___w_i_s_e___g_p_i_o =
       [ "int_en", "struct_w_i_s_e___g_p_i_o___i_n_t___c_f_g___t.html#a787c57addef25490940f8232392eed3c", null ],
       [ "int_type", "struct_w_i_s_e___g_p_i_o___i_n_t___c_f_g___t.html#a41dfef02991fe50970c5c8bc95cae5cc", null ]
     ] ],
-    [ "GPIO_USER_ISR_CB", "group___w_i_s_e___g_p_i_o.html#gae467385ffb380d8d124fe6fa021a4e24", [
-      [ "GPIO_INT_DISABLE", "group___w_i_s_e___g_p_i_o.html#ggafaea6bb0217674fd734ec4a393dc61d8aed81bf1b50a332515d6276d638fff6a7", null ],
-      [ "GPIO_INT_ENABLE", "group___w_i_s_e___g_p_i_o.html#ggafaea6bb0217674fd734ec4a393dc61d8a59a0f0dfe6f2f859c3fea428aadaa7c3", null ],
-      [ "GPIO_INT_TYPE_LEVEL_LOW", "group___w_i_s_e___g_p_i_o.html#gga5c8b7850301c74d170c19978ac0413cdafe6f68a970c1a1590f026130c42285eb", null ],
-      [ "GPIO_INT_TYPE_LEVEL_HIGH", "group___w_i_s_e___g_p_i_o.html#gga5c8b7850301c74d170c19978ac0413cdaed71f970c44a29578c920b9ba99e98e1", null ],
-      [ "GPIO_INT_TYPE_EDGE_FALLING", "group___w_i_s_e___g_p_i_o.html#gga5c8b7850301c74d170c19978ac0413cdab23e1526f280802f11e6ef4eff5cc3f2", null ],
-      [ "GPIO_INT_TYPE_EDGE_RISING", "group___w_i_s_e___g_p_i_o.html#gga5c8b7850301c74d170c19978ac0413cda8043b2178bbd033faaf27b137b59e3cd", null ],
-      [ "GPIO_INT_TYPE_EDGE_BOTH", "group___w_i_s_e___g_p_i_o.html#gga5c8b7850301c74d170c19978ac0413cdacf8d0b33c8c75e68445c324a79b1bc16", null ],
-      [ "GPIO_INT_TYPE_NONE", "group___w_i_s_e___g_p_i_o.html#gga5c8b7850301c74d170c19978ac0413cda66310ebe50a978626e1dc70a651544f3", null ]
+    [ "GPIO_USER_ISR_CB", "group___w_i_s_e___g_p_i_o.html#ga7c920e816104a0b1013e896a03708093", [
+      [ "GPIO_INT_TYPE_LEVEL_LOW", "group___w_i_s_e___g_p_i_o.html#gga29d25532344d7ca5b02e00a4f36c1294afe6f68a970c1a1590f026130c42285eb", null ],
+      [ "GPIO_INT_TYPE_LEVEL_HIGH", "group___w_i_s_e___g_p_i_o.html#gga29d25532344d7ca5b02e00a4f36c1294aed71f970c44a29578c920b9ba99e98e1", null ],
+      [ "GPIO_INT_TYPE_EDGE_FALLING", "group___w_i_s_e___g_p_i_o.html#gga29d25532344d7ca5b02e00a4f36c1294ab23e1526f280802f11e6ef4eff5cc3f2", null ],
+      [ "GPIO_INT_TYPE_EDGE_RISING", "group___w_i_s_e___g_p_i_o.html#gga29d25532344d7ca5b02e00a4f36c1294a8043b2178bbd033faaf27b137b59e3cd", null ],
+      [ "GPIO_INT_TYPE_EDGE_BOTH", "group___w_i_s_e___g_p_i_o.html#gga29d25532344d7ca5b02e00a4f36c1294acf8d0b33c8c75e68445c324a79b1bc16", null ],
+      [ "GPIO_INT_TYPE_NONE", "group___w_i_s_e___g_p_i_o.html#gga29d25532344d7ca5b02e00a4f36c1294a66310ebe50a978626e1dc70a651544f3", null ],
+      [ "GPIO_INT_DISABLE", "group___w_i_s_e___g_p_i_o.html#gga5a65bee113b7ae3e16e2bdd144e535cfaed81bf1b50a332515d6276d638fff6a7", null ],
+      [ "GPIO_INT_ENABLE", "group___w_i_s_e___g_p_i_o.html#gga5a65bee113b7ae3e16e2bdd144e535cfa59a0f0dfe6f2f859c3fea428aadaa7c3", null ]
     ] ],
     [ "GPIO_DEBS_TIME", "group___w_i_s_e___g_p_i_o.html#gaf3691fabbf0e9fa6060a3da5890d728b", [
       [ "DEBS_TIME_31_2MS", "group___w_i_s_e___g_p_i_o.html#ggaf3691fabbf0e9fa6060a3da5890d728baaef8ca7f428f68d27722307127c80938", null ],

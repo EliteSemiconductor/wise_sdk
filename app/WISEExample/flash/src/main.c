@@ -9,7 +9,13 @@
  * @brief Simple Flash example using WISE Core APIs only (zero middleware).
  */
 
-#define TEST_FLASH_OFFSET   0x7D000U /**< User test sector offset in flash (sector-aligned). */
+/*
+ * Test sector inside the AppLoader application partition (0x10000..0x3FFFF on 512 KB flash): an application is
+ * at most 0x2E000 bytes (ldscripts FLASH length), so it ends below 0x3E000, and the partition header is in the
+ * last sector (0x3F000). Every sector from 0x40000 up belongs to the firmware update, user data, patch or file
+ * system area; 0x7D000, used here before, is the header of the user data partition.
+ */
+#define TEST_FLASH_OFFSET   0x3E000U /**< Test sector offset in flash (sector-aligned), see above. */
 
 #include "wise_core.h"
 #include "wise_tick_api.h"

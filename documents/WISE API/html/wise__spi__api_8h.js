@@ -1,7 +1,7 @@
 var wise__spi__api_8h =
 [
     [ "WISE_SPI_SLAVE_DUMMY_CYCLES", "group___w_i_s_e___s_p_i.html#ga2a8d60fe1772226d17a2e0d225ba73ba", null ],
-    [ "SPI_EVT_CALLBACK_T", "group___w_i_s_e___s_p_i.html#gaf2a63f5faffafd12d657f338485c03d1", null ],
+    [ "SPI_EVT_CALLBACK_T", "group___w_i_s_e___s_p_i.html#gaabb4b61e18f59178bc212b139755df45", null ],
     [ "SPI_STATE", "group___w_i_s_e___s_p_i.html#ga5c94794b59ef8fd0fd786422d4c07f12", [
       [ "E_SPI_STATE_OFF", "group___w_i_s_e___s_p_i.html#gga5c94794b59ef8fd0fd786422d4c07f12a53f6e3c359b57c7416ecd2f5995934a3", null ],
       [ "E_SPI_STATE_ON", "group___w_i_s_e___s_p_i.html#gga5c94794b59ef8fd0fd786422d4c07f12a598c36a78ee5c024d0161bfe3de28af7", null ]

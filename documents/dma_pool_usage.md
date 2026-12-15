@@ -1,6 +1,6 @@
 # DMA Pool 使用說明
 
-本文件說明 DMA pool 的配置與使用方式，參考 `middleware/wise_shell/commands/cmd_crypto.c`、`wise_core_v2/api/wise_core.h` 中的 DMA 巨集，以及 `app/wise_core_trunk/ldscripts/default_9006.ld` 與 `wise_core_v2/platform/subg_soc_9006/arm_core/cmsis/esmt/Source/startup_er81xx.c` 的配置與初始化流程。
+本文件說明 DMA pool 的配置與使用方式，參考 `app/WISEDemoApp/src/demo_crypto/demo_crypto_main.c`、`wise_core_v3/api/wise_core.h` 中的 DMA 巨集，以及 `app/project_template/ldscripts/default_9006.ld`（GCC）、`app/project_template/keil/er8130_9006.sct`（Keil）與 `wise_core_v3/arm_core/cm3/startup_cm3.c` 的配置與初始化流程。
 
 ## 1. 目的與概念
 
@@ -18,9 +18,9 @@ DMA 需要資料位於特定可 DMA 的 RAM 區域。專案透過 linker script 
 - **區段與符號集中管理**：DMA pool 的範圍由 linker 統一管理並在 link-time 檢查（容量、對齊、重疊），比起手動分散配置更安全可控。
 - **巨集化宣告**：讓 DMA buffer 宣告更一致，減少開發者誤放位置或忘記對齊導致 DMA 失敗的機率。
 
-## 2. 相關巨集（`wise_core_v2/api/wise_core.h`）
+## 2. 相關巨集（`wise_core_v3/api/wise_core.h`）
 
-當編譯選項定義 `DMA_POOL` 時可使用以下巨集：
+晶片有 DMA 區段時（9006 的 `esmt_chip_specific.h` 定義 `CHIP_DMA_BUFFER_SECTION`）可使用以下巨集，不需要另外定義編譯選項：
 
 - `DMA_ATTR`: 全域/檔案層級，放入 `.dma_pool`，零初始化。
 - `DMA_DATA_ATTR`: 全域/檔案層級，放入 `.dma_data`，支援初始化值。
@@ -37,9 +37,9 @@ STATIC_DMA uint8_t out[64];
 STATIC_DMA_DATA uint8_t in[64] = {0x6B, 0xC1, ...};
 ```
 
-## 3. Linker Script 配置（`app/wise_core_trunk/ldscripts/default_9006.ld`）
+## 3. Linker Script 配置（`app/project_template/ldscripts/default_9006.ld`）
 
-Linker script 定義 DMA pool 的區段與符號：
+每個 9006 專案的 GCC linker script 都定義相同的 DMA pool 區段與符號：
 
 - `.dma_data`：放 `*(.dma_data*)`
 - `.dma_bss`：放 `*(.dma_pool*)` 與 `*(.dma_buffer*)`
@@ -52,23 +52,27 @@ Linker script 定義 DMA pool 的區段與符號：
 - DMA pool 需 4-byte 對齊
 - DMA 區域不可與 heap 重疊
 
-## 4. Startup 初始化（`startup_er81xx.c`）
+Keil 的 scatter file（例如 `app/project_template/keil/er8130_9006.sct`）把 `.dma_data`、`.dma_pool`、`.dma_buffer` 放在 `RW_DMA` 區域，同樣檢查 48KB 邊界。
 
-當定義 `DMA_POOL` 時，`Reset_Handler` 會呼叫：
+## 4. Startup 初始化（`wise_core_v3/arm_core/cm3/startup_cm3.c`）
+
+GCC 建置時，`Reset_Handler` 會呼叫：
 
 - `dma_data_init()`：把 `.dma_data` 從 Flash 複製到 RAM
 - `dma_bss_init()`：把 `.dma_bss` 清為 0
 
-這與一般 `.data` / `.bss` 初始化流程一致，確保 DMA buffer 在使用前已正確初始化。
+這與一般 `.data` / `.bss` 初始化流程一致，確保 DMA buffer 在使用前已正確初始化。Keil（ARM Compiler）建置由 `__main` 的 scatter load 初始化 `RW_DMA`。
 
-## 5. 實際用法（參考 `cmd_crypto.c`）
+startup 也依工具鏈提供 DMA pool 的範圍 `g_wise_dma_pool_start`／`g_wise_dma_pool_end`（宣告在 `wise_core.h`），platform library 用它判斷 buffer 是否在 DMA pool 內。
 
-`cmd_crypto.c` 中大量使用 `STATIC_DMA_DATA` 與 `STATIC_DMA` 來確保 AES/SHA 所需的 buffer 位於 DMA pool，例如：
+## 5. 實際用法（參考 `demo_crypto_main.c`）
+
+`demo_crypto_main.c` 用 `STATIC_DMA_DATA` 放 AES 金鑰，用 `DMA_ATTR` 放輸入與加解密的 buffer，確保它們位於 DMA pool：
 
 ```c
-STATIC_DMA_DATA uint8_t aes_key[16] = { ... };
-STATIC_DMA_DATA uint8_t plaintext[64] = { ... };
-STATIC_DMA uint8_t output[64];
+STATIC_DMA_DATA const uint8_t cryptoKey[] = { ... };
+DMA_ATTR uint8_t cryptoInputBuf[CRYPTO_BUF_LEN];
+DMA_ATTR uint8_t cryptoEncBuf[CRYPTO_BUF_LEN];
 ```
 
 建議規則：
@@ -115,13 +119,12 @@ void do_crypto(void)
 
 ## 6. 使用步驟總結
 
-1. 在編譯選項中定義 `DMA_POOL`。
-2. 確認 linker script（如 `default_9006.ld`）包含 `.dma_data` / `.dma_bss` 區段與符號。
-3. 確認 startup 檔案包含 `dma_data_init()` / `dma_bss_init()`。
-4. 依需求使用 `DMA_ATTR` / `DMA_DATA_ATTR` / `STATIC_DMA` / `STATIC_DMA_DATA` 宣告 DMA buffer。
+1. 確認 linker script（GCC 的 `default_9006.ld` 或 Keil 的 `.sct`）包含上面的 DMA 區段與符號；交付專案都已包含。
+2. 初始化由 startup（`startup_cm3.c`）負責，不必另外處理。
+3. 依需求使用 `DMA_ATTR` / `DMA_DATA_ATTR` / `STATIC_DMA` / `STATIC_DMA_DATA` 宣告 DMA buffer。
 
 ## 7. 注意事項
 
 - DMA buffer 需 4-byte 對齊（linker script 有 assert）。
 - DMA pool 受硬體大小限制，超出會在 link-time 失敗。
-- 若未定義 `DMA_POOL`，這些巨集會退化為空定義（不進入 DMA pool）。
+- 晶片沒有 DMA 區段（沒有定義 `CHIP_DMA_BUFFER_SECTION`）時，這些巨集會退化為空定義（不進入 DMA pool）。

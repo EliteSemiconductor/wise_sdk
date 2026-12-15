@@ -26,7 +26,7 @@ MEMORY
  * Size configuration
  * ============================================================ */
 PROVIDE(__STACK_SIZE = DEFINED(__STACK_SIZE) ? __STACK_SIZE : 0x1000);
-PROVIDE(__HEAP_SIZE  = DEFINED(__HEAP_SIZE)  ? __HEAP_SIZE  : 0x4000);
+PROVIDE(__HEAP_SIZE  = DEFINED(__HEAP_SIZE)  ? __HEAP_SIZE  : 0x3000);
 __stack_size__ = __STACK_SIZE;
 __heap_size__  = __HEAP_SIZE;
 

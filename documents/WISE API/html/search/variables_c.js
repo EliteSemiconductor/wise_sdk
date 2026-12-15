@@ -1,21 +1,9 @@
 var searchData=
 [
-  ['magic_0',['magic',['../struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html#ad917e5952c5d1edb7b34de40b2630164',1,'WISE_ASARADC_BATT_CAL_DATA_T']]],
-  ['maincap_5flpxtal_5fi_1',['maincap_lpxtal_i',['../struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#a180a6cc9e179f40b8b3cc2ee41918b61',1,'WISE_SYS_BOARD_PROPERTY_T']]],
-  ['maincap_5flpxtal_5fo_2',['maincap_lpxtal_o',['../struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#a41b86e7878bf9489e433cbd68038ef68',1,'WISE_SYS_BOARD_PROPERTY_T']]],
-  ['maincap_5fxtal_5fi_3',['maincap_xtal_i',['../struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#add33a12361597f749b1ef7df0a8d0ac2',1,'WISE_SYS_BOARD_PROPERTY_T']]],
-  ['maincap_5fxtal_5fo_4',['maincap_xtal_o',['../struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#adcfc75e91df9ddedcfb0f6996d29cac9',1,'WISE_SYS_BOARD_PROPERTY_T']]],
-  ['matching_5ftype_5',['matching_type',['../struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#a0c0db6c46caeedfb019abe4d8c4a288b',1,'WISE_SYS_BOARD_PROPERTY_T']]],
-  ['max_5fbe_6',['max_be',['../struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a68e16dc90e74ad5f13490213acf9b85b',1,'WISE_RADIO_CCA_T']]],
-  ['max_5fpkt_5flength_7',['max_pkt_length',['../struct_w_i_s_e___r_a_d_i_o___p_k_t___f_m_t___t.html#a6891c003e9713f1827d0057f3612d079',1,'WISE_RADIO_PKT_FMT_T']]],
-  ['min_8',['min',['../struct_r_t_c___t_i_m_e___t.html#a4ea6e36a44c2fed268b5a6b652e13e64',1,'RTC_TIME_T']]],
-  ['min_5fbe_9',['min_be',['../struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a0978b47b7194c525fb7f1a3564bc0d36',1,'WISE_RADIO_CCA_T']]],
-  ['minerasesize_10',['minEraseSize',['../struct_w_i_s_e___f_l_a_s_h___i_n_f_o___t.html#ac378accf2953712aa33e4428023d3ede',1,'WISE_FLASH_INFO_T']]],
-  ['mode_11',['mode',['../struct_w_i_s_e___g_p_i_o___c_f_g___t.html#a2648824ef70c9a0cf4c88d64ff21667e',1,'WISE_GPIO_CFG_T::mode'],['../struct_w_i_s_e___p_w_m___c_o_m_m_o_n___c_o_n_f___t.html#a30a0673012bd728f91f6d312e099537f',1,'WISE_PWM_COMMON_CONF_T::mode'],['../struct_w_i_s_e___p_w_m_s_l_o_w___c_o_m_m_o_n___c_o_n_f___t.html#af0ca658f14d11afd106111ea824efcd7',1,'WISE_PWMSLOW_COMMON_CONF_T::mode'],['../struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html#a0b5b103be89cb2ad85b1473bc231ca2a',1,'WISE_ASARADC_BATT_CAL_DATA_T::mode'],['../struct_w_i_s_e___l_f_o_s_c___s_r_c___t.html#af6b0fb1c1085d661ad4e06773fba0da9',1,'WISE_LFOSC_SRC_T::mode'],['../struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#ac445092fe756877d8caf689f8cad1a04',1,'WISE_RADIO_CCA_T::mode']]],
-  ['mode_5f16k_12',['mode_16k',['../struct_w_i_s_e___l_f_o_s_c___s_r_c___t.html#a66debd7a9c1f5fc134c779c00aacfe9f',1,'WISE_LFOSC_SRC_T']]],
-  ['mode_5f32k_13',['mode_32k',['../struct_w_i_s_e___l_f_o_s_c___s_r_c___t.html#ad228b88b5e1c8f1f0f4debf485bc425e',1,'WISE_LFOSC_SRC_T']]],
-  ['mode_5fselect_14',['mode_select',['../struct_w_i_s_e___l_f_o_s_c___s_r_c___t.html#ad2ce10e60fee1a02c376959cd9a5b7d8',1,'WISE_LFOSC_SRC_T']]],
-  ['modulation_15',['modulation',['../struct_w_i_s_e___r_a_d_i_o___c_f_g___t.html#aee4cc6eebdc4e3f5fc6f85711e227062',1,'WISE_RADIO_CFG_T']]],
-  ['mosi_5fpin_16',['mosi_pin',['../struct_w_i_s_e___e_p_d___c_f_g___t.html#aeed8207593d782b9289000b14c80aab2',1,'WISE_EPD_CFG_T']]],
-  ['mv_17',['mv',['../struct_w_i_s_e___a_s_a_r_a_d_c___p_t___t.html#ad60925b3e5add09e4d315b9165d5b10d',1,'WISE_ASARADC_PT_T']]]
+  ['name_0',['name',['../structshell__command.html#ab1dcdb756648403bff3051fa169bcf91',1,'shell_command::name'],['../struct_w_i_s_e___e_p_d___i_n_f_o___t.html#a0a3648a0dcb114e654a732c7dce9618a',1,'WISE_EPD_INFO_T::name'],['../struct_w_i_s_e___e_p_d___d_r_v___s.html#a751730a87171bf280d333bc4ff70114e',1,'WISE_EPD_DRV_S::name']]],
+  ['nfcctrldata_1',['nfcCtrlData',['../demo__nfc__ctrl_8c.html#a203e6b3fef88b9433e55b36ac3a8c996',1,'demo_nfc_ctrl.c']]],
+  ['nfcctrllen_2',['nfcCtrlLen',['../demo__nfc__ctrl_8c.html#ae10e289c2ab9c899ba20c218f8048979',1,'demo_nfc_ctrl.c']]],
+  ['no_5fbus_3',['no_bus',['../struct_w_i_s_e___e_p_d___d_r_v___s.html#a44bb529589065423d7b44183f81aa1d8',1,'WISE_EPD_DRV_S']]],
+  ['nonce_4',['nonce',['../struct_w_i_s_e___a_e_s___c_c_m___e_x_t_r_a___t.html#a3b57d3a77a5544dfa2e24e5054d139eb',1,'WISE_AES_CCM_EXTRA_T']]],
+  ['nonce_5flen_5',['nonce_len',['../struct_w_i_s_e___a_e_s___c_c_m___e_x_t_r_a___t.html#a0bf5fa4f7da40f9bbb4c89c947da269e',1,'WISE_AES_CCM_EXTRA_T']]]
 ];

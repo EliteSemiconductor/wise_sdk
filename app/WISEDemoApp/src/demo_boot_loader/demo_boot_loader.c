@@ -59,9 +59,18 @@
  * @{
  */
 
-#define APP_BOOT_ADDR               0x6000 /**< Boot address of the target application image. */
+#define APP_BOOT_ADDR               0x8000 /**< Boot address of the target application image (4 KB aligned for the remap). */
 #define DEMO_APP_PROMPT             "LOADER> "
 #define LOADER_UART_BUF_SIZE        256
+
+/*
+ * The loader itself must end below APP_BOOT_ADDR, where kermit writes the application. The address is
+ * published as the absolute linker symbol __loader_app_slot, and ldscripts/default_9006.ld fails the link
+ * when the loader image (code, initialized data and RAM code) reaches it.
+ */
+#define LOADER_STR_(x)              #x
+#define LOADER_STR(x)               LOADER_STR_(x)
+__asm__(".global __loader_app_slot\n\t.set __loader_app_slot, " LOADER_STR(APP_BOOT_ADDR));
 
 uint8_t loaderUartBuf[LOADER_UART_BUF_SIZE];
 

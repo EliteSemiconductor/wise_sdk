@@ -19,9 +19,11 @@ var group___w_i_s_e___p_w_m =
     ] ],
     [ "WISE_PWM_CONF_T", "struct_w_i_s_e___p_w_m___c_o_n_f___t.html", [
       [ "common", "struct_w_i_s_e___p_w_m___c_o_n_f___t.html#a7046e2ec1bd264b2c01d3203530545c5", null ],
-      [ "freq", "struct_w_i_s_e___p_w_m___c_o_n_f___t.html#ad2e6a5e217d7b867a8ded0b8703ae7e3", null ],
-      [ "period", "struct_w_i_s_e___p_w_m___c_o_n_f___t.html#a103e418d18f302d49d39c357419256fc", null ],
-      [ "u", "struct_w_i_s_e___p_w_m___c_o_n_f___t.html#ace1df10a925861756de81d89f5178140", null ]
+      [ "u", "struct_w_i_s_e___p_w_m___c_o_n_f___t.html#afc3eaa6358848e395c1267ce6d61ead9", null ]
+    ] ],
+    [ "WISE_PWM_CONF_T::[union].u", "union_w_i_s_e___p_w_m___c_o_n_f___t_1_1_0funion_0e_8u.html", [
+      [ "freq", "union_w_i_s_e___p_w_m___c_o_n_f___t_1_1_0funion_0e_8u.html#a2a6d9aab552e52626a4f9ed0c2cec58b", null ],
+      [ "period", "union_w_i_s_e___p_w_m___c_o_n_f___t_1_1_0funion_0e_8u.html#ac2f63f08219fcc1d53e7f5ba1385f00d", null ]
     ] ],
     [ "PWM_CH_BIT", "group___w_i_s_e___p_w_m.html#ga0b45416a85d99515409672a67d98751c", null ],
     [ "PWM_MODE_T", "group___w_i_s_e___p_w_m.html#ga8f0f91f7088619404ec97c1b92b8f937", [

@@ -7,7 +7,7 @@
       "options": {
         "cwd": "${workspaceFolder}/cmake",
         "env": {
-          "PATH": "C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin;${env:PATH}"
+          "PATH": "${env:ESMT_DEV_SUITE}/tools/toolchain/gcc/bin;C:/esmt/DevSuite/tools/toolchain/gcc/bin;C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin;${env:PATH}"
         }
       },
       "command": "cmake -S . -B build -G Ninja --toolchain toolchains/arm-gcc.cmake -DARM_GCC_BIN=\"${env:ARM_GCC_BIN}\" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
@@ -19,7 +19,7 @@
       "options": {
         "cwd": "${workspaceFolder}/cmake",
         "env": {
-          "PATH": "C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin;${env:PATH}"
+          "PATH": "${env:ESMT_DEV_SUITE}/tools/toolchain/gcc/bin;C:/esmt/DevSuite/tools/toolchain/gcc/bin;C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin;${env:PATH}"
         }
       },
       "command": "cmake --build build",
@@ -35,7 +35,7 @@
       "options": {
         "cwd": "${workspaceFolder}/cmake",
         "env": {
-          "PATH": "C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin;${env:PATH}"
+          "PATH": "${env:ESMT_DEV_SUITE}/tools/toolchain/gcc/bin;C:/esmt/DevSuite/tools/toolchain/gcc/bin;C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin;${env:PATH}"
         }
       },
       "command": "cmake --build build --target clean",

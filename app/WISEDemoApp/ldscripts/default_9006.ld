@@ -214,6 +214,12 @@ SECTIONS
     __dma_data_size__ = __dma_data_end__ - __dma_data_start__;
     __dma_bss_size__  = __dma_bss_end__ - __dma_bss_start__;
     __RAM_TEXT_SIZE__ = __RAM_TEXT_END__ - __RAM_TEXT_START__;
+
+    /* End of the image in FLASH (.ram_text is the last part loaded from FLASH). A loader that writes its
+     * application at a fixed address defines __loader_app_slot (demo_boot_loader: APP_BOOT_ADDR) and must
+     * end below it; any other image is only limited by the FLASH region. */
+    __flash_image_end__ = __RAM_TEXT_FROM__ + __RAM_TEXT_SIZE__;
+    __flash_image_limit__ = DEFINED(__loader_app_slot) ? __loader_app_slot : ORIGIN(FLASH) + LENGTH(FLASH);
     
     __used_static__   = __dma_region_end__ - __data_start__;
     __used_heap__     = __HEAP_SIZE;
@@ -242,4 +248,7 @@ SECTIONS
     
     ASSERT((__StackTop & 0x7) == 0,
            "FATAL: Stack top not 8-byte aligned")
+
+    ASSERT(__flash_image_end__ <= __flash_image_limit__,
+           "FATAL: Image reaches the application slot of the loader (__loader_app_slot)")
 }

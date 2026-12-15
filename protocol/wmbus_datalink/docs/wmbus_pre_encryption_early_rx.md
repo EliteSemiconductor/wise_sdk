@@ -611,7 +611,7 @@ The principal implementation points are:
   - Radio sync notification.
   - Early-RX generation, timer, DLL snapshot, and diagnostic counters.
   - Raw and staged packed-frame TX interfaces.
-- `wise_core_v2/radio_lib/wise_radio_wmbus_api.c`
+- `wise_core_v3/platform_lib/subg_soc_9006/src/wise_radio_wmbus_api.c` (in the platform library)
   - Complete WMBus RF frame packing.
   - Packed first-block generation and finalization.
   - Packed-frame staging and RF TX start.

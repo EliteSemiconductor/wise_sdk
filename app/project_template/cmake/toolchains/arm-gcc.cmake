@@ -36,7 +36,9 @@ set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 set(CMAKE_EXECUTABLE_SUFFIX ".elf")
 
 set(_CPU "-mcpu=cortex-m3 -mthumb")
-set(CMAKE_C_FLAGS_INIT   "${_CPU} -ffunction-sections -fdata-sections")
+# Plain char is signed, as in the Eclipse configurations: GCC on Arm makes it unsigned by
+# default, which would build the same sources differently.
+set(CMAKE_C_FLAGS_INIT   "${_CPU} -fsigned-char -ffunction-sections -fdata-sections")
 set(CMAKE_ASM_FLAGS_INIT "${_CPU}")
 # newlib-nano + nosys (matches the Eclipse build); retarget.c provides the real
 # _write/_sbrk that override the nosys stubs.

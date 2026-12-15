@@ -59,7 +59,7 @@
 #endif
 
 #ifndef BOARD_40M_GAIN_CTRL_S
-#define BOARD_40M_GAIN_CTRL_S                           15
+#define BOARD_40M_GAIN_CTRL_S                           BOARD_40M_GAIN_CTRL /* gain in sleep mode; the active gain unless the board sets one */
 #endif
 
 #ifndef BOARD_40M_MAINCAP_I_EN

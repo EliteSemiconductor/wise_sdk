@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['find_5fsegment_0',['find_segment',['../wise__sys__api_8c.html#a5d15820dbe5ed6c9d96e58307301f92f',1,'wise_sys_api.c']]]
+  ['nfc_5fctrl_5fisr_5fcb_0',['nfc_ctrl_isr_cb',['../demo__nfc__ctrl_8c.html#af88617ee0676d3269ec8016c8aacb694',1,'demo_nfc_ctrl.c']]]
 ];

@@ -7,7 +7,8 @@
 #   --toolchain toolchains/armclang.cmake  (ARM Compiler 6)
 #
 # All CMake lives in this folder; the SDK source tree is untouched (referenced
-# by path). Radio = prebuilt libWISERadioLib_*.a only (it holds the weak stubs too).
+# by path). The core = the prebuilt platform library of wise_core_v3
+# (libWISEPlatformLib_*.a, radio included); only its startup is compiled.
 #
 #   cmake -S . -B build -G Ninja --toolchain toolchains/arm-gcc.cmake \
 #         -DARM_GCC_BIN="C:/.../gcc/bin"
@@ -27,26 +28,24 @@ get_filename_component(WISE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE
 set(APP_DIR  "${CMAKE_CURRENT_SOURCE_DIR}/..")
 set(SRC_DIR  "${APP_DIR}/src")
 set(PLATFORM er8131p9)
-set(RADIO_LIB "${WISE_ROOT}/wise_core_v2/prebuilt_libs/libWISERadioLib_${PLATFORM}.a")
 set(WMBUS_LIB "${WISE_ROOT}/protocol/prebuilt_libs/libWMbusDatalink.a")
 set(LD_GNU    "${APP_DIR}/ldscripts/default_9006.ld")
 set(SCT_ARM   "${APP_DIR}/keil/er8130_9006.sct")
+
+# wise_core_v3: the startup source, the include paths and the prebuilt platform library
+# (radio included), as in the Eclipse configurations. See wise_core_v3/wise_core_v3.cmake.
+include(${WISE_ROOT}/wise_core_v3/wise_core_v3.cmake)
 
 # ---------------------------------------------------------------------------
 # Common source set + includes. Compiled PER DEMO (not a shared lib) because
 # PLATFORM_COMPONENTS_FILE changes the feature config of these very sources.
 # ---------------------------------------------------------------------------
 file(GLOB COMMON_SRC CONFIGURE_DEPENDS
-    ${WISE_ROOT}/wise_core_v2/api/*.c
-    ${WISE_ROOT}/wise_core_v2/core_utils/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/hal_intf/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/arm_core/cmsis/esmt/Source/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/drv/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/hdl/*.c
     ${WISE_ROOT}/middleware/wise_shell_v2/src/*.c
     ${WISE_ROOT}/middleware/wise_shell_v2/intf/*.c
 )
 list(APPEND COMMON_SRC
+    ${WISE_CORE_V3_SRC}
     ${WISE_ROOT}/middleware/retarget/retarget.c
     ${WISE_ROOT}/middleware/wise_system/wise_common.c
     ${WISE_ROOT}/middleware/wise_system/wise_event.c
@@ -60,10 +59,7 @@ set(COMMON_INC
     ${WISE_ROOT}/boards
     ${WISE_ROOT}/middleware ${WISE_ROOT}/middleware/wise_system ${WISE_ROOT}/middleware/retarget
     ${WISE_ROOT}/middleware/wise_shell_v2 ${WISE_ROOT}/middleware/wise_shell_v2/src ${WISE_ROOT}/middleware/wise_shell_v2/intf
-    ${WISE_ROOT}/wise_core_v2 ${WISE_ROOT}/wise_core_v2/api ${WISE_ROOT}/wise_core_v2/core_utils
-    ${WISE_ROOT}/wise_core_v2/platform/hal_intf
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM} ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/arm_core
-    ${WISE_ROOT}/wise_core_v2/radio_lib ${WISE_ROOT}/wise_core_v2/radio_lib/${PLATFORM}
+    ${WISE_CORE_V3_INC}
 )
 # every demo folder on the include path (demos include their own headers)
 file(GLOB _demo_dirs LIST_DIRECTORIES true ${SRC_DIR}/demo_*)
@@ -98,7 +94,7 @@ function(wise_leniency tgt)
 endfunction()
 wise_leniency(mbedtls)
 
-function(wise_link_and_bin tgt)
+function(wise_link_and_bin tgt sct)
     set(_bin "$<TARGET_FILE_DIR:${tgt}>/${tgt}.bin")
     if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
         target_link_options(${tgt} PRIVATE
@@ -109,8 +105,8 @@ function(wise_link_and_bin tgt)
             COMMAND "${CMAKE_SIZE}" "$<TARGET_FILE:${tgt}>" VERBATIM)
     elseif(CMAKE_C_COMPILER_ID STREQUAL "ARMClang")
         target_link_options(${tgt} PRIVATE
-            --cpu=Cortex-M3 "--scatter=${SCT_ARM}" --map --info=summarysizes)
-        set_target_properties(${tgt} PROPERTIES LINK_DEPENDS "${SCT_ARM}")
+            --cpu=Cortex-M3 "--scatter=${sct}" --map --info=summarysizes)
+        set_target_properties(${tgt} PROPERTIES LINK_DEPENDS "${sct}")
         add_custom_command(TARGET ${tgt} POST_BUILD
             COMMAND "${FROMELF}" --bin --output "${_bin}" "$<TARGET_FILE:${tgt}>" VERBATIM)
     else()
@@ -118,9 +114,17 @@ function(wise_link_and_bin tgt)
     endif()
 endfunction()
 
-# add_wise_demo(NAME CONFIG <hdr> STACK <0xNNN> SRCDIR <folder> TIER <simple|loader|timerhub|rtos|wmbus> [DEFINES ...])
+# add_wise_demo(NAME CONFIG <hdr> STACK <0xNNN> SRCDIR <folder> TIER <simple|loader|timerhub|rtos|wmbus>
+#               [HEAP <0xNNNN>] [SCT <armclang scatter>] [DEFINES ...])
+# HEAP defaults to 0x4000; SCT defaults to keil/er8130_9006.sct, whose heap is also 0x4000.
 function(add_wise_demo NAME)
-    cmake_parse_arguments(D "" "CONFIG;STACK;SRCDIR;TIER" "DEFINES" ${ARGN})
+    cmake_parse_arguments(D "" "CONFIG;STACK;HEAP;SCT;SRCDIR;TIER" "DEFINES" ${ARGN})
+    if(NOT D_HEAP)
+        set(D_HEAP 0x4000)
+    endif()
+    if(NOT D_SCT)
+        set(D_SCT "${SCT_ARM}")
+    endif()
 
     file(GLOB _demo_src CONFIGURE_DEPENDS ${SRC_DIR}/${D_SRCDIR}/*.c)
     set(_extra_src "")
@@ -174,13 +178,14 @@ function(add_wise_demo NAME)
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/out/${NAME}")
     target_include_directories(${NAME} PRIVATE ${COMMON_INC} ${_extra_inc})
     target_compile_definitions(${NAME} PRIVATE
-        __STACK_SIZE=${D_STACK} __HEAP_SIZE=0x4000 TARGET_APP
+        __STACK_SIZE=${D_STACK} __HEAP_SIZE=${D_HEAP} TARGET_APP
         "PLATFORM_COMPONENTS_FILE=\"${D_CONFIG}\""
         ${D_DEFINES})
     target_compile_options(${NAME} PRIVATE -std=gnu11)
-    target_link_libraries(${NAME} PRIVATE "${RADIO_LIB}" ${_extra_lib})
+    # the platform library last: libWMbusDatalink.a calls into it
+    target_link_libraries(${NAME} PRIVATE ${_extra_lib} "${WISE_CORE_V3_LIB}")
     wise_leniency(${NAME})
-    wise_link_and_bin(${NAME})
+    wise_link_and_bin(${NAME} "${D_SCT}")
 endfunction()
 
 # ---------------------------------------------------------------------------
@@ -211,5 +216,7 @@ add_wise_demo(demo_freeRTOS    CONFIG components_demo_rtos.h      STACK 0x800  S
 add_wise_demo(demo_wmbus_phy_meter       CONFIG components_demo_wmbus.h STACK 0x800  SRCDIR demo_wmbus      TIER wmbus DEFINES WISE_WMBUS_SW_HELPER WISE_LOG_LEVEL=2 WMBUS_DEMO_PHY_METER)
 add_wise_demo(demo_wmbus_phy_other       CONFIG components_demo_wmbus.h STACK 0x800  SRCDIR demo_wmbus      TIER wmbus DEFINES WISE_WMBUS_SW_HELPER WISE_LOG_LEVEL=2 WMBUS_DEMO_PHY_OTHER)
 add_wise_demo(demo_wmbus_link_meter      CONFIG components_demo_wmbus.h STACK 0x1000 SRCDIR demo_wmbus_link TIER wmbus DEFINES WISE_WMBUS_SW_HELPER WISE_LOG_LEVEL=2 WMBUS_DEMO_LINK_METER)
-add_wise_demo(demo_wmbus_link_other      CONFIG components_demo_wmbus.h STACK 0x800  SRCDIR demo_wmbus_link TIER wmbus DEFINES WISE_WMBUS_SW_HELPER WISE_LOG_LEVEL=2 WMBUS_DEMO_LINK_OTHER)
+# The gateway's wM-Bus datalink allocates its 5-connection table (about 20 KB) from the heap at start.
+add_wise_demo(demo_wmbus_link_other      CONFIG components_demo_wmbus.h STACK 0x800  SRCDIR demo_wmbus_link TIER wmbus DEFINES WISE_WMBUS_SW_HELPER WISE_LOG_LEVEL=2 WMBUS_DEMO_LINK_OTHER
+              HEAP 0x6000 SCT ${APP_DIR}/keil/er8130_9006_wmbus_gw.sct)
 add_wise_demo(demo_wmbus_phy_meter_sleep CONFIG components_demo_wmbus.h STACK 0x800  SRCDIR demo_wmbus      TIER wmbus DEFINES WISE_WMBUS_SW_HELPER WISE_LOG_LEVEL=2 WMBUS_DEMO_PHY_METER_PD)

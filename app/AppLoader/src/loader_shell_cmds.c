@@ -4,10 +4,14 @@
  *
  */
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
 #include "wise_core.h"
 #include "wise.h"
 #include "loader_shell_cmds.h"
-#include "shell_commands.h"
+#include "wise_shell_v2/src/shell.h"
 #include "wise_sys_api.h"
 #include "wise_tick_api.h"
 #include "wise_file_system.h"
@@ -16,47 +20,21 @@
 #define LOADER_CMD_BUFFER_LEN 256
 #define INVALID_PARAM_MESSAGE "Invalid parameters\nUsage:\n"
 
+/* Print and flush at once: the callers then wait on the UART (console check, kermit). */
+#define loader_print(...)                                                                                                                            \
+    do {                                                                                                                                             \
+        printf(__VA_ARGS__);                                                                                                                         \
+        fflush(stdout);                                                                                                                              \
+    } while (0)
+
 uint8_t cmdTmpBuf[LOADER_CMD_BUFFER_LEN];
-
-#if MIDDLEWARE_WISE_FLASH_FILESYSTEM
-int FileSystemCommandHandler(int argc, char **argv);
-#endif
-
-int KermitCommandhandler(int argc, char **argv);
-int ResetCommandHandler(int argc, char **argv);
-int DumpCommandHandler(int argc, char **argv);
-
-const struct shellCommand extCmdTable[] = {
-    // basic command set
-    {"help", "help", _helpCmd},
-
-#if MIDDLEWARE_WISE_FLASH_FILESYSTEM
-    // file system cmds for apploader
-    {"fs", "fs cmds", FileSystemCommandHandler},
-#endif
-
-    //kermit loader
-    {"kermit", "start kermit receiver", KermitCommandhandler},
-
-    //
-    {"reset", "do chip reset", ResetCommandHandler},
-
-    //
-    {"dump", "dump buffer", DumpCommandHandler},
-};
-
-void loader_shell_cmd_init()
-{
-    shlcmd_set_ext_cmd_table(extCmdTable,
-                             sizeof(extCmdTable) / sizeof(struct shellCommand));
-}
 
 int loader_shell_cmd_check()
 {
     uint32_t checkCount = 3;
     uint32_t hitCounter = 0;
 
-    shell_output("Press 'cccc' to enter console...\n");
+    loader_print("Press 'cccc' to enter console...\n");
 
     while (checkCount--) {
         uint32_t startTick = wise_tick_get_counter();
@@ -66,7 +44,7 @@ int loader_shell_cmd_check()
             uint32_t now = wise_tick_get_counter();
 
             if ((now - startTick) >= MS_TO_CLK(1000)) {
-                shell_output(".");
+                loader_print(".");
                 break;
             }
 
@@ -74,9 +52,11 @@ int loader_shell_cmd_check()
                 (wise_uart_read_char(STDIO_UART_PORT, &inputC) != WISE_FAIL)) {
                 wise_uart_write_char(STDIO_UART_PORT, inputC);
 
+                /* Take all four: a 'c' left for the shell would come back inside a
+                   redrawn prompt line instead of as plain "cccc". */
                 if (inputC == 'c') {
                     hitCounter++;
-                    if (hitCounter >= 3) {
+                    if (hitCounter >= 4) {
                         return E_LOADER_CONSOLE;
                     }
                 }
@@ -87,28 +67,51 @@ int loader_shell_cmd_check()
     return E_LOADER_NORMAL_BOOT;
 }
 
+//====== help =========//
+static int _helpCmd(int argc, char **argv)
+{
+    size_t cmdCount                    = 0;
+    const shell_command_t *const *cmds = shell_get_commands(&cmdCount);
+
+    (void)argc;
+
+    printf("Usage: %s [subcommand]\n", argv[0]);
+    for (size_t i = 0; i < cmdCount; i++) {
+        if (cmds[i] && cmds[i]->name) {
+            printf("   %-12s %s\n", cmds[i]->name, cmds[i]->help ? cmds[i]->help : "");
+        }
+    }
+
+    return 0;
+}
+
+SHELL_CMD_AUTO(help, _helpCmd, "help");
+
 #if MIDDLEWARE_WISE_FLASH_FILESYSTEM
 //====== FS command implementations =========//
+/* Subcommands get argv[0] = their own name, so "fs dump a b" arrives as dump a b. */
 static int _fsFormatCmd(int argc, char **argv)
 {
-    if (argc == 2) {
+    (void)argv;
+
+    if (argc == 1) {
         wise_fs_create_default();
-        return SHLCMD_HIST | SHLCMD_DONE;
     } else {
-        shell_output("input error!\n");
-        return SHLCMD_HIST | SHLCMD_DONE;
+        loader_print("input error!\n");
     }
+    return 0;
 }
 
 static int _fsInfoCmd(int argc, char **argv)
 {
-    if (argc == 2) {
+    (void)argv;
+
+    if (argc == 1) {
         wise_fs_debug_info();
-        return SHLCMD_HIST | SHLCMD_DONE;
     } else {
-        shell_output("input error!\n");
-        return SHLCMD_HIST | SHLCMD_DONE;
+        loader_print("input error!\n");
     }
+    return 0;
 }
 
 static int _fsDumpCmd(int argc, char **argv)
@@ -116,9 +119,9 @@ static int _fsDumpCmd(int argc, char **argv)
     uint32_t offset;
     uint32_t size;
 
-    if (argc == 4) {
-        offset = strtoul(argv[2], NULL, 16);
-        size   = strtoul(argv[3], NULL, 16);
+    if (argc == 3) {
+        offset = strtoul(argv[1], NULL, 16);
+        size   = strtoul(argv[2], NULL, 16);
 
         while (size) {
             uint32_t readLen = size > 256 ? 256 : size;
@@ -129,29 +132,20 @@ static int _fsDumpCmd(int argc, char **argv)
             size   -= readLen;
             offset += readLen;
         }
-
-        return SHLCMD_HIST | SHLCMD_DONE;
     } else {
-        shell_output("input error!\n");
-        shell_output("usage: fs dump addr(hex) size(hex)\n");
-        return SHLCMD_HIST | SHLCMD_DONE;
+        loader_print("input error!\n");
+        loader_print("usage: fs dump addr(hex) size(hex)\n");
     }
+    return 0;
 }
 
-
-static const struct shellCommand m_fsCmdList[] = {
-    {"help", "file system function", _helpCmd},
-    {"format", "create default partitions", _fsFormatCmd},
-    {"info", "list partition info", _fsInfoCmd},
-    {"dump", "dump flash contents", _fsDumpCmd},
+static const shell_command_t m_fsCmdList[] = {
+    SHELL_CMD(format, _fsFormatCmd, "create default partitions"),
+    SHELL_CMD(info, _fsInfoCmd, "list partition info"),
+    SHELL_CMD(dump, _fsDumpCmd, "dump flash contents"),
 };
 
-int FileSystemCommandHandler(int argc, char **argv)
-{
-    return commonCommandHandler(argc, argv, m_fsCmdList,
-                                sizeof(m_fsCmdList) /
-                                    sizeof(struct shellCommand));
-}
+SHELL_CMD_GROUP_AUTO(fs, m_fsCmdList, "fs cmds");
 #endif
 
 #if (MIDDLEWARE_WISE_FLASH_FILESYSTEM == 0)
@@ -182,7 +176,8 @@ static uint16_t _flashCrc(uint32_t addr, uint32_t len)
 }
 #endif
 
-int KermitCommandhandler(int argc, char **argv)
+//====== kermit loader =========//
+static int KermitCommandhandler(int argc, char **argv)
 {
     uint32_t rxDataLen   = 0;
     uint16_t rxDataCrc   = 0;
@@ -219,23 +214,23 @@ int KermitCommandhandler(int argc, char **argv)
 
         wise_fs_get_fs_info(&fsInfo);
         if ((fsInfo.storageSize == 0) || (fsInfo.eraseSize == 0)) {
-            shell_output("Invalid flash info\n");
+            loader_print("Invalid flash info\n");
             goto finish;
         }
 
         if ((param >= 0) && (param < fsInfo.parNum)) {
             if (param == 0) {
-                shell_output("AppLoader cannot be updapted\n");
+                loader_print("AppLoader cannot be updated\n");
                 goto finish;
             }
         } else {
-            shell_output("Invalid parition index\n");
+            loader_print("Invalid partition index\n");
             goto finish;
         }
 
         kermitParam = param;
 #else
-        shell_output("File system module not enabled, use: kermit flash\n");
+        loader_print("File system module not enabled, use: kermit flash\n");
         goto finish;
 #endif
     } break;
@@ -243,25 +238,25 @@ int KermitCommandhandler(int argc, char **argv)
     case E_KERMIT_TARGET_FLASH: {
 #if MIDDLEWARE_WISE_FLASH_FILESYSTEM
         /* APP_BOOT_ADDR lies inside this loader when the file system is used */
-        shell_output("Not supported with the file system, use: kermit fs [partition]\n");
+        loader_print("Not supported with the file system, use: kermit fs [partition]\n");
         goto finish;
 #else
         if ((argc >= 3) && (param != APP_BOOT_ADDR)) {
-            shell_output("Address 0x%08lx ignored\n", param);
+            loader_print("Address 0x%08lx ignored\n", param);
         }
-        shell_output("Kermit loading address - 0x%08x\n", APP_BOOT_ADDR);
+        loader_print("Kermit loading address - 0x%08x\n", APP_BOOT_ADDR);
         kermitParam = APP_BOOT_ADDR;
 #endif
     } break;
 
     default:
-        shell_output("RAM target not supported\n");
+        loader_print("RAM target not supported\n");
         goto finish;
         break;
     }
 
     if (WISE_SUCCESS != wise_kermit_init(target, kermitParam, STDIO_UART_PORT)) {
-        shell_output("Failed to start kermit\n");
+        loader_print("Failed to start kermit\n");
         goto finish;
     }
 
@@ -269,49 +264,58 @@ int KermitCommandhandler(int argc, char **argv)
     wise_kermit_set_flash_limit(_appFlashEnd());
 #endif
 
-    shell_output("Start kermit receiver\n");
+    loader_print("Start kermit receiver\n");
     if (WISE_SUCCESS != wise_kermit_load(&rxDataLen, &rxDataCrc)) {
-        shell_output("Failed to receive the image\n");
+        loader_print("Failed to receive the image\n");
         goto finish;
     }
 
 #if MIDDLEWARE_WISE_FLASH_FILESYSTEM
     if (WISE_SUCCESS == wise_fs_par_update_info(param, rxDataLen, rxDataCrc)) {
-        shell_output("partition %d update finished\n", param);
+        loader_print("partition %d update finished\n", param);
     } else {
-        shell_output("CRC error\n");
+        loader_print("CRC error\n");
     }
 #else
     if (_flashCrc(APP_BOOT_ADDR, rxDataLen) == rxDataCrc) {
-        shell_output("flash update finished, %lu bytes\n", rxDataLen);
+        loader_print("flash update finished, %lu bytes\n", rxDataLen);
     } else {
-        shell_output("CRC error\n");
+        loader_print("CRC error\n");
     }
 #endif
 
 finish:
-    return SHLCMD_HIST | SHLCMD_DONE;
+    return 0;
 
 help:
-    shell_output(INVALID_PARAM_MESSAGE);
+    loader_print(INVALID_PARAM_MESSAGE);
 #if MIDDLEWARE_WISE_FLASH_FILESYSTEM
-    shell_output("  kermit fs [partition]\n");
+    loader_print("  kermit fs [partition]\n");
 #else
-    shell_output("  kermit flash\n");
+    loader_print("  kermit flash\n");
 #endif
-    return SHLCMD_HIST | SHLCMD_DONE;
+    return 0;
 }
 
-int ResetCommandHandler(int argc, char **argv)
+SHELL_CMD_AUTO(kermit, KermitCommandhandler, "start kermit receiver");
+
+//====== reset =========//
+static int ResetCommandHandler(int argc, char **argv)
 {
+    (void)argc;
+    (void)argv;
+
     wise_sys_chip_reset();
     //wise_sys_reset();
 
-    shell_output("failed to chip reset\n");
-    return SHLCMD_HIST | SHLCMD_DONE;
+    loader_print("failed to chip reset\n");
+    return 0;
 }
 
-int DumpCommandHandler(int argc, char **argv)
+SHELL_CMD_AUTO(reset, ResetCommandHandler, "do chip reset");
+
+//====== dump =========//
+static int DumpCommandHandler(int argc, char **argv)
 {
     uint32_t addr   = 0;
     uint32_t length = 0;
@@ -324,10 +328,12 @@ int DumpCommandHandler(int argc, char **argv)
     length = strtoul(argv[2], NULL, 16);
 
     dump_buffer(addr, length);
-    return SHLCMD_HIST | SHLCMD_DONE;
+    return 0;
 
 help:
-    shell_output(INVALID_PARAM_MESSAGE);
-    shell_output("  dump [addr_hex] [length_hex]\n");
-    return SHLCMD_HIST | SHLCMD_DONE;
+    loader_print(INVALID_PARAM_MESSAGE);
+    loader_print("  dump [addr_hex] [length_hex]\n");
+    return 0;
 }
+
+SHELL_CMD_AUTO(dump, DumpCommandHandler, "dump buffer");

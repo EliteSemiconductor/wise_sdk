@@ -252,7 +252,7 @@ int main(void)
     printf("  Pulse Count: %u\n", pwmslow_conf.common.oneshot_num);
 
     /* Register callback for oneshot completion */
-    st = wise_pwmslow_register_callback(PWMSLOW_EVENT_TRIGGER, demo_pwmslow_callback, NULL);
+    st = wise_pwmslow_register_callback(WISE_PWMSLOW_EVENT_TRIGGER, demo_pwmslow_callback, NULL);
     if (st != WISE_SUCCESS) {
         printf("[ERR] PWMSLOW callback registration failed\n");
         return 0;

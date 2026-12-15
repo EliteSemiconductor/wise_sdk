@@ -1,13 +1,20 @@
 var searchData=
 [
-  ['len_0',['len',['../group___w_i_s_e___i2_c.html#ga34619c28fcc584c95517364050e68075',1,'WISE_I2C_XFER_MSG_T']]],
-  ['length_1',['length',['../struct_w_i_s_e___b_u_f_f_e_r___t.html#adfe8599ea8258a3d07ec75bd6be409e0',1,'WISE_BUFFER_T::length'],['../struct_w_i_s_e___a_e_s___d_a_t_a___t.html#a0ef770802f21ad1cac2dea4e8487f78e',1,'WISE_AES_DATA_T::length']]],
-  ['length_5fbit_5foffset_2',['length_bit_offset',['../struct_w_i_s_e___r_a_d_i_o___p_h_r___t.html#af0d8778051256fee83830b566d672548',1,'WISE_RADIO_PHR_T']]],
-  ['length_5fbit_5fsize_3',['length_bit_size',['../struct_w_i_s_e___r_a_d_i_o___p_h_r___t.html#a432e29b576c40ac875847c5aa48719d5',1,'WISE_RADIO_PHR_T']]],
-  ['lfoscconfig_4',['lfoscConfig',['../wise__sys__api_8c.html#a7ccf9ec779347b4cd0d390175cac4ea8',1,'wise_sys_api.c']]],
-  ['lo_5fmv_5',['lo_mv',['../struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l2___t.html#a7256c8ea936e652bd36b332586111ca1',1,'WISE_ASARADC_BATT_CAL2_T']]],
-  ['lo_5fraw_6',['lo_raw',['../struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l2___t.html#a311cae201fdeb6e3ae9ae69c906c21b7',1,'WISE_ASARADC_BATT_CAL2_T']]],
-  ['lock_5fmode_7',['lock_mode',['../struct_w_i_s_e___n_f_c___c_f_g___t.html#a3907b7b0cc6e4464e61d24d806b64763',1,'WISE_NFC_CFG_T']]],
-  ['long_5faddr_8',['long_addr',['../struct_w_i_s_e___r_a_d_i_o___i_e_e_e802154___addr_config__t.html#a608e07b1c48c17e96e4b921cd788aac6',1,'WISE_RADIO_IEEE802154_AddrConfig_t']]],
-  ['low_5factive_5fen_9',['low_active_en',['../struct_w_i_s_e___p_w_m___c_o_m_m_o_n___c_o_n_f___t.html#a07d1a1cd62c2817af24e65da3856287e',1,'WISE_PWM_COMMON_CONF_T::low_active_en'],['../struct_w_i_s_e___p_w_m_s_l_o_w___c_o_m_m_o_n___c_o_n_f___t.html#aa810dda1b4363b11b39652a425990796',1,'WISE_PWMSLOW_COMMON_CONF_T::low_active_en']]]
+  ['magic_0',['magic',['../struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html#ad917e5952c5d1edb7b34de40b2630164',1,'WISE_ASARADC_BATT_CAL_DATA_T']]],
+  ['maincap_5flpxtal_5fi_1',['maincap_lpxtal_i',['../struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#a180a6cc9e179f40b8b3cc2ee41918b61',1,'WISE_SYS_BOARD_PROPERTY_T']]],
+  ['maincap_5flpxtal_5fo_2',['maincap_lpxtal_o',['../struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#a41b86e7878bf9489e433cbd68038ef68',1,'WISE_SYS_BOARD_PROPERTY_T']]],
+  ['maincap_5fxtal_5fi_3',['maincap_xtal_i',['../struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#add33a12361597f749b1ef7df0a8d0ac2',1,'WISE_SYS_BOARD_PROPERTY_T']]],
+  ['maincap_5fxtal_5fo_4',['maincap_xtal_o',['../struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#adcfc75e91df9ddedcfb0f6996d29cac9',1,'WISE_SYS_BOARD_PROPERTY_T']]],
+  ['matching_5ftype_5',['matching_type',['../struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#a0c0db6c46caeedfb019abe4d8c4a288b',1,'WISE_SYS_BOARD_PROPERTY_T']]],
+  ['max_5fbe_6',['max_be',['../struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a68e16dc90e74ad5f13490213acf9b85b',1,'WISE_RADIO_CCA_T']]],
+  ['max_5fpkt_5flength_7',['max_pkt_length',['../struct_w_i_s_e___r_a_d_i_o___p_k_t___f_m_t___t.html#a6891c003e9713f1827d0057f3612d079',1,'WISE_RADIO_PKT_FMT_T']]],
+  ['min_8',['min',['../struct_r_t_c___t_i_m_e___t.html#a4ea6e36a44c2fed268b5a6b652e13e64',1,'RTC_TIME_T']]],
+  ['min_5fbe_9',['min_be',['../struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#a0978b47b7194c525fb7f1a3564bc0d36',1,'WISE_RADIO_CCA_T']]],
+  ['minerasesize_10',['minEraseSize',['../struct_w_i_s_e___f_l_a_s_h___i_n_f_o___t.html#ac378accf2953712aa33e4428023d3ede',1,'WISE_FLASH_INFO_T']]],
+  ['mode_11',['mode',['../struct_w_i_s_e___g_p_i_o___c_f_g___t.html#a2648824ef70c9a0cf4c88d64ff21667e',1,'WISE_GPIO_CFG_T::mode'],['../struct_w_i_s_e___p_w_m___c_o_m_m_o_n___c_o_n_f___t.html#a30a0673012bd728f91f6d312e099537f',1,'WISE_PWM_COMMON_CONF_T::mode'],['../struct_w_i_s_e___p_w_m_s_l_o_w___c_o_m_m_o_n___c_o_n_f___t.html#af0ca658f14d11afd106111ea824efcd7',1,'WISE_PWMSLOW_COMMON_CONF_T::mode'],['../struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html#a0b5b103be89cb2ad85b1473bc231ca2a',1,'WISE_ASARADC_BATT_CAL_DATA_T::mode'],['../struct_w_i_s_e___l_f_o_s_c___s_r_c___t.html#ada721c32fc66fc7c9def4eebbd4e75e9',1,'WISE_LFOSC_SRC_T::mode'],['../struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#ac445092fe756877d8caf689f8cad1a04',1,'WISE_RADIO_CCA_T::mode']]],
+  ['mode_5f16k_12',['mode_16k',['../union_w_i_s_e___l_f_o_s_c___s_r_c___t_1_1_0funion_0e_8mode.html#af5e8e65e5e4890a638622e12a9b43839',1,'WISE_LFOSC_SRC_T::[union].mode']]],
+  ['mode_5f32k_13',['mode_32k',['../union_w_i_s_e___l_f_o_s_c___s_r_c___t_1_1_0funion_0e_8mode.html#a2d357c236a58fc1d2adf76d345784baf',1,'WISE_LFOSC_SRC_T::[union].mode']]],
+  ['mode_5fselect_14',['mode_select',['../union_w_i_s_e___l_f_o_s_c___s_r_c___t_1_1_0funion_0e_8mode.html#a9065318952d04bd6d49f9aa9205c6a34',1,'WISE_LFOSC_SRC_T::[union].mode']]],
+  ['modulation_15',['modulation',['../struct_w_i_s_e___r_a_d_i_o___c_f_g___t.html#aee4cc6eebdc4e3f5fc6f85711e227062',1,'WISE_RADIO_CFG_T']]],
+  ['mosi_5fpin_16',['mosi_pin',['../struct_w_i_s_e___e_p_d___c_f_g___t.html#aeed8207593d782b9289000b14c80aab2',1,'WISE_EPD_CFG_T']]]
 ];

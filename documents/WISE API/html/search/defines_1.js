@@ -1,6 +1,27 @@
 var searchData=
 [
-  ['bach_5fconsole_5fprompt_0',['BACH_CONSOLE_PROMPT',['../shell_8h.html#a9a23d366c588b2e1ea8a1d0bb7cd043f',1,'shell.h']]],
-  ['backspace_1',['BACKSPACE',['../shell_8h.html#a629568514359445d2fbda71d70eeb1ce',1,'shell.h']]],
-  ['boot_5finfo_5flen_2',['BOOT_INFO_LEN',['../wise__flash__api_8c.html#ad2bdfb9f28e6ceba420d45cffb4c83bc',1,'wise_flash_api.c']]]
+  ['ansi_5fclear_5fline_0',['ANSI_CLEAR_LINE',['../shell_8h.html#a98051331efc7fbe841adfaa6e359a26a',1,'shell.h']]],
+  ['ansi_5fclear_5fscreen_1',['ANSI_CLEAR_SCREEN',['../shell_8h.html#a4bda262c39a1cce7632b62644fdee97b',1,'shell.h']]],
+  ['ansi_5fcursor_5fcol1_2',['ANSI_CURSOR_COL1',['../shell_8h.html#a553d03edf467dfb9a4c69c329d613f90',1,'shell.h']]],
+  ['ansi_5fcursor_5fdown_3',['ANSI_CURSOR_DOWN',['../shell_8h.html#ad52e579005e90516ed1e7b18ac3b3215',1,'shell.h']]],
+  ['ansi_5fcursor_5fleft_4',['ANSI_CURSOR_LEFT',['../shell_8h.html#ab4fc8f34cc7e3b4b32035605f6fcedf9',1,'shell.h']]],
+  ['ansi_5fcursor_5fright_5',['ANSI_CURSOR_RIGHT',['../shell_8h.html#a552e4dda434cca9e6e4c4ce6caa8765e',1,'shell.h']]],
+  ['ansi_5fcursor_5fup_6',['ANSI_CURSOR_UP',['../shell_8h.html#a81da00f2b965a4cc761fd6087cf13bf7',1,'shell.h']]],
+  ['ansi_5freset_7',['ANSI_RESET',['../shell_8h.html#af77a445894f2f750d43cf2182cd29e55',1,'shell.h']]],
+  ['ansi_5freverse_8',['ANSI_REVERSE',['../shell_8h.html#ac423db26b82c1e6f0a8162edc0900013',1,'shell.h']]],
+  ['ascii_5fbel_9',['ASCII_BEL',['../shell_8h.html#aaced5820037559ab6f7fdd7d3256bc1f',1,'shell.h']]],
+  ['ascii_5fbs_10',['ASCII_BS',['../shell_8h.html#a74cfd0b97396b41e6cbb25de858ece5b',1,'shell.h']]],
+  ['ascii_5fcr_11',['ASCII_CR',['../shell_8h.html#a089ed4925403ab02a05e603967c74579',1,'shell.h']]],
+  ['ascii_5fdel_12',['ASCII_DEL',['../shell_8h.html#a3bb28e223b7c203113dc8c0387d43b36',1,'shell.h']]],
+  ['ascii_5fenq_13',['ASCII_ENQ',['../shell_8h.html#aa463742642d45497f16a00651016aa66',1,'shell.h']]],
+  ['ascii_5feot_14',['ASCII_EOT',['../shell_8h.html#a3f12e7ac50742a3e7883ff43883e301b',1,'shell.h']]],
+  ['ascii_5fesc_15',['ASCII_ESC',['../shell_8h.html#af499a0b34ddf61832ae3dab05677ac7b',1,'shell.h']]],
+  ['ascii_5fetx_16',['ASCII_ETX',['../shell_8h.html#a3dd933f3d08e02cdd26362b140ec205e',1,'shell.h']]],
+  ['ascii_5fff_17',['ASCII_FF',['../shell_8h.html#a0c327eae6ca8b55faf5a07684d33de78',1,'shell.h']]],
+  ['ascii_5fht_18',['ASCII_HT',['../shell_8h.html#a0a7e4bbeb40c1c9b45f2467cfeae392b',1,'shell.h']]],
+  ['ascii_5flf_19',['ASCII_LF',['../shell_8h.html#aca3b498f5936dbe4f3076a47c3e1810d',1,'shell.h']]],
+  ['ascii_5fnak_20',['ASCII_NAK',['../shell_8h.html#a93a313d38d19dadeb9862cde685ab3ce',1,'shell.h']]],
+  ['ascii_5fsoh_21',['ASCII_SOH',['../shell_8h.html#abdda07e7b54ae718408af5bbccbb3c11',1,'shell.h']]],
+  ['ascii_5fstx_22',['ASCII_STX',['../shell_8h.html#af3985efe66b98205adf6e55b846772c3',1,'shell.h']]],
+  ['ascii_5fvt_23',['ASCII_VT',['../shell_8h.html#a017c26630721d8b408c4964ed77887e3',1,'shell.h']]]
 ];

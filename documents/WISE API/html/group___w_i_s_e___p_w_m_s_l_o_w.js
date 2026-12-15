@@ -19,9 +19,11 @@ var group___w_i_s_e___p_w_m_s_l_o_w =
     ] ],
     [ "WISE_PWMSLOW_CONF_T", "struct_w_i_s_e___p_w_m_s_l_o_w___c_o_n_f___t.html", [
       [ "common", "struct_w_i_s_e___p_w_m_s_l_o_w___c_o_n_f___t.html#aca4a93843ec71755890964781b879078", null ],
-      [ "freq", "struct_w_i_s_e___p_w_m_s_l_o_w___c_o_n_f___t.html#a82a8e297fc6de12579919da5a15dc8e5", null ],
-      [ "period", "struct_w_i_s_e___p_w_m_s_l_o_w___c_o_n_f___t.html#a5d0325df210236de5100f1e395950d21", null ],
-      [ "u", "struct_w_i_s_e___p_w_m_s_l_o_w___c_o_n_f___t.html#a7dfcd3b58cd4f52f34a8424fd35c8cfd", null ]
+      [ "u", "struct_w_i_s_e___p_w_m_s_l_o_w___c_o_n_f___t.html#af17203d7e2a9e77a268eb67f48f41fd2", null ]
+    ] ],
+    [ "WISE_PWMSLOW_CONF_T::[union].u", "union_w_i_s_e___p_w_m_s_l_o_w___c_o_n_f___t_1_1_0funion_0e_8u.html", [
+      [ "freq", "union_w_i_s_e___p_w_m_s_l_o_w___c_o_n_f___t_1_1_0funion_0e_8u.html#a9578611581a57396ff021f510d2d3772", null ],
+      [ "period", "union_w_i_s_e___p_w_m_s_l_o_w___c_o_n_f___t_1_1_0funion_0e_8u.html#ab2b851b8e93aa6d745eb316a413f5fab", null ]
     ] ],
     [ "PWMSLOW_MODE_T", "group___w_i_s_e___p_w_m_s_l_o_w.html#ga57cb313795642ad3033c5c46eed85711", [
       [ "PWMSLOW_MODE_PERIOD", "group___w_i_s_e___p_w_m_s_l_o_w.html#gga57cb313795642ad3033c5c46eed85711a3cb40eeac8774af05204d1c667beb730", null ],

@@ -1,12 +1,12 @@
 var searchData=
 [
-  ['cmd_5fblock_0',['cmd_block',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___w_d_t.html#gab85c1980ad4edfec1c452a7f9fb7b32b',1,'demo_wdt_main.c']]],
-  ['cmd_5fcounter_1',['cmd_counter',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___w_u_t_m_r.html#gaaec835645831b3056f8bdd4160c870d8',1,'demo_wutmr_main.c']]],
-  ['cmd_5fidle_2',['cmd_idle',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___w_u_t_m_r.html#ga23265f1bc60607cda2fd07181182b7cd',1,'demo_wutmr_main.c']]],
-  ['cmd_5floop_5fidle_3',['cmd_loop_idle',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___w_u_t_m_r.html#gaa6502a2cea5de52eb5b49b1758444fd7',1,'demo_wutmr_main.c']]],
-  ['cmd_5floop_5fsleep_4',['cmd_loop_sleep',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___w_u_t_m_r.html#gac55127ef082167bf90907a87de346a2b',1,'demo_wutmr_main.c']]],
-  ['cmd_5foneshot_5',['cmd_oneshot',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___w_u_t_m_r.html#gab5447852b18e03eaf9c66ab40ca21858',1,'demo_wutmr_main.c']]],
-  ['cmd_5fsleep_6',['cmd_sleep',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___w_u_t_m_r.html#gaf2442841798631a4c2802a9a4ba2c187',1,'demo_wutmr_main.c']]],
-  ['cmd_5fstart_7',['cmd_start',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___w_u_t_m_r.html#ga0f4654d60ec490adfb703c326d21a0d0',1,'demo_wutmr_main.c']]],
-  ['crc16_5fkermit_8',['crc16_kermit',['../group___w_i_s_e___u_t_i_l.html#gae0c42f4d330a8374401bad4dcbda7699',1,'util.h']]]
+  ['demo_5fi2c_5fcallback_0',['demo_i2c_callback',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___i2_c.html#gace7f122ea19a14911aed54102b0065b6',1,'demo_i2c_main.c']]],
+  ['demo_5fi2c_5fio_5fconfig_1',['demo_i2c_io_config',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___i2_c.html#gae5ba1a42fbe4b0c1eaf5531e9210b833',1,'demo_i2c_main.c']]],
+  ['demo_5flfosc_5fconfig_2',['demo_lfosc_config',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___p_w_m_s_l_o_w.html#gaf50f5145b9038824d1a43663edf5e490',1,'demo_pwmslow_main.c']]],
+  ['demo_5fpwm_5fcallback_3',['demo_pwm_callback',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___p_w_m.html#ga8affecca1bed31e9b45af6e2436e4485',1,'demo_pwm_main.c']]],
+  ['demo_5fpwmslow_5fcallback_4',['demo_pwmslow_callback',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___p_w_m_s_l_o_w.html#ga2f640dc86ad2ac8177a14fefdeefe6ac',1,'demo_pwmslow_main.c']]],
+  ['demo_5fslave_5flisten_5fonce_5',['demo_slave_listen_once',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___i2_c.html#ga79de6159bcfe58ef822b45491dd3cb0e',1,'demo_slave_listen_once(uint16_t recv_count):&#160;demo_i2c_main.c'],['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___s_p_i.html#ga79de6159bcfe58ef822b45491dd3cb0e',1,'demo_slave_listen_once(uint16_t recv_count):&#160;demo_spi_main.c']]],
+  ['demo_5fspi_5fcallback_6',['demo_spi_callback',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___s_p_i.html#ga1633e3d8ea0aed7c1dfea6cc85fe2c2a',1,'demo_spi_main.c']]],
+  ['demo_5fspi_5fio_5fconfig_7',['demo_spi_io_config',['../group___w_i_s_e___e_x_a_m_p_l_e___a_p_p___s_p_i.html#ga9ba2287c69440a6f8ca05dc638cec3c1',1,'demo_spi_main.c']]],
+  ['dump_5fbuffer_8',['dump_buffer',['../group___w_i_s_e___u_t_i_l.html#ga6135054137832393ed49c4bff9c7acff',1,'util.h']]]
 ];

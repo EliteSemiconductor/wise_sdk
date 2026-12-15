@@ -135,8 +135,6 @@ int main(void)
     debug_print("Fixed booting mode: APP@%08x\n", APP_BOOT_ADDR);
 #endif
 
-    loader_shell_cmd_init();
-
     consoleMode = loader_shell_cmd_check();
 
     if (consoleMode == E_LOADER_NORMAL_BOOT) {

@@ -2,7 +2,7 @@ var group___w_i_s_e___w_u_t_m_r =
 [
     [ "wise_wutmr_api.h", "wise__wutmr__api_8h.html", null ],
     [ "WISE_WUTMR_EVENT_EXPIRED", "group___w_i_s_e___w_u_t_m_r.html#gace48547f34dbc4582c8b7166b6178fb2", null ],
-    [ "WISE_WUTMR_EVT_CALLBACK_T", "group___w_i_s_e___w_u_t_m_r.html#gaebb550d63565bd22a4bc59595419c2e9", null ],
+    [ "WISE_WUTMR_EVT_CALLBACK_T", "group___w_i_s_e___w_u_t_m_r.html#ga9a96a34e3e15633a35c4606a69ff10b4", null ],
     [ "WISE_WUTMR_TYPE_T", "group___w_i_s_e___w_u_t_m_r.html#ga953f8a62e98903cb9f971c8188abbfba", [
       [ "WISE_WUTMR_ONE_SHOT", "group___w_i_s_e___w_u_t_m_r.html#gga953f8a62e98903cb9f971c8188abbfbaac56228dbc8cf73ca472e5282b3cdcb41", null ],
       [ "WISE_WUTMR_PERIODIC", "group___w_i_s_e___w_u_t_m_r.html#gga953f8a62e98903cb9f971c8188abbfbaae92b1b30629c9ba9ee1424714a6c197d", null ]

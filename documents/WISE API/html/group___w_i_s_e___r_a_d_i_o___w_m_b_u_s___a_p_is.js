@@ -1,6 +1,6 @@
 var group___w_i_s_e___r_a_d_i_o___w_m_b_u_s___a_p_is =
 [
-    [ "WISE_RADIO_WMBUS_TX_TIMING_CB", "group___w_i_s_e___r_a_d_i_o___w_m_b_u_s___a_p_is.html#ga0c11c5d0950e40748c2ae244f9a26cbe", null ],
+    [ "WISE_RADIO_WMBUS_TX_TIMING_CB", "group___w_i_s_e___r_a_d_i_o___w_m_b_u_s___a_p_is.html#ga18d94bcddd8b0d137855fc16570f826e", null ],
     [ "WISE_RADIO_WMBUS_TX_TIMING_POINT_T", "group___w_i_s_e___r_a_d_i_o___w_m_b_u_s___a_p_is.html#ga1ba9a064142cc8a28c248728ee484cc2", [
       [ "WISE_RADIO_WMBUS_TX_TIMING_PACK_START", "group___w_i_s_e___r_a_d_i_o___w_m_b_u_s___a_p_is.html#gga1ba9a064142cc8a28c248728ee484cc2a4a47cdbb1e84747a134b6a711b16426e", null ],
       [ "WISE_RADIO_WMBUS_TX_TIMING_PACK_END", "group___w_i_s_e___r_a_d_i_o___w_m_b_u_s___a_p_is.html#gga1ba9a064142cc8a28c248728ee484cc2a50c4644debb8599bd4cafcb90e7cff47", null ],

@@ -42,7 +42,7 @@ The current version and change list are in [ReleaseNote.txt](ReleaseNote.txt).
 | `├── wise_img_codec/`               | Image compression (run-length)                              |
 | `├── wise_kermit/`                  | Kermit file transfer                                        |
 | `├── wise_nvm/`                     | Non-volatile storage                                        |
-| `├── wise_shell/`, `wise_shell_v2/` | Console command line interface                              |
+| `├── wise_shell_v2/`                | Console command line interface                              |
 | `├── wise_system/`                  | System init and RTOS-like services for bare-metal           |
 | `├── wise_timer_hub/`               | Multi-channel software timers                               |
 | `└── wise_wmbus_crypto/`            | W-MBus encryption                                           |
@@ -51,12 +51,16 @@ The current version and change list are in [ReleaseNote.txt](ReleaseNote.txt).
 | `├── wmbus_datalink/`               | W-MBus data link layer API                                  |
 | `└── prebuilt_libs/`                | Prebuilt W-MBus data link library                           |
 | `third_party/`                      | Upstream code (mbedtls, FreeRTOS-Kernel); do not modify     |
-| `wise_core_v2/`                     | Core layer                                                  |
-| `├── api/`                          | Public WISE driver APIs                                     |
-| `├── core_utils/`                   | Common utilities                                            |
-| `├── platform/`                     | HAL interface and platform drivers                          |
-| `├── radio_lib/`                    | Radio API                                                   |
-| `└── prebuilt_libs/`                | Prebuilt radio library (`libWISERadioLib_er8131p9.a`)       |
+| `wise_core_v3/`                     | Core layer                                                  |
+| `├── api/`                          | Headers: WISE driver and radio APIs, common utilities, platform definitions; register definitions in `api/regfiles/` |
+| `├── arm_core/cm3/`                 | Start-up code (`startup_cm3.c`, compiled by every project) and CMSIS headers |
+| `├── prebuilt_libs/`                | Prebuilt platform library (`libWISEPlatformLib_er8131p9.a`): drivers and radio |
+| `└── wise_core_v3.cmake`            | Start-up source, include paths and library for CMake builds |
+
+The AE release also has the sources of the platform library in `wise_core_v3/`
+(`core_utils/`, `peripherals/`, `platform_lib/er8131p9/`); there the common utility and
+platform headers stay in `core_utils/` and `platform_lib/er8131p9/inc/`, next to their
+sources.
 
 ## Projects
 
@@ -119,7 +123,9 @@ them in sync when you change project settings.
 | Keil MDK      | `<project>/keil/`      | `WISEDemoApp/keil/WISEDemoApp.uvmpw` holds all demos     |
 | CMake + Ninja | `<project>/cmake/`     | Commands in `<project>/cmake/setup_powershell.txt`       |
 
-The GCC toolchain is expected in
+The GCC toolchain is in `%ESMT_DEV_SUITE%\tools\toolchain\gcc\bin`. The ESMT
+Development Suite installer (1.1 or later, default `C:\esmt\DevSuite`) sets
+`ESMT_DEV_SUITE`; with Development Suite 1.0 the toolchain is in
 `C:\esmt\Development_Suite\v1.0\tools\toolchain\gcc\bin`.
 
 Eclipse:
@@ -133,10 +139,14 @@ Eclipse:
 CMake (PowerShell, from `app/<project>/cmake`):
 
 ```powershell
-$env:Path += ";C:\esmt\Development_Suite\v1.0\tools\toolchain\gcc\bin\"
+$env:Path += ";$env:ESMT_DEV_SUITE\tools\toolchain\gcc\bin"
 cmake -S . -B build -G Ninja --toolchain toolchains/arm-gcc.cmake
 cmake --build build --target <target_name>
 ```
+
+Every build system links the prebuilt platform library
+`wise_core_v3/prebuilt_libs/libWISEPlatformLib_er8131p9.a` and compiles only
+`wise_core_v3/arm_core/cm3/startup_cm3.c` of the core, with the project's stack and heap sizes.
 
 ## Getting started with AppLoader and WISEDemoApp
 
@@ -187,7 +197,7 @@ cmake --build build --target <target_name>
    Then send `WISEDemoApp_<demo>.bin` with Kermit from the terminal (Tera Term:
    *File > Transfer > Kermit > Send*). When the transfer finishes, reset the
    board; AppLoader boots the application. The demo prints a banner with the
-   demo name, build time, SDK version and radio library version, then shows the
+   demo name, build time, SDK version and platform library version, then shows the
    `ESMT>` prompt. Type `help` to list the demo's commands.
 
 ## Documentation

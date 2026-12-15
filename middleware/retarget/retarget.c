@@ -153,12 +153,13 @@ long _sys_flen(int fh)
 
 /* ----------------------------------------------------------------------------
  * newlib reentrancy pointer.
- * The prebuilt radio library (libWISERadioLib_*.a) is built with GCC/newlib and
- * references _impure_ptr (newlib's per-thread reentrancy structure, used for
- * errno/stdio). The ARM C library does not provide it, so supply a zero-init
- * backing store to satisfy the linker. The buffer is sized to cover newlib's
- * struct _reent; radio is disabled in this build, so it is not exercised at
- * runtime. (Type is void* — only the symbol name matters to the linker.)
+ * The prebuilt platform library (libWISEPlatformLib_*.a) is built with GCC/newlib:
+ * after printing (fault dump, debug output) it calls fflush(stdout), and newlib
+ * reads stdout through _impure_ptr (its per-thread reentrancy structure). The ARM
+ * C library does not provide it, so supply a zero-init backing store, sized to
+ * cover newlib's struct _reent: stdout reads as NULL there, and fflush(NULL) of
+ * the ARM C library flushes every stream. (Type is void* — only the symbol name
+ * matters to the linker.)
  * -------------------------------------------------------------------------- */
 static unsigned long _wise_impure_data[256]; /* 1 KB, zero-initialised */
 void *_impure_ptr = _wise_impure_data;

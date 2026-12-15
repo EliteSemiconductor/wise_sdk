@@ -1,12 +1,7 @@
 var searchData=
 [
-  ['name_0',['name',['../struct_w_i_s_e___e_p_d___i_n_f_o___t.html#a0a3648a0dcb114e654a732c7dce9618a',1,'WISE_EPD_INFO_T::name'],['../struct_w_i_s_e___e_p_d___d_r_v___s.html#a751730a87171bf280d333bc4ff70114e',1,'WISE_EPD_DRV_S::name']]],
-  ['nfc_5fctrl_5fcb_1',['nfc_ctrl_cb',['../wise__nfc__api_8c.html#ac53c86a77caeb59785e583c4457b8e69',1,'wise_nfc_api.c']]],
-  ['nfcctrldata_2',['nfcCtrlData',['../demo__nfc__ctrl_8c.html#a203e6b3fef88b9433e55b36ac3a8c996',1,'demo_nfc_ctrl.c']]],
-  ['nfcctrllen_3',['nfcCtrlLen',['../demo__nfc__ctrl_8c.html#ae10e289c2ab9c899ba20c218f8048979',1,'demo_nfc_ctrl.c']]],
-  ['no_5fbus_4',['no_bus',['../struct_w_i_s_e___e_p_d___d_r_v___s.html#a44bb529589065423d7b44183f81aa1d8',1,'WISE_EPD_DRV_S']]],
-  ['nonce_5',['nonce',['../struct_w_i_s_e___a_e_s___c_c_m___e_x_t_r_a___t.html#a3b57d3a77a5544dfa2e24e5054d139eb',1,'WISE_AES_CCM_EXTRA_T']]],
-  ['nonce_5flen_6',['nonce_len',['../struct_w_i_s_e___a_e_s___c_c_m___e_x_t_r_a___t.html#a0bf5fa4f7da40f9bbb4c89c947da269e',1,'WISE_AES_CCM_EXTRA_T']]],
-  ['npts_7',['npts',['../struct_w_i_s_e___a_s_a_r_a_d_c___c_a_l_i_b___t.html#ac230829e6871ec3cc90874022ce61b10',1,'WISE_ASARADC_CALIB_T']]],
-  ['nsegs_8',['nsegs',['../struct_w_i_s_e___a_s_a_r_a_d_c___c_a_l_i_b___t.html#a36d6d5f2109430bb60f378becf70f3b5',1,'WISE_ASARADC_CALIB_T']]]
+  ['offset_0',['offset',['../struct_p_a_r___i_n_f_o___t.html#a49444e5dab1296bf2199d20b16cf0e1c',1,'PAR_INFO_T::offset'],['../struct_w_i_s_e___f_s___p_a_r_t___p_a_r_a_m___t.html#aa941d7b25eab436370fdce08cbcafa4d',1,'WISE_FS_PART_PARAM_T::offset']]],
+  ['oneshot_5fen_1',['oneshot_en',['../struct_w_i_s_e___p_w_m___c_o_m_m_o_n___c_o_n_f___t.html#a7a485350c8f66208b3626f1d086c2d66',1,'WISE_PWM_COMMON_CONF_T::oneshot_en'],['../struct_w_i_s_e___p_w_m_s_l_o_w___c_o_m_m_o_n___c_o_n_f___t.html#a81bc1c0ff798103651679b0ade55050c',1,'WISE_PWMSLOW_COMMON_CONF_T::oneshot_en']]],
+  ['oneshot_5fnum_2',['oneshot_num',['../struct_w_i_s_e___p_w_m___c_o_m_m_o_n___c_o_n_f___t.html#a99c53cbaefdab6962af7fb4b8bb59bf8',1,'WISE_PWM_COMMON_CONF_T::oneshot_num'],['../struct_w_i_s_e___p_w_m_s_l_o_w___c_o_m_m_o_n___c_o_n_f___t.html#a3938e1c9d346c48ec68d97830301de9d',1,'WISE_PWMSLOW_COMMON_CONF_T::oneshot_num']]],
+  ['output_3',['output',['../struct_w_i_s_e___a_e_s___d_a_t_a___t.html#ad1528db81bbe446a334f6d4610fcab3a',1,'WISE_AES_DATA_T']]]
 ];

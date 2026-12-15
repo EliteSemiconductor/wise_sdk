@@ -1,17 +1,14 @@
 var searchData=
 [
-  ['active_5fperiod_0',['active_period',['../struct_w_i_s_e___p_w_m___p_e_r_i_o_d___c_o_n_f___t.html#ae2f1158bfac74b7dc1fc79b096e12baa',1,'WISE_PWM_PERIOD_CONF_T::active_period'],['../struct_w_i_s_e___p_w_m_s_l_o_w___p_e_r_i_o_d___c_o_n_f___t.html#ab06639fc44b267a834e64e48eb6f6506',1,'WISE_PWMSLOW_PERIOD_CONF_T::active_period']]],
-  ['activeflash_1',['activeFlash',['../wise__flash__api_8c.html#a6fdf0576a44e1cf31d9fa49710e45604',1,'wise_flash_api.c']]],
-  ['actual_5fbus_5fhz_2',['actual_bus_hz',['../group___w_i_s_e___i2_c.html#gaa206b9c2d89a46834d30bed556b26a11',1,'WISE_I2C_CONF_T']]],
-  ['addr_3',['addr',['../struct_w_i_s_e___b_u_f_f_e_r___t.html#a6e23e96b827c5bf8addc7e8c57331c9b',1,'WISE_BUFFER_T::addr'],['../group___w_i_s_e___i2_c.html#ga4897235b1499559cd26c149e1a55c937',1,'WISE_I2C_XFER_MSG_T::addr']]],
-  ['addr_5ffmt_4',['addr_fmt',['../struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#a01d3435f9c837c10dd7fcbb7cd8641e8',1,'WISE_SPI_XFER_MSG_T']]],
-  ['addr_5flen_5',['addr_len',['../struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#afa132ade61ba078d1a42b8b151ac6570',1,'WISE_SPI_XFER_MSG_T']]],
-  ['address_6',['address',['../struct_w_i_s_e___s_p_i___x_f_e_r___m_s_g___t.html#ad47321cc7b92b1d1b1cf109ed4b32bbb',1,'WISE_SPI_XFER_MSG_T']]],
-  ['addressing_7',['addressing',['../group___w_i_s_e___i2_c.html#gac4ec30d1f5bdbe9af9bbf0238eb137dd',1,'WISE_I2C_CONF_T']]],
-  ['aes_5fdirection_8',['aes_direction',['../struct_w_i_s_e___a_e_s___c_o_n_f_i_g___c_t_x___t.html#ab5fe125d550a4fad0cc8b28d94dbfdfb',1,'WISE_AES_CONFIG_CTX_T']]],
-  ['aes_5fmode_9',['aes_mode',['../struct_w_i_s_e___a_e_s___c_o_n_f_i_g___c_t_x___t.html#a0ea863581369b284807851fe76f533cb',1,'WISE_AES_CONFIG_CTX_T']]],
-  ['attr_10',['attr',['../struct_p_a_r___i_n_f_o___t.html#a22fdeb078c3369b12aa128ed5f72d330',1,'PAR_INFO_T']]],
-  ['auth_5fcfg_11',['auth_cfg',['../struct_w_i_s_e___a_e_s___c_c_m___c_t_x___t.html#afba6284405832dcf3b193ce70fc653c1',1,'WISE_AES_CCM_CTX_T']]],
-  ['auth_5fdata_12',['auth_data',['../struct_w_i_s_e___a_e_s___c_c_m___e_x_t_r_a___t.html#a4d00441a23ce15c4ad798ea94e3d738b',1,'WISE_AES_CCM_EXTRA_T']]],
-  ['auth_5flen_13',['auth_len',['../struct_w_i_s_e___a_e_s___c_c_m___e_x_t_r_a___t.html#a53829ced75162a8e592ec8b76341d559',1,'WISE_AES_CCM_EXTRA_T']]]
+  ['backoff_0',['backoff',['../struct_w_i_s_e___r_a_d_i_o___c_c_a___t.html#ad484c82d4b404c684c466b7b21c8158d',1,'WISE_RADIO_CCA_T']]],
+  ['baudrate_1',['baudrate',['../struct_w_i_s_e___u_a_r_t___c_f_g___t.html#a91eff8eb789f4871ea9b8958b95e55bd',1,'WISE_UART_CFG_T']]],
+  ['bit_5forder_2',['bit_order',['../struct_w_i_s_e___s_p_i___c_o_n_f___t.html#af2aedc141b4f1c6fcc2702f1cb22cc78',1,'WISE_SPI_CONF_T']]],
+  ['block_5fmode_3',['block_mode',['../struct_w_i_s_e___s_p_i___c_o_n_f___t.html#ab5be9c00448f2e3d0fdadea6acc87ab5',1,'WISE_SPI_CONF_T']]],
+  ['blocksize_4',['blockSize',['../struct_w_i_s_e___f_l_a_s_h___i_n_f_o___t.html#a9d151280f3bfb7c7206ea54eb0d336d0',1,'WISE_FLASH_INFO_T']]],
+  ['bootcrcenable_5',['bootCrcEnable',['../struct_w_i_s_e___m_s_b_i___i_n_f_o___t.html#a1e5eeefbb828d14cd8d3526af7886ee8',1,'WISE_MSBI_INFO_T']]],
+  ['buf_6',['buf',['../group___w_i_s_e___i2_c.html#ga6c3f7a251517459c3142d8638f272167',1,'WISE_I2C_XFER_MSG_T']]],
+  ['buf_5fptr_7',['buf_ptr',['../group___w_i_s_e___i2_c.html#gac7e18f7be02ea28fe06af85fdba3f68a',1,'WISE_I2C_MSG_T']]],
+  ['bus_5fhz_8',['bus_hz',['../group___w_i_s_e___i2_c.html#ga20dbb051223b669d0545defc9c16e47d',1,'WISE_I2C_CONF_T']]],
+  ['busy_5flevel_9',['busy_level',['../struct_w_i_s_e___e_p_d___d_r_v___s.html#a5b1329fb9a002b37742685c831a01095',1,'WISE_EPD_DRV_S']]],
+  ['busy_5fpin_10',['busy_pin',['../struct_w_i_s_e___e_p_d___c_f_g___t.html#ad1d4a3c9d2a2a0815f0b583247ac6717',1,'WISE_EPD_CFG_T']]]
 ];

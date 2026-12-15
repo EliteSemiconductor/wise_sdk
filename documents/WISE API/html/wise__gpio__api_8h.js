@@ -1,6 +1,6 @@
 var wise__gpio__api_8h =
 [
-    [ "GPIO_USER_ISR_CB", "group___w_i_s_e___g_p_i_o.html#gae467385ffb380d8d124fe6fa021a4e24", null ],
+    [ "GPIO_USER_ISR_CB", "group___w_i_s_e___g_p_i_o.html#ga7c920e816104a0b1013e896a03708093", null ],
     [ "GPIO_DEBS_TIME", "group___w_i_s_e___g_p_i_o.html#gaf3691fabbf0e9fa6060a3da5890d728b", [
       [ "DEBS_TIME_31_2MS", "group___w_i_s_e___g_p_i_o.html#ggaf3691fabbf0e9fa6060a3da5890d728baaef8ca7f428f68d27722307127c80938", null ],
       [ "DEBS_TIME_RESV", "group___w_i_s_e___g_p_i_o.html#ggaf3691fabbf0e9fa6060a3da5890d728ba31156a0eddd94ba8ca2913d1ba5fb450", null ],

@@ -29,7 +29,7 @@ var wise__radio__api_8h =
     [ "WISE_RADIO_EVT_TX_DONE", "group___w_i_s_e___radio___a_p_is.html#ga23b1540d50d37aae1be86177ca22e322", null ],
     [ "WISE_RADIO_EVT_TX_ERR", "group___w_i_s_e___radio___a_p_is.html#gaa3f9a70d068935d4c8ad9a3493e50394", null ],
     [ "WISE_RADIO_BUFFER_T", "group___w_i_s_e___radio___a_p_is.html#gaa5265d87baa03d76898bad1b1a9739d3", null ],
-    [ "WISE_RADIO_EVT_CB", "group___w_i_s_e___radio___a_p_is.html#ga412cd8f9dcc3876942ba788c12f2d99f", null ],
+    [ "WISE_RADIO_EVT_CB", "group___w_i_s_e___radio___a_p_is.html#gad341e3f83e53dffe0543beb67307cd4c", null ],
     [ "WISE_RADIO_EVT_T", "group___w_i_s_e___radio___a_p_is.html#gaeae4cee1aaf50b87fc5cd1d5c5e17a45", null ],
     [ "CRC_CFG_FLAGS_T", "group___w_i_s_e___radio___a_p_is.html#ga124df189f0290c3314f6040f312d2238", [
       [ "CRC_INPUT_BIT_ENDIAN_LSB_FIRST", "group___w_i_s_e___radio___a_p_is.html#gga124df189f0290c3314f6040f312d2238a9384a607c823d0b687d8a062cabcc138", null ],
@@ -72,6 +72,10 @@ var wise__radio__api_8h =
       [ "E_DATA_RATE_1M", "group___w_i_s_e___radio___a_p_is.html#ggac846347be4f59a9f4d8c94ac7634a829a1ca1e11672ddecb0e1f357d52f7b88f7", null ],
       [ "E_DATA_RATE_2M", "group___w_i_s_e___radio___a_p_is.html#ggac846347be4f59a9f4d8c94ac7634a829a63552cc2d1e5372991e2f859304605fb", null ],
       [ "E_DATA_RATE_MAX", "group___w_i_s_e___radio___a_p_is.html#ggac846347be4f59a9f4d8c94ac7634a829a348cf0dc9fd8971b3ddcd07e75db5f38", null ]
+    ] ],
+    [ "WISE_FEC_T", "group___w_i_s_e___radio___a_p_is.html#gace5d31b905f240c1b9dcae4f33a0b638", [
+      [ "E_FEC_DISABLE", "group___w_i_s_e___radio___a_p_is.html#ggace5d31b905f240c1b9dcae4f33a0b638a07a9974187cd91f4faf7703539563811", null ],
+      [ "E_FEC_NRNSC_INTERLEAVING", "group___w_i_s_e___radio___a_p_is.html#ggace5d31b905f240c1b9dcae4f33a0b638af305ec247d719e56a401f96d6ba4c7c3", null ]
     ] ],
     [ "WISE_FRAME_CODEC_T", "group___w_i_s_e___radio___a_p_is.html#ga0276e02acb7ff49d90bd7d002b324433", [
       [ "E_FRAME_CODEC_NONE", "group___w_i_s_e___radio___a_p_is.html#gga0276e02acb7ff49d90bd7d002b324433ad63482686898b5fda16b837b5f6f812f", null ],

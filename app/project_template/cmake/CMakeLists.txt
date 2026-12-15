@@ -6,9 +6,9 @@
 # handle both via the __ARMCC_VERSION / __GNUC__ guards.
 #
 # All CMake lives in this folder; the SDK source tree is untouched and is
-# referenced by path (WISE_ROOT). Radio comes from the prebuilt library
-# (libWISERadioLib_er8131p9.a), weak stubs included; no radio source is
-# compiled, so the customer SDK (radio sources removed) builds the same way.
+# referenced by path (WISE_ROOT). The core comes from the prebuilt platform library
+# of wise_core_v3 (libWISEPlatformLib_er8131p9.a, radio included); only its
+# startup is compiled, so the customer SDK (headers and library) builds the same way.
 #
 #   cmake -S . -B build -G Ninja --toolchain toolchains/arm-gcc.cmake
 #   cmake --build build
@@ -30,16 +30,11 @@ set(APP_DIR  "${CMAKE_CURRENT_SOURCE_DIR}/..")
 set(PLATFORM er8131p9)
 
 # ---------------------------------------------------------------------------
-# Sources (radio = prebuilt lib only: it also holds hal_drv_radio_weak.o).
+# Sources.
 # ---------------------------------------------------------------------------
-file(GLOB CORE_SRC CONFIGURE_DEPENDS
-    ${WISE_ROOT}/wise_core_v2/api/*.c
-    ${WISE_ROOT}/wise_core_v2/core_utils/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/hal_intf/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/arm_core/cmsis/esmt/Source/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/drv/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/hdl/*.c
-)
+# wise_core_v3: the startup source, the include paths and the prebuilt platform library
+# (radio included), as in the Eclipse configurations. See wise_core_v3/wise_core_v3.cmake.
+include(${WISE_ROOT}/wise_core_v3/wise_core_v3.cmake)
 set(MIDDLEWARE_SRC
     ${WISE_ROOT}/middleware/retarget/retarget.c
     ${WISE_ROOT}/middleware/wise_system/wise_common.c
@@ -48,7 +43,7 @@ set(MIDDLEWARE_SRC
 )
 add_executable(${PROJECT_NAME}
     ${APP_DIR}/src/main.c
-    ${CORE_SRC}
+    ${WISE_CORE_V3_SRC}
     ${MIDDLEWARE_SRC}
 )
 
@@ -59,14 +54,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${WISE_ROOT}/middleware
     ${WISE_ROOT}/middleware/wise_system
     ${WISE_ROOT}/middleware/retarget
-    ${WISE_ROOT}/wise_core_v2
-    ${WISE_ROOT}/wise_core_v2/api
-    ${WISE_ROOT}/wise_core_v2/core_utils
-    ${WISE_ROOT}/wise_core_v2/platform/hal_intf
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/arm_core
-    ${WISE_ROOT}/wise_core_v2/radio_lib
-    ${WISE_ROOT}/wise_core_v2/radio_lib/${PLATFORM}
+    ${WISE_CORE_V3_INC}
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
@@ -78,10 +66,10 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 
 target_compile_options(${PROJECT_NAME} PRIVATE -std=gnu11)
 
-# Prebuilt radio library (GCC-built; native for GNU, links under armlink via the
-# -fno-short-wchar + _impure_ptr handling already in the armclang setup).
+# Prebuilt platform library, last of the libraries (GCC-built; native for GNU, links under
+# armlink via the -fno-short-wchar + _impure_ptr handling already in the armclang setup).
 target_link_libraries(${PROJECT_NAME} PRIVATE
-    ${WISE_ROOT}/wise_core_v2/prebuilt_libs/libWISERadioLib_${PLATFORM}.a
+    ${WISE_CORE_V3_LIB}
 )
 
 set(BIN "$<TARGET_FILE_DIR:${PROJECT_NAME}>/${PROJECT_NAME}.bin")

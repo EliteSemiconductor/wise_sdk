@@ -182,7 +182,7 @@ static void _rtc_alarm_callback(void *context, uint8_t idx)
  * @endcode
  *
  * Configures alarm channel 0 and enables interrupt. The alarm callback is
- * registered via ::wise_rtc_register_callback() for @ref RTC_EVENT_ALARM.
+ * registered via ::wise_rtc_register_callback() for @ref WISE_RTC_EVENT_ALARM.
  *
  * @param[in] argc Argument count.
  * @param[in] argv Argument vector.
@@ -217,7 +217,7 @@ static int cmd_alarm(int argc, char **argv)
     alarm_cfg.time.min  = alarmTime.min;
     alarm_cfg.time.sec  = alarmTime.sec;
 
-    wise_rtc_register_callback(RTC_EVENT_ALARM, _rtc_alarm_callback, NULL);
+    wise_rtc_register_callback(WISE_RTC_EVENT_ALARM, _rtc_alarm_callback, NULL);
     wise_rtc_set_alarm(&alarm_cfg);
 
     return 0;

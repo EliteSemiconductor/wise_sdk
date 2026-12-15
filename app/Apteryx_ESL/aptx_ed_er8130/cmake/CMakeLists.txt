@@ -3,11 +3,11 @@
 #
 # Builds protocol/apteryx in slave (ED) mode against the current WISE SDK.
 # Same layout as app/project_template/cmake: all CMake lives here, the SDK
-# tree is referenced by path (WISE_ROOT), radio comes from the prebuilt
-# libWISERadioLib_er8131p9.a.
+# tree is referenced by path (WISE_ROOT), the core comes from the prebuilt platform
+# library of wise_core_v3 (libWISEPlatformLib_er8131p9.a, radio included).
 #
 #   cmake -S . -B build -G Ninja --toolchain toolchains/arm-gcc.cmake
-#         -DARM_GCC_BIN="C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin"
+#         -DARM_GCC_BIN="$env:ESMT_DEV_SUITE/tools/toolchain/gcc/bin"
 #         [-DAPTX_ED_BOARD=evk|evk_virtual_rwb]
 #   cmake --build build
 #
@@ -33,14 +33,9 @@ set(PLATFORM  er8131p9)
 # ---------------------------------------------------------------------------
 # WISE core + middleware (same set as project_template, plus flash filesystem)
 # ---------------------------------------------------------------------------
-file(GLOB CORE_SRC CONFIGURE_DEPENDS
-    ${WISE_ROOT}/wise_core_v2/api/*.c
-    ${WISE_ROOT}/wise_core_v2/core_utils/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/hal_intf/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/arm_core/cmsis/esmt/Source/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/drv/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/hdl/*.c
-)
+# wise_core_v3: the startup source, the include paths and the prebuilt platform library
+# (radio included), as in the Eclipse configurations. See wise_core_v3/wise_core_v3.cmake.
+include(${WISE_ROOT}/wise_core_v3/wise_core_v3.cmake)
 set(MIDDLEWARE_SRC
     ${WISE_ROOT}/middleware/retarget/retarget.c
     ${WISE_ROOT}/middleware/wise_system/wise_common.c
@@ -68,7 +63,7 @@ add_executable(${PROJECT_NAME}
     ${APP_DIR}/src/main.c
     ${ESL_DIR}/wise_cli/cli.c
     ${APTX_SRC}
-    ${CORE_SRC}
+    ${WISE_CORE_V3_SRC}
     ${MIDDLEWARE_SRC}
 )
 
@@ -85,14 +80,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${WISE_ROOT}/middleware/wise_flash_filesystem
     ${WISE_ROOT}/middleware/wise_img_codec
     ${WISE_ROOT}/middleware/wise_epd              # panel IDs for apteryx_app_config.h, even without EPD sources
-    ${WISE_ROOT}/wise_core_v2
-    ${WISE_ROOT}/wise_core_v2/api
-    ${WISE_ROOT}/wise_core_v2/core_utils
-    ${WISE_ROOT}/wise_core_v2/platform/hal_intf
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/arm_core
-    ${WISE_ROOT}/wise_core_v2/radio_lib
-    ${WISE_ROOT}/wise_core_v2/radio_lib/${PLATFORM}
+    ${WISE_CORE_V3_INC}
 )
 
 # Board selection: evk = config/board_aptx_ed_evk.h (ER813x EVK, UART0 on
@@ -170,7 +158,9 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
     APTX_ED_VER_MINOR=${APTX_ED_VER_MINOR}
     APTX_PROD_ED_MODEL=${APTX_PROD_ED_MODEL}
     __STACK_SIZE=0x800
-    __HEAP_SIZE=0x4000
+    # 12 KB heap: the ED allocates about 11 KB at boot (file system sector buffer,
+    # CRC and calibration tables) and only about 100 bytes more while running.
+    __HEAP_SIZE=0x3000
     TARGET_APP
     "PLATFORM_COMPONENTS_FILE=\"components_aptx_ed.h\""
     "BOARD_CONFIG_FILE=\"${BOARD_CONFIG_FILE}\""
@@ -180,7 +170,7 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 target_compile_options(${PROJECT_NAME} PRIVATE -std=gnu11)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
-    ${WISE_ROOT}/wise_core_v2/prebuilt_libs/libWISERadioLib_${PLATFORM}.a
+    ${WISE_CORE_V3_LIB}
 )
 
 set(BIN "$<TARGET_FILE_DIR:${PROJECT_NAME}>/${PROJECT_NAME}.bin")

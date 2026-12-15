@@ -1,7 +1,7 @@
 # ============================================================================
 # WISEExample/gpio/gpio_basic ??Direct API GPIO example for ER8130.
 #
-#   cmake -S . -B build -G Ninja --toolchain toolchains/arm-gcc.cmake -DARM_GCC_BIN="C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin"
+#   cmake -S . -B build -G Ninja --toolchain toolchains/arm-gcc.cmake -DARM_GCC_BIN="$env:ESMT_DEV_SUITE/tools/toolchain/gcc/bin"
 #   cmake --build build
 # ============================================================================
 cmake_minimum_required(VERSION 3.20)
@@ -17,30 +17,18 @@ get_filename_component(WISE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../../.." AB
 set(APP_DIR  "${CMAKE_CURRENT_SOURCE_DIR}/..")
 set(PLATFORM er8131p9)
 
-file(GLOB CORE_SRC CONFIGURE_DEPENDS
-    ${WISE_ROOT}/wise_core_v2/api/*.c
-    ${WISE_ROOT}/wise_core_v2/core_utils/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/hal_intf/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/arm_core/cmsis/esmt/Source/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/drv/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/hdl/*.c
-)
+# wise_core_v3: the startup source, the include paths and the prebuilt platform library
+# (radio included), as in the Eclipse configurations. See wise_core_v3/wise_core_v3.cmake.
+include(${WISE_ROOT}/wise_core_v3/wise_core_v3.cmake)
 add_executable(${PROJECT_NAME}
     ${APP_DIR}/src/main.c
     ${WISE_ROOT}/middleware/retarget/retarget.c
-    ${CORE_SRC}
+    ${WISE_CORE_V3_SRC}
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${APP_DIR}/src
-    ${WISE_ROOT}/wise_core_v2
-    ${WISE_ROOT}/wise_core_v2/api
-    ${WISE_ROOT}/wise_core_v2/core_utils
-    ${WISE_ROOT}/wise_core_v2/platform/hal_intf
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/arm_core
-    ${WISE_ROOT}/wise_core_v2/radio_lib
-    ${WISE_ROOT}/wise_core_v2/radio_lib/${PLATFORM}
+    ${WISE_CORE_V3_INC}
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
@@ -52,7 +40,7 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 target_compile_options(${PROJECT_NAME} PRIVATE -std=gnu11)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
-    ${WISE_ROOT}/wise_core_v2/prebuilt_libs/libWISERadioLib_${PLATFORM}.a
+    ${WISE_CORE_V3_LIB}
 )
 
 set(BIN "$<TARGET_FILE_DIR:${PROJECT_NAME}>/${PROJECT_NAME}.bin")

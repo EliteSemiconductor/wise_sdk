@@ -1,13 +1,19 @@
 var searchData=
 [
-  ['valid_0',['valid',['../struct_w_i_s_e___r_x___m_e_t_a___t.html#ad97d589fe18a16e4ba35c1fa5a33cc09',1,'WISE_RX_META_T']]],
-  ['validdatalen_1',['validDataLen',['../wise__trng__api_8c.html#a374af918b3e6268732615411db2b4c24',1,'wise_trng_api.c']]],
-  ['value_2',['value',['../struct_w_i_s_e___i_m_g___c_o_d_e_c___r_l_e___d_e_c___t.html#aab3e7c1dd78f4212caf63e5bb120711a',1,'WISE_IMG_CODEC_RLE_DEC_T']]],
-  ['ver_5fbuild_3',['ver_build',['../struct_w_i_s_e___r_a_d_i_o___v_e_r_s_i_o_n___i_n_f_o___t.html#a29553b57828715e1435f4fdfde5d8ad0',1,'WISE_RADIO_VERSION_INFO_T']]],
-  ['ver_5fmajor_4',['ver_major',['../struct_w_i_s_e___r_a_d_i_o___v_e_r_s_i_o_n___i_n_f_o___t.html#a85e431f635cbbdf70a6bd6fb98f862fc',1,'WISE_RADIO_VERSION_INFO_T']]],
-  ['ver_5fminor_5',['ver_minor',['../struct_w_i_s_e___r_a_d_i_o___v_e_r_s_i_o_n___i_n_f_o___t.html#aa80d6143fd2a501b98b20b56ffc0ce43',1,'WISE_RADIO_VERSION_INFO_T']]],
-  ['vermajor_6',['verMajor',['../struct_w_i_s_e___s_d_k___v_e_r_s_i_o_n___t.html#a70ab0de257851ca43c329e8976763d04',1,'WISE_SDK_VERSION_T']]],
-  ['verminor_7',['verMinor',['../struct_w_i_s_e___s_d_k___v_e_r_s_i_o_n___t.html#abbde167b1f7d7bcf15180ee61d547b61',1,'WISE_SDK_VERSION_T']]],
-  ['verrelease_8',['verRelease',['../struct_w_i_s_e___s_d_k___v_e_r_s_i_o_n___t.html#a14053ec48d3042a11cc312ec192bb6f3',1,'WISE_SDK_VERSION_T']]],
-  ['version_9',['version',['../struct_w_i_s_e___a_s_a_r_a_d_c___b_a_t_t___c_a_l___d_a_t_a___t.html#ac8af7c9e8887ab1abf868c1693a3a36a',1,'WISE_ASARADC_BATT_CAL_DATA_T']]]
+  ['u_0',['u',['../struct_w_i_s_e___p_w_m___c_o_n_f___t.html#afc3eaa6358848e395c1267ce6d61ead9',1,'WISE_PWM_CONF_T::u'],['../struct_w_i_s_e___p_w_m_s_l_o_w___c_o_n_f___t.html#af17203d7e2a9e77a268eb67f48f41fd2',1,'WISE_PWMSLOW_CONF_T::u']]],
+  ['uart_20apis_1',['WISE UART APIs',['../group___w_i_s_e___u_a_r_t.html',1,'']]],
+  ['uart_5fbaud_5f115200_2',['UART_BAUD_115200',['../group___w_i_s_e___f_l_a_s_h.html#ggafa511a8286d081b0c6c411eef0a0f5ffa632ed7adf2cc67d3b11bb8027055b556',1,'wise_flash_api.h']]],
+  ['uart_5fbaud_5f230400_3',['UART_BAUD_230400',['../group___w_i_s_e___f_l_a_s_h.html#ggafa511a8286d081b0c6c411eef0a0f5ffa15fbb5194d378e6f99011475aa32243a',1,'wise_flash_api.h']]],
+  ['uart_5fbaud_5f460800_4',['UART_BAUD_460800',['../group___w_i_s_e___f_l_a_s_h.html#ggafa511a8286d081b0c6c411eef0a0f5ffaa03884d0d83e43f8ea78b706d46a9706',1,'wise_flash_api.h']]],
+  ['uart_5frx_5fhandler_5',['UART_RX_HANDLER',['../group___w_i_s_e___u_a_r_t.html#ga822d38923175210e08a41cf0cdf026e8',1,'wise_uart_api.h']]],
+  ['ulpldo_5fenmode_6',['ulpldo_enmode',['../struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#a9a1b9a45d548190cec948bd04fb8e0d2',1,'WISE_SYS_BOARD_PROPERTY_T']]],
+  ['ulpldo_5fvref_7',['ulpldo_vref',['../struct_w_i_s_e___s_y_s___b_o_a_r_d___p_r_o_p_e_r_t_y___t.html#a6b8c69683536c006c308b42820663fae',1,'WISE_SYS_BOARD_PROPERTY_T']]],
+  ['up_20timer_20apis_8',['WISE Wake-Up Timer APIs',['../group___w_i_s_e___w_u_t_m_r.html',1,'']]],
+  ['us_5fto_5fclk_9',['US_TO_CLK',['../group___w_i_s_e___t_i_c_k.html#ga128f10214e90ca1ac819ce3f2ad24301',1,'wise_tick_api.h']]],
+  ['user_5fcmd_10',['USER_CMD',['../group___w_i_s_e___s_p_i.html#gga4dcd4f86f78c29fc820fe9c74a7fc655a61b0d7599cedc91cde13d364ccbe86dd',1,'wise_spi_api.h']]],
+  ['util_2eh_11',['util.h',['../util_8h.html',1,'']]],
+  ['util_5fflag_5fclear_12',['UTIL_FLAG_CLEAR',['../group___w_i_s_e___u_t_i_l.html#gadd2070c00a1eb80904e84b62616f4bfb',1,'util.h']]],
+  ['util_5fflag_5fis_5fset_13',['UTIL_FLAG_IS_SET',['../group___w_i_s_e___u_t_i_l.html#ga68be1973bfce7da512b2819743d21824',1,'util.h']]],
+  ['util_5fflag_5fset_14',['UTIL_FLAG_SET',['../group___w_i_s_e___u_t_i_l.html#ga829d6b1e44587dc8968d726be53a5d48',1,'util.h']]],
+  ['utility_20apis_15',['WISE Utility APIs',['../group___w_i_s_e___u_t_i_l.html',1,'']]]
 ];

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "Components that WISE Project Creator can add to a new application project. Paths are SDK-relative; ${PLATFORM} is the platform folder name under wise_core_v2/platform.",
+  "description": "Components that WISE Project Creator can add to a new application project. Paths are SDK-relative; ${PLATFORM} is the platform name (er8131p9).",
   "header": {
     "fixed": [
       { "macro": "MIDDLEWARE_WISE_SYSTEM", "value": "1", "comment": "WISE system layer: start-up, scheduler, UART set-up" },

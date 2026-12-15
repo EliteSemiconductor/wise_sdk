@@ -210,8 +210,8 @@ SECTIONS
     __RAM_TEXT_SIZE__ = __RAM_TEXT_END__ - __RAM_TEXT_START__;
     
     __used_static__   = __RAM_TEXT_END__ - __RAM_BASE;  /* DMA pool, .data, .bss, .ram_text */
-    __used_heap__     = __HEAP_SIZE;
-    __used_stack__    = __STACK_SIZE;
+    __used_heap__     = SIZEOF(.heap);         /* as reserved by the startup code (__HEAP_SIZE */
+    __used_stack__    = SIZEOF(.stack_dummy);  /* and __STACK_SIZE of the compiler defines)  */
     __used_total__    = __used_static__ + __used_heap__ + __used_stack__;
     __ram_free__      = __RAM_SIZE - __used_total__;
 

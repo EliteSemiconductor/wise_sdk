@@ -1,12 +1,12 @@
 ESMT WISE SDK Release Notes
 
 ================================================================================
-Version: 4.14.00
-Git revision: 0xc323a6ca
+Version: 4.15.00
+Git revision: 0x67bfb02d
 Library: 
-        libWISERadioLib_subg_soc_9006 v1.14.00
+        libWISEPlatformLib_subg_soc_9006 v1.15.0
         libWMbusDatalink v2.00
-Release Date: December 3, 2026
+Release Date: December 14, 2026
 
 1. Overview
     WISE SDK is a software package which supports to application development on
@@ -16,42 +16,29 @@ Release Date: December 3, 2026
     - ER8130A/ER8131A
 
 3. Major Changes
-    - Apteryx ESL: released the Apteryx ESL protocol stack as source (protocol/apteryx) with the ER8130 reference apps app/Apteryx_ESL/aptx_ap_er8130 (AP) and aptx_ed_er8130 (ED), the shared wise_cli and a quick start package (manual, job manager tool, AppLoader image).
-    - Apteryx ESL: the AP talks to a PC tool over wise_ctrl_packet frames on the console UART (CMD_APP_ESL); the ED supports EPD panels through middleware/wise_epd.
-    - Updated radio library for 9006 platform to v1.14.00.
-    - Radio: added wise_radio_get_tx_stats(), wise_radio_get_rx_stats() and wise_radio_clear_stats() TX/RX frame counters.
-    - Radio: replaced the TX CSMA API with wise_radio_set_csma_cfg() / wise_radio_get_csma_cfg() and wise_radio_tx_csma_en(); WISE_RADIO_CCA_T adds csma_mode, min_be/max_be, cca_times (replaces duration), seed and csma_time3. The old *_set_tx_csma APIs are removed.
-    - Radio: added wise_radio_ieee802154_set_tx_wait_for_ack() to make the 802.15.4 MAC wait for an ACK after TX.
-    - Radio: the HW CRC input bit order and seed now match the Silicon Labs packet format.
-    - Radio: enum radio_phy_mode is merged into WISE_PHY_MODE_T.
-    - ADC: added a battery voltage API with no, single-point or two-point calibration and hardware averaging: wise_asaradc_read_battery_raw(), wise_asaradc_read_battery_mv(), wise_asaradc_read_battery_mv_uncal(), wise_asaradc_calibrate_battery(), wise_asaradc_measure_battery_cal_raw(), wise_asaradc_set/get/clear_battery_cal() and wise_asaradc_get/set_battery_cal_data(); new demo_battery stores the calibration in flash OTP.
-    - SPI: added wise_spi_get_dummy_len() to convert dummy clocks into dummy_len.
-    - PMU: the wakeup wait after sleep is bounded; wise_sys_enter_sleep_mode() returns WISE_FAIL on a wakeup timeout.
-    - EPD: added virtual 128x80 black/white and black/white/red panels that draw frames on a UART (no panel needed).
-    - Middleware: released wise_img_codec (run-length image coding).
-    - Examples: released app/WISEExample, a minimal standalone project per API module (flash, gpio, i2c, printf, pwm, spi, timer, uart, wdt) for Eclipse, Keil and CMake, linking the prebuilt radio library.
-    - System: wise_init() reports boot faults and records platform init failures; the HardFault dump also prints the stack.
-    - AppLoader: stops a watchdog left running by the application.
-    - WMBus: tuned the C-O2M 50 kbps modem setting to improve reception.
-    - Build: added a VS Code cross-compilation configuration for WISEDemoApp; project_template gets the shell command table and armclang flags.
-    - Tools: the SDK ships the WISE Project Creator component catalog (tools/wise_project_creator/catalog.json): components including control commands, e-paper display and image codec, and the WISEDemoApp demos and WISEExample projects as starting points.
+    - Core: the SDK ships the new core wise_core_v3. The delivered projects (AppLoader, project_template, WISEDemoApp, WISEExample, Apteryx ESL AP and ED) link the prebuilt platform library libWISEPlatformLib_subg_soc_9006.a, which replaces the previous radio library, and compile only wise_core_v3/arm_core/cm3/startup_cm3.c from the core; the public headers are in wise_core_v3/api.
+    - Updated the platform library for 9006 platform to v1.15.0.
+    - Core: the app's startup builds the vector table and provides the DMA pool range and the SDK build signature, and wise_core_get_version() reports the SDK version the app was built with.
+    - Core: HardFault_Handler is weak, so an app can define its own.
+    - Radio: wise_radio_get_version() reports the platform library version.
+    - Radio: WISE_RADIO_PKT_FMT_T adds whitening (PN9 with a Silabs seed 0x0001-0x01FF) and fec (NRNSC with interleaving, ER8130 to ER8130); the FRAME_FMT_WHITENING_EN and FRAME_FMT_FEC_EN flags still work.
+    - Radio: max_pkt_length is the PHR and payload without the CRC; RX adds the CRC bytes and counts longer frames as fmt_err.
+    - Radio: removed the external transceiver API (wise_xcvr_api.h).
+    - I2C: added wise_i2c_slave_set_fast_mode() to select the slave fast path (masters without clock stretching) at run time; the I2C_SLAVE_FASTPATH_NONSTRETCH macro is removed. The I2C ISR runs from SRAM by default.
+    - NFC: the power modes of wise_nfc_set_wakeup_config() (PWR_MODE_SLEEP, PWR_MODE_SHUTDOWN) are in the public headers.
+    - Shell: the old wise_shell is no longer shipped; AppLoader uses wise_shell_v2.
+    - System: BOARD_40M_GAIN_CTRL_S defaults to BOARD_40M_GAIN_CTRL, and wise_sys_enter_sleep_mode() skips the 40 MHz gain writes when both gains match.
+    - WISEDemoApp: the demo_boot_loader application slot moves from 0x6000 to 0x8000, and the loader link fails if it reaches its slot.
+    - Apteryx ESL: the ED reserves a 12 KB heap; the AP RAM check counts its heap and stack.
+    - Build: the CMake and Keil projects build with signed char, as Eclipse does.
+    - Build: the project files find the Arm GCC through ESMT_DEV_SUITE, set by the ESMT Development Suite 1.1 installer (default C:\esmt\DevSuite).
 4. Bug fixing:
-    - UART: fixed an interrupt storm after an RX FIFO reset; the FIFOs stay enabled when the driver resets them; receive errors are collected from every LSR read; the TX path is protected when UART interrupts preempt other ISRs.
-    - SPI: fixed master PIO reads shorter than the RX threshold returning zeros, slave TX with DMA and long PIO transfers, slave receive cut short by a chip-select glitch, and state left over when a controller is reconfigured as slave.
-    - I2C: fixed the slave direction poll on a master address hit.
-    - GPIO: fixed DEBS_TIME_OFF leaving the pin debounced.
-    - PWM: fixed the idle level and low-active settings being ignored.
-    - Crypto: fixed a stale AES done flag and the DMA setup after sleep.
-    - ADC: fixed the battery reading with a fixed 1.6 V reference and divider level.
-    - PMU: module software reset preserves the other reset bits.
-    - PMU: a MAC software reset also resets the DMA, keeping the DMA channel interrupt enables (fixes a TX hang after a MAC-only reset).
-    - Timer: the wake-up timer count keeps running across its overflow reset (about 72 h at 16384 Hz), so wise_timer_hub channels no longer stall.
-    - Core: fixed locking and length updates in wise_fifo_push() and wise_fifo_pop().
-    - Radio: fixed a blocking TX that could hang or time out (the TX is stopped and the radio core reset), the TX state not released after a non-blocking TX, and a NULL dereference and stuck TX/RX state in wise_radio_tx_frame().
-    - Radio: fixed 500K long packet RX (CDR tracking), SG test frames failing CRC in transparent and 802.15.4 modes, and the RX status not cleared after each frame.
-    - Radio: the synthesizer is settled before RXEN in RX IQ calibration, the TPM calibration wait is bounded, the PHR length mask is cleared on every radio config, and DMA is reset with MAC and BBP at radio init.
-    - WMBus: aligned the S-mode 32.768 kbps modem RX settings with T-mode O2M.
-    - Control commands: packets longer than the receive buffer are dropped.
-    - AppLoader: kermit flash checks the result, CRC and size and no longer boots an empty application.
-    - Build: fixed TARGET_APP missing from the Keil builds of project_template and WISEDemoApp.
+    - Radio: the SW CRC follows the Silabs model (seed, input reflection, inversion, per-byte output order; CRC8 polynomial 0x07), and transparent RX with a header checks such CRCs in SW.
+    - Radio: fixed-length frames with a CRC failed between ends with the same settings, and longer variable-length frames were reported as received.
+    - Radio: TX FEC, Manchester and whitening enable bits from an earlier format are cleared.
+    - Radio: the single tone is sent at its power level instead of full power.
+    - WMBus: only the first R2 frame after a radio config was received; the TPM is now calibrated before every R2 TX.
+    - WMBus: the link demo gateway gets a 24 KB heap, so it replies to the meter and receives its reports.
+    - I2C: the fast slave path no longer drops bytes when the TX FIFO is full, and the slave direction wait after an address hit ends at the first sign of a write.
+    - WISEExample: the flash example no longer erases the user data partition header of the file-system AppLoader; each Keil project writes its own .bin.
 ================================================================================

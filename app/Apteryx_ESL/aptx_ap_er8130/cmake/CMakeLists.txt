@@ -6,7 +6,7 @@
 # queue (src/apteryx_app_config.h) until the RCP mode exists.
 #
 #   cmake -S . -B build -G Ninja --toolchain toolchains/arm-gcc.cmake
-#         -DARM_GCC_BIN="C:/esmt/Development_Suite/v1.0/tools/toolchain/gcc/bin"
+#         -DARM_GCC_BIN="$env:ESMT_DEV_SUITE/tools/toolchain/gcc/bin"
 #   cmake --build build
 # ============================================================================
 cmake_minimum_required(VERSION 3.20)
@@ -27,14 +27,9 @@ set(PLATFORM  er8131p9)
 # ---------------------------------------------------------------------------
 # WISE core + middleware (as the ED, plus the ctrl channel packet layer)
 # ---------------------------------------------------------------------------
-file(GLOB CORE_SRC CONFIGURE_DEPENDS
-    ${WISE_ROOT}/wise_core_v2/api/*.c
-    ${WISE_ROOT}/wise_core_v2/core_utils/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/hal_intf/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/arm_core/cmsis/esmt/Source/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/drv/*.c
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/hdl/*.c
-)
+# wise_core_v3: the startup source, the include paths and the prebuilt platform library
+# (radio included), as in the Eclipse configurations. See wise_core_v3/wise_core_v3.cmake.
+include(${WISE_ROOT}/wise_core_v3/wise_core_v3.cmake)
 set(MIDDLEWARE_SRC
     ${WISE_ROOT}/middleware/retarget/retarget.c
     ${WISE_ROOT}/middleware/wise_system/wise_common.c
@@ -62,7 +57,7 @@ add_executable(${PROJECT_NAME}
     ${APP_DIR}/src/aptx_ctrl_packet.c                          # wise_ctrl_packet.c for the ctrl channel (spec 6.6)
     ${ESL_DIR}/wise_cli/cli.c
     ${APTX_SRC}
-    ${CORE_SRC}
+    ${WISE_CORE_V3_SRC}
     ${MIDDLEWARE_SRC}
 )
 
@@ -78,22 +73,14 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${WISE_ROOT}/middleware/retarget
     ${WISE_ROOT}/middleware/wise_flash_filesystem
     ${WISE_ROOT}/middleware/wise_ctrl_cmd
-    ${WISE_ROOT}/wise_core_v2
-    ${WISE_ROOT}/wise_core_v2/api
-    ${WISE_ROOT}/wise_core_v2/core_utils
-    ${WISE_ROOT}/wise_core_v2/platform/hal_intf
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}
-    ${WISE_ROOT}/wise_core_v2/platform/${PLATFORM}/arm_core
-    ${WISE_ROOT}/wise_core_v2/radio_lib
-    ${WISE_ROOT}/wise_core_v2/radio_lib/${PLATFORM}
+    ${WISE_CORE_V3_INC}
 )
 
 # Heap: this AP runs in RCP mode (spec 6.13, src/apteryx_app_config.h): the DL
 # frames come from the PC tool into a fixed pool of about 20 KB, so the heap
 # only serves the MAC's per-slot buffers and stdio. Keep it in step with the
-# Eclipse project. The linker script checks it against the stack
-# (__HeapLimit to __StackLimit); its __ram_free__ assumes the default 16 KB
-# heap and is not the real figure.
+# Eclipse project. The linker script checks the heap and stack it reserves
+# against the RAM size; __ram_free__ in the map file is what is left.
 target_compile_definitions(${PROJECT_NAME} PRIVATE
     __STACK_SIZE=0x1000
     __HEAP_SIZE=0x3000
@@ -105,7 +92,7 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 target_compile_options(${PROJECT_NAME} PRIVATE -std=gnu11)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
-    ${WISE_ROOT}/wise_core_v2/prebuilt_libs/libWISERadioLib_${PLATFORM}.a
+    ${WISE_CORE_V3_LIB}
 )
 
 set(BIN "$<TARGET_FILE_DIR:${PROJECT_NAME}>/${PROJECT_NAME}.bin")

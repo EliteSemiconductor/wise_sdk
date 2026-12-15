@@ -35,9 +35,9 @@
 			<locationURI>PARENT-1-PROJECT_LOC/src</locationURI>
 		</link>
 		<link>
-			<name>wise_core_v2</name>
+			<name>wise_core_v3</name>
 			<type>2</type>
-			<locationURI>PARENT-5-PROJECT_LOC/wise_core_v2</locationURI>
+			<locationURI>PARENT-5-PROJECT_LOC/wise_core_v3</locationURI>
 		</link>
 		<link>
 			<name>retarget</name>

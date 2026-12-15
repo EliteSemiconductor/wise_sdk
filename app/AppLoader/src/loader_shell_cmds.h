@@ -14,7 +14,6 @@ enum {
     E_LOADER_CONSOLE = 1,
 };
 
-void loader_shell_cmd_init();
 int loader_shell_cmd_check();
 
 #endif

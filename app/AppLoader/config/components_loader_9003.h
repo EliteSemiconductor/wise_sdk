@@ -31,7 +31,8 @@
 /* ---- RETARGET ----------------------------------------------------------- */
 #define MIDDLEWARE_RETARGET_STDIO 1
 /* ---- WISE SHELL --------------------------------------------------------- */
-#define MIDDLEWARE_WISE_SHELL 1
+#define MIDDLEWARE_WISE_SHELL 0
+#define MIDDLEWARE_WISE_SHELL_V2 1
 /* ---- WISE CTRL CMD ------------------------------------------------------ */
 #define MIDDLEWARE_WISE_CTRL_CMD 1
 /* --------------- WISE SYSTEM --------------------------------------------- */
@@ -86,28 +87,6 @@
 #if MIDDLEWARE_RETARGET_STDIO
 #define STDIO_UART_PORT 0 // [0]:UART0 [1]:UART1 [2]:UART2
 #endif                    /* MIDDLEWARE_RETARGET_STDIO */
-
-/* ==== MIDDLEWARE SHELL PARAMETER CONFIGURATION =========================== */
-#if MIDDLEWARE_WISE_SHELL
-#define SHELL_EXTERNAL_CMD_TABLE 1
-/* ------------------------------------------------------------------------- */
-#define SHELL_FILESYSTEM 0
-/* ------------------------------------------------------------------------- */
-#define SHELL_RADIO 0
-/* ------------------------------------------------------------------------- */
-#define SHELL_TIMER 0
-/* ------------------------------------------------------------------------- */
-#define SHELL_SPI 0
-/* ------------------------------------------------------------------------- */
-#define SHELL_I2C 0
-/* ------------------------------------------------------------------------- */
-#define SHELL_TRNG 0
-/* ------------------------------------------------------------------------- */
-#define SHELL_XT 0
-/* ------------------------------------------------------------------------- */
-#define SHELL_USER 0
-/* ------------------------------------------------------------------------- */
-#endif /* MIDDLEWARE_RETARGET_STDIO */
 
 #if MIDDLEWARE_WISE_CTRL_CMD
 #define CTRL_CMD_UART_PORT 0

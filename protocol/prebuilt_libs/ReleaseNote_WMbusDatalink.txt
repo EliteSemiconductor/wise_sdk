@@ -105,7 +105,7 @@ Release Date: September 1, 2026
       eviction and access-number retry exhaustion.
     - Gateway pre-encryption and pre-packing use expanded packed-frame buffers.
       Verify that application heap/RAM settings follow the reference project.
-    - This library requires a matching libWISERadioLib_subg_soc_9006.a that
+    - This library requires a matching libWISEPlatformLib_subg_soc_9006.a that
       provides WMBus frame packing, Frame A first-block finalization/variants,
       packed-frame staging, and staged transmission APIs.
     - Rebuild applications against the v2.00 headers and both updated prebuilt
