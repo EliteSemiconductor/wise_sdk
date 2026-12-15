@@ -4,7 +4,7 @@ ESMT WISE SDK Release Notes
 Version: 4.15.00
 Git revision: 0x67bfb02d
 Library: 
-        libWISEPlatformLib_subg_soc_9006 v1.15.0
+        libWISEPlatformLib_er8131p9 v1.15.0
         libWMbusDatalink v2.00
 Release Date: December 14, 2026
 
@@ -16,7 +16,7 @@ Release Date: December 14, 2026
     - ER8130A/ER8131A
 
 3. Major Changes
-    - Core: the SDK ships the new core wise_core_v3. The delivered projects (AppLoader, project_template, WISEDemoApp, WISEExample, Apteryx ESL AP and ED) link the prebuilt platform library libWISEPlatformLib_subg_soc_9006.a, which replaces the previous radio library, and compile only wise_core_v3/arm_core/cm3/startup_cm3.c from the core; the public headers are in wise_core_v3/api.
+    - Core: the SDK ships the new core wise_core_v3. The delivered projects (AppLoader, project_template, WISEDemoApp, WISEExample, Apteryx ESL AP and ED) link the prebuilt platform library libWISEPlatformLib_er8131p9.a, which replaces the previous radio library, and compile only wise_core_v3/arm_core/cm3/startup_cm3.c from the core; the public headers are in wise_core_v3/api.
     - Updated the platform library for 9006 platform to v1.15.0.
     - Core: the app's startup builds the vector table and provides the DMA pool range and the SDK build signature, and wise_core_get_version() reports the SDK version the app was built with.
     - Core: HardFault_Handler is weak, so an app can define its own.
