@@ -1,4 +1,4 @@
-# WISE SDK V2
+# WISE SDK V3
 
 Firmware SDK for the ESMT ER8130A/ER8131A Sub-1GHz radio SoC. C, bare-metal or
 FreeRTOS.
